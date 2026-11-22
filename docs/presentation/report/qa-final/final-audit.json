@@ -1,0 +1,34 @@
+{
+  "pages": {
+    "total": 15,
+    "body": 6,
+    "references": 1,
+    "appendix": 8
+  },
+  "original_pdf_unchanged": true,
+  "saved_answer_rescore": {
+    "slots": 300,
+    "mismatches": 0,
+    "em": {
+      "bm25_4x": 0.64,
+      "bm25_2x": 0.87,
+      "original": 0.92
+    },
+    "full_text_disagreement_slots": 2,
+    "full_text_disagreement_questions": 1
+  },
+  "bounds_violations": [],
+  "render_review": "All15 pages rendered; affected pages7,14,15 visually reviewed after numerical-scope update. Body pages1-6 text identical to archived report; no clipping seen.",
+  "local_7b_conditions_completed": 2,
+  "report_editor_new_inference_calls": 0,
+  "cpu_experiment_evidence": "sources/cpu-audit-20261122 and sources/cpu-gold-retention-20261122",
+  "report_editor_executed_new_experiments": false,
+  "record_level_means_independently_verified": true,
+  "numerical_repeatability_scope": {
+    "original_native_backend_repeat_stable": false,
+    "recorded_loss_replay_is_model_nll_recompute": false,
+    "no_extra_buffer_full_result_available": false,
+    "followup_evidence": "sources/7b-numeric-followup/",
+    "completed_case_metrics_preserved": true
+  }
+}

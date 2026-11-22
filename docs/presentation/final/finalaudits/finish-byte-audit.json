@@ -1,0 +1,35 @@
+{
+  "source_sha256": "a861a1d37533cffac2e7dc5993b1c4544db8ca43ba97e4c7beb4744dfeb694f7",
+  "final_sha256": "f2a9bad7ad8e56a4eedc6cc3ad571aa5479439a11286fa86fc141d98208df406",
+  "reason": "Genuine presenter-note defect: P3–7 had notes belonging to former slide order; P1–7 timing total was 300s rather than 235s. Correct note body association and per-slide timing only. All historical narrative/source URLs retained.",
+  "changed_parts": [
+    "ppt/notesSlides/notesSlide1.xml",
+    "ppt/notesSlides/notesSlide2.xml",
+    "ppt/notesSlides/notesSlide3.xml",
+    "ppt/notesSlides/notesSlide4.xml",
+    "ppt/notesSlides/notesSlide5.xml",
+    "ppt/notesSlides/notesSlide6.xml",
+    "ppt/notesSlides/notesSlide7.xml"
+  ],
+  "all_other_part_payloads_byte_identical": true,
+  "all_9_native_slide_xml_unchanged": true,
+  "media_poster_timing_all_rels_unchanged": true,
+  "timing_seconds": {
+    "slides": [
+      15,
+      30,
+      35,
+      30,
+      50,
+      40,
+      35,
+      55,
+      10
+    ],
+    "slides_total": 300,
+    "video": 60,
+    "QA": 90,
+    "changeover": 30,
+    "total": 480
+  }
+}

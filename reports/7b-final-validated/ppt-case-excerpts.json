@@ -1,0 +1,20 @@
+[
+  {
+    "ratio": 2,
+    "question": "who got the first nobel prize in physics",
+    "source_excerpt": "The first Nobel Prize in Physics was awarded in 1901 to Wilhelm Conrad Röntgen, of Germany, who received 150,782 SEK, which is equal to 7,731,004 SEK in December 2007.  John Bardeen is the only laureate to win the prize twice—in 1956 and 1972. Maria Skłodowska-Curie also won two Nobel Prizes, for physics in 1903 and ch",
+    "compressed_excerpt": "(Title: List of Nobel laureates in Physics) The first Nobel Prize in Physics was awarded in 1901 to Wilhelm Conrad Röntgen, of Germany, who received 150,782 SEK, which is equal to 7,731,004 SEK in December 2007.  John Bardeen is the only laureate to win the prize twice—in 1956 and 1972. Maria Skłodowska-Curie also won two Nobel Prizes, for physics in 1903 an",
+    "excerpt_is_posthoc_illustration_only": true,
+    "full_output_file": "longllmlingua-2x.json",
+    "output_sha256": "2acbd10f5f140e71ff7394967bb5a2bab547c4c91ed046092467863fa89b50ab"
+  },
+  {
+    "ratio": 4,
+    "question": "who got the first nobel prize in physics",
+    "source_excerpt": "The first Nobel Prize in Physics was awarded in 1901 to Wilhelm Conrad Röntgen, of Germany, who received 150,782 SEK, which is equal to 7,731,004 SEK in December 2007.  John Bardeen is the only laureate to win the prize twice—in 1956 and 1972. Maria Skłodowska-Curie also won two Nobel Prizes, for physics in 1903 and ch",
+    "compressed_excerpt": "Document [1](: List of Nobel laureates in Physics The first Nob Prize in Physics was in 1901 Conrad Röntgen, of Germany, who received 50,782 SEK, which is equal to 7,7310 SEK in December 200. John Bardeen is the laureate win the twice—in 1956 and 197łodowska-Cur also two Nobel Prizes for physics in 1903 and chemistry in 191 Lawrence Bragg was, until October ",
+    "excerpt_is_posthoc_illustration_only": true,
+    "full_output_file": "longllmlingua-4x.json",
+    "output_sha256": "15a8b6607908885f0f07af572e2316dfa25459ab7146e2865b3027bde786efbd"
+  }
+]

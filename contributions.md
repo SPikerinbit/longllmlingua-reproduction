@@ -63,3 +63,8 @@ AI 使用：2026-11-21 用 Cursor 里的编码助手整理了上述汇报文档�
 | 四 | 成员四（待本人填写） | 配置 `configs/stage4-ablation.json` 与 `configs/stage4-efficiency.json`；消融 run `a9d2295195adde90484d`、效率 run `2a7f4accf6127178a76b`（设备 `npu:0`，环境记录为 Ascend 910B4）。分析入口 `python scripts/analyze_stage4.py`，结果在 `reports/stage4-ablation-efficiency/`。完整方法 EM 82.6%，不要与主比较的 83.2% 混用。移除粗粒度问题感知后为 45.0%，区间不含 0；若干其他组件区间跨越 0，不能写成等价。CANN 工具包版本仍未单独记录。 | 未获得本人确认 |
 
 2026-11-22 的 CPU 离线审计与 pilot 上的 BM25 压缩扩展见 `reports/cpu-audit-20261122/`。那是在无 GPU、无 LLaMA 权重的机器上做的压缩与重评分，不能记成 LongLLMLingua 的新推理，也不计入成员二至四的亲历运行。
+
+
+## 本机 Mistral 7B CPU 压缩（第三人称客观记录，不是本人确认）
+
+2026-11-22，仓库纳入已核验目录 `reports/7b-final-validated/`（32 个文件，哈希与运行清单一致）。这是在 CPU 上用 Mistral-7B-v0.1 Q4_K_M 对固定第一条 20 文档 NQ 做的 LongLLMLingua 2x/4x 压缩，没有问答生成，也没有 EM。不得写成与历史 LLaMA-2-7B-Chat、CUDA 或 910B 消融相同条件，也不得与 DeepSeek 主比较混用同一分词尺。官方算法提交仍是 `5a4c78ae18ab17a98cf997e8259354e546081d64`。这不是成员二至四的亲历确认，也不补写姓名。

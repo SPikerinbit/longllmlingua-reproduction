@@ -1,0 +1,741 @@
+北京理工大学 · 自然语言处理课程   | G14 方法级复现报告
+
+
+
+
+                     LongLLMLingua 复现报告
+                        BIT 自然语言处理课程              G14 / P15
+                       2026 年 11 月 22 日（Asia/Shanghai）
+摘要   本文以 Natural Questions 多文档问答复现 LongLLMLingua，并检验压缩、证据保留与
+运行开销的关系。历史 CUDA 100 题中，Long 2×的 EM 为 83.2%，原始提示 84.6%，配对差
+95%区间[−6.2,+3.0]pp；NPU 消融显示问题感知排序贡献突出，但未获端到端加速。同 100 题的
+CPU BM25 诊断中，2×/4×答案字符串保留率为 75%/55%。本地量化 Mistral-7B 还完成官方算
+法的单题 20 文档执行：3451 token 压至 1629/806，4×删掉答案姓名的一部分，揭示预算满足与
+关键信息保留的差别。
+
+1 问题与复现范围
+LongLLMLingua[1]通过提高与问题相关的信息密度、调整信息位置并恢复输出子序列，缓解长
+提示的成本与性能问题。本文检验问答准确率、模块贡献与端到端效率，并结合 100 题 BM25 诊
+断和本地量化 7B 执行，分析压缩预算如何影响证据保留。
+范围限定为 Natural Questions 的 20 文档多文档问答版本[2,3]与固定 pilot 100 题、五个 gold
+位置；不覆盖原论文全部基准、训练或 GPT-3.5 绝对分数。历史问答模型为 deepseek-flash，本
+地执行采用量化 Mistral-7B；这是方法级、缩规模及模型迁移复现。500 题仅有清单。
+
+2 方法与实现差异
+
+
+
+
+  图 1 LongLLMLingua 原方法框架。来源：Jiang 等[1]，arXiv:2310.06839v2，图 2（原图截取，非本组实验图）。
+
+粗粒度阶段以文档条件下的问题及 restrict 后缀的困惑度刻画相关性；细粒度阶段利用问题感知对
+比困惑度迭代选择 token，并按文档排名动态分配预算。压缩后的提示送入黑盒问答模型，恢复模
+块在问答后对输出作子序列恢复[1,4]。
+主比较关闭文档重排序，以保留五位置干预；重排序另列消融。历史固定实现中的 k=2 映射在当
+前路径无效，τ_ins=0.85 与 τ_que=0.9 预压缩未实现；动态比率 0.3 按排名线性分配，不能宣称
+与论文控制完全等价[5]。
+
+
+
+
+                                    G14   ·   1
+北京理工大学 · 自然语言处理课程         | G14 方法级复现报告
+
+
+
+3 数据、实现设置与公平性
+3.1 输入与版本固定
+
+数据总体为 2655 题。先按稳定 ID 排序，再用 seed=42 打乱，按嵌套前缀取得 smoke 20 题、
+pilot 100 题和 main 500 题。每题 20 篇文档，gold 置于 1、5、10、15、20（从 1 计数）。
+一“槽”指题目×位置×方法，不是独立问题。输入仅含问题与文档 ID、标题、正文；参考答
+案、gold 标记和位置元数据不进入 BM25 或问答提示[6]。
+ 项目            实际设置与来源
+
+               LLMLingua 与 LongLLMLingua 共用 LLaMA-2-7B-Chat 镜像权重；fp16、eager，迭代段长
+ 压缩器
+               200
+
+ 问答 API        deepseek-flash，非思考，temperature=0，max_tokens=512；历史真实记录保持不变
+
+ 计数与 BM25      DeepSeek 固定分词器；BM25 k1=1.5、b=0.75，unicode-word-lower-v1
+
+ 代码锁定          压缩库、数据模板与指标锁定提交；完整 SHA 见[9,10]，权重 revision 见附录 A
+
+ 实际批次          阶段三为 CUDA（仅 cuda:0，型号未登记）；阶段四为 Ascend910B4，不能合并硬件记录
+
+3.2 指标、配对区间与预算边界
+
+主指标沿用首行 best_subspan_em：先取模型回答第一行，再按上游规范化规则检查参考答案子
+串。它不是语义正确性判定，否定句提及答案也可能得 1 分。统计先在每题内平均五位置，再计算
+方法与 original 的题内差值；以题目为单位配对 bootstrap 2000 次，seed=42，保留同题全部位
+置，报告 95%区间[7]。不能把 500 槽当作 500 道独立题。
+历史问答批次内各方法共享题单、可见输入、模板、问答设置与计数口径。其硬预算目标为⌊原始
+完整提示本地 token 数/目标倍率⌋；压缩器最多 3 轮收紧预算，保留超标槽而不删失。库内
+context_budget=“+100”是软余量，不是最终合格标准。恢复只作用于回答，且采用
+DeepSeek 分词器，区别于论文恢复粒度[5]。
+本地预算仅计提示文本，不含 API 聊天封装；阶段一 300 槽的 API 输入均比本地多 4 token，不
+能将文本长度直接当账单。压缩率均值是逐槽比值的平均，不等于 API 输入总量之比。
+temperature=0 和返回 fingerprint 亦不足以证明不可变模型快照。
+
+3.3 分阶段验收与本地执行条件
+
+阶段一 smoke 为 20 题×5 位置×3 方法，保存回答的 EM 为 92.0/87.0/64.0%；11 月 22 日重新
+评分 300 槽，与原首行分数不一致 0。阶段二 20 题×5 位置×4 方法的预算合格 396/400；4 个异
+常均属同题 Long 4×，不能写成全部满足预算。完整验收与测试记录移至附录 A。[6,13]
+ 实验                  模型与计数器                                用途
+
+ CUDA/NPU 历史问
+                     LLaMA-2-7B-Chat 压缩；DeepSeek 计数        EM、消融与效率
+ 答
+
+ CPU 100 题诊断         BM25；同上 DeepSeek 计数                   证据保留，问题级区间
+
+ CPU 1 题×2 档         Mistral-7B-v0.1 Q4_K_M；Mistral 计数     官方算法实际执行与压缩个案
+
+
+
+
+                                            G14   ·   2
+北京理工大学 · 自然语言处理课程   | G14 方法级复现报告
+
+
+
+
+4 主比较：CUDA pilot 100 题
+阶段三 run e8f151b9c286648caf98 共 3500/3500 槽：100 题×5 位置×7 方法，每方法 500 槽。
+表 1 来自 summary.json 与 stats.json[7]；置信区间直接引用既有按题配对统计，不以汇总均值
+伪造逐样本区间。下文 Long 为 LongLLMLingua 的简称。
+       表 1 CUDA 主比较。EM 为%；Δ 与 95% CI 为相对 original 的百分点（pp）；倍率为本地实测均值。
+
+     方法             EM     Δ (pp)   95% CI (pp)      倍率       预算合格
+
+     Original       84.6   —        基线               1.000×   500/500
+
+     BM25 2×        72.4   -12.2    [-19.2, -5.8]    2.002×   500/500
+
+     BM25 4×        55.8   -28.8    [-37.6, -19.4]   4.006×   500/500
+
+     LLMLingua 2×   46.8   -37.8    [-46.8, -29.2]   2.044×   500/500
+
+     LLMLingua 4×   35.6   -49.0    [-57.6, -40.0]   4.173×   500/500
+
+     Long 2×        83.2   -1.4     [-6.2, +3.0]     2.080×   500/500
+
+     Long 4×        79.0   -5.6     [-11.6, -0.4]    4.090×   482/500
+
+同批次中，Long 2×较 BM25 2×高 10.8pp，Long 4×较 BM25 4×高 23.2pp；这是点估计差，
+表 1 区间的参照始终是 original，不能误用作方法间差值的区间。LLMLingua 在本设置明显较
+低，不能据此断言其在所有任务无效。
+Long 2×相对 original 为−1.4pp，95% CI [−6.2, +3.0]跨 0：数据未明确区分两者，但未预设等
+效界值，不能写成“等效”或“无损”。Long 4×差−5.6pp，区间[−11.6, −0.4]，且 18/500 槽超
+预算；79.0%的 EM 是含这些超标槽的整体结果，不是严格 4×预算下的无条件性能。
+
+
+
+
+     图 2 同一 CUDA 批次的分位置 EM，每点 100 题。依据[7]的 groups 重绘；坐标从 30%起，未绘方法见表 1。
+
+图 2 将平均分拆至五个位置，避免只凭总体 EM 判断位置鲁棒性。当前原始提示未呈现典型的“中
+间最差”曲线；本文未另作位置差的显著性检验，不将其包装为复现了论文全部位置偏置现象。
+Long 两档在所测位置均相对稳定，但只有 100 题与五个离散位置，不能推出一般长上下文鲁棒
+性。
+阶段一 original 92.0%对应嵌套 smoke 20 题，阶段三 84.6%对应 pilot 100 题及独立运行；两者
+不是同一分母。本文不跨批次拼接最优值，也不将小样本 smoke 结果作为 CUDA 主比较的基线。
+
+
+
+
+                                      G14   ·   3
+北京理工大学 · 自然语言处理课程           | G14 方法级复现报告
+
+
+
+5 独立 NPU 消融与效率
+5.1 单因素消融
+
+阶段四 run a9d2295195adde90484d 基于 pilot 100 题、五位置，既有推理记录 3500 槽。参照是
+同机 Long 2×的 82.6%，不是 CUDA 的 83.2%。表 2 中“无恢复”由已有恢复前得分离线派生，
+不额外计作 500 次推理[8]。
+                 表 2 NPU 消融，各行 500 槽；Δ 与按题配对 95% CI 均相对同批次完整 Long 2×。
+
+ 方法/改动                                   EM (%)            Δ (pp)     95% CI (pp)
+
+ Original                                84.6              +2.0       [-2.2, +7.0]
+
+ Long 2×完整                               82.6              +0.0       参照
+
+ 无问题感知粗粒度                                45.0              -37.6      [-47.2, -28.4]
+
+ 无问题感知细粒度                                81.2              -1.4       [-4.2, +1.2]
+
+ 无动态预算                                   78.0              -4.6       [-8.6, -0.8]
+
+ 无 restrict 后缀                           83.2              +0.6       [-2.2, +3.6]
+
+ 额外开启重排序                                 79.6              -3.0       [-7.2, +0.8]
+
+ 无恢复（离线派生）                               83.2              +0.6       [+0.0, +1.6]
+
+“无粗粒度”具体是将 rank_method 改为 llmlingua，仍保留文档过滤，并非禁用整个筛选过
+程；其−37.6pp 支持问题感知排序在本设置的重要性。去动态预算下降 4.6pp。细粒度与 restrict
+的区间跨 0，证据不足以稳定排序小幅效果；主比较原本关闭重排序，此处为额外打开而非再次移
+除。
+关闭恢复的点估计反而高 0.6pp，区间[0.0, +1.6]包含边界 0；已有 3 条恢复由对变错记录，集中
+于 2 题。恢复不是单调有益模块，不能以原论文叙述替代本批次负面证据。
+
+5.2 端到端效率而非仅 token 节约
+
+效率 run 2a7f4accf6127178a76b 共 1200 槽（12 方法×100 共同题目—位置槽）。每方法去同一
+首槽后 99 槽，位置 19/20/20/20/20，不是 99 道独立题。完整 12 行见 CSV。
+            表 3 NPU 同批次耗时（秒）与峰值分配内存（十进制 GB）；p50/p95 分别为中位数/95 分位。
+
+ 方法                  压缩 p50       API p50             端到端 p50 / p95                    峰值 GB
+
+ Original            0.01         1.09                1.12 / 1.54                      未报
+
+ BM25 2×             0.10         1.03                1.20 / 1.59                      未报
+
+ LLMLingua 2×        8.26         1.30                9.63 / 12.45                     16.25
+
+ Long 2×             5.23         1.12                6.45 / 7.49                      16.43
+
+ Long 4×             7.38         1.05                8.57 / 12.88                     14.99
+
+端到端含压缩、API、恢复与流程开销。Long 2×为 6.45 秒，original 为 1.12 秒：压缩开销占主
+导，无端到端加速。组件分位数不可直接相加；效率不等于 API 账单，CUDA 与 NPU 耗时不拼
+接。
+
+
+
+
+                                                G14   ·   4
+北京理工大学 · 自然语言处理课程    | G14 方法级复现报告
+
+
+
+6 压缩预算与关键信息保留
+6.1 100 题 BM25 诊断：证据在场不等于答对
+
+在固定 pilot 100 题×五位置上重新执行 original/BM25 2×/4×共 1500 槽；1000 个 BM25 槽预
+算超标 0，倍率 2.001659×/4.006015×。筛选仅接收可见题目和文档，压缩后再检查答案别名。
+字符串保留指规范化后的官方别名仍为提示的连续子串。对 100 题内五位置先平均，再配对
+bootstrap 10000 次（seed42），结果见图 3 左。[13,14]
+
+
+
+
+图 3 左：100 题 BM25 字符串保留及问题级 95%区间；右：1 题 Long 量化 Mistral 条件的上下文 token 数。两面板分母与分
+                                  词器不同。[14,15]
+
+BM25 2×/4×保留率为 75% [66,83]/55% [45,65]；相对原始下降 25pp [−34,−17]/45pp
+[−55,−35]，4×−2×为−20pp [−28,−12]。20 题在 2×保留、4×丢失，反向 0；金文档入选
+73%/50%，平均排名 7.26。例如 5c55f7345b73 的金文档排名 8，2×选 10 篇而 4×选 5 篇，丢
+失“enforcing racially separated educational facilities”。五位置结果相同源于 BM25 入选
+集合与排列无关，不说明阅读器位置鲁棒性。
+24 题别名亦见于非金文档，6 题含短于 4 字符的别名；排除两类风险后的 75 题上为 66.7%/
+48.0%。原始 100%只是数据答案在场的上限，不能替代历史回答 EM；完整跨度与补充字段检验
+见附录 A。
+
+6.2 量化 7B 执行：预算合格仍可损伤答案
+
+固定 NQ 首题、完整 20 文档，在 CPU 2 线程上执行未改动的官方 Long 算法，评分后端由 GGUF
+适配器连接 Mistral-7B-v0.1 Q4_K_M。上下文 3451 Mistral token（含问题 3462），不截输
+入、不事后裁切；两档结果如下，完整协议与回放见附录 C。[15]
+ 方法/预算档             输出 token     实测倍率               耗时(s)           完整姓名在场
+
+ Long 2×            1629         2.118×             816.95          是
+
+ Long 4×            806          4.282×             354.14          否
+
+                                 2.001× /
+ BM25 2× / 4×       1725 / 862                      0.019 / 0.007   均是
+                                 4.003×
+
+问句为“who got the first nobel prize in physics”。Long 2×保留“Wilhelm Conrad
+Röntgen”，4×片段变为“The first Nob Prize in Physics was in 1901 Conrad Röntgen”，
+删除了 Wilhelm。以 Long 实际输出量匹配预算时，BM25 输出 1629/802 token 且均保留完整姓
+名。此例不支持 Long 优于 BM25；它验证本地执行路径，显示更紧预算可破坏细粒度实体信息。
+只有 1 题，未运行阅读器或计算新 EM；Mistral 计数不与历史 DeepSeek 倍率混算。
+
+
+
+
+                                     G14    ·   5
+北京理工大学 · 自然语言处理课程   | G14 方法级复现报告
+
+
+
+7 回答案例与误差边界
+附录 B 保留阶段一 S1-01 至 S1-13 的真实首行、参考答案、token 和分数，与 canonical 预测一
+致。13 槽覆盖 4 题，不是阶段三 Long 逐样本误差集。
+ 真实槽索引       观察                                   可支持的解释
+
+             Manipur：original/2×对，4×错；            输出 Pakhangpa 而非参考 Pakhangba/
+ S1-01—03
+             822/822 token                        Pamheiba；预算合格不保证答案保留
+
+             Macbeth：三种方法均写 Banquo，均得 BM25 在部分问题可保留关键实体，不应只挑失
+ S1-04—06
+             1                                    败槽
+
+                                                  S1-08/09 否定句含 Los Lonely Boys 仍得 1；
+ S1-07—11    Heaven：拒答、否定提及和首行边界
+                                                  10/11 仅后续行命中
+
+                                                  压缩后发生年份混淆；仅由输出不能断定内部因
+ S1-12—13    Astros：2013 变为 2017；4×得 0
+                                                  果
+
+首行子串 EM 不等于语义正确：S1-08/09 否定目标歌名却提及 Los Lonely Boys 而得 1。既有审
+计共 4 槽同类现象；另 2 槽 original 拼接全文后由 0 变 1。本文保留官方首行指标，不作事后替
+换。
+恢复负例中，Bantu Education Act 回答截短后由 1 变 0；Cracker Barrel 两个位置输出替换
+为“645 stores in 44 states”等文本后得 0。缺完整缓存与参考上下文，仅支持恢复可能损害既
+定 EM，不声称已定位全部根因[8]。
+
+8 讨论、局限与复现证据
+问答结论限于单一数据集、100 题及五位置，7B 仅 1 题。历史硬预算、恢复分词器与无效 k 映射
+偏离论文；API 非不可变快照。未预注册等效界值，消融区间未作多重比较校正。
+历史 original 在答案字符串在场时 EM 仍只有 84.6%，证据在场并非答对的充分条件；4×丢失别
+名也不排除借助其他表述或内部知识答对。100 题诊断定位 BM25 检索瓶颈，7B 个案补充实体内
+部删词证据；NPU 排序收益与之相容，但跨条件不能构成中介因果检验。
+证据分三层：阶段一有 300 条保存回答可重评分；阶段三有 CUDA 汇总、分位置表及既有配对区
+间；阶段四有 4700 行轻量分数/预算/耗时指标，可离线重建消融与效率表，但不含完整回答。阶
+段二仅有验收摘要及少量样例。完整压缩/问答缓存未取得，本文不从聚合量反造原始回答；详细
+证据入口与版本见附录 A。
+代码依赖锁定版 LLMLingua 与 Lost in the Middle。AI 辅助整理、分析、写作与排版；分数和
+案例来自保存记录或实际 CPU 程序。报告编辑未改仓库或原始结果。CPU 实际程序输出包含本地
+7B 官方算法压缩；未调用付费 API 或补造阅读器回答。
+
+9 结论
+历史方法级比较中 LongLLMLingua 较传统基线保留更多问答性能，问题感知排序贡献突出；2×
+未证成等效，4×有 18 槽超预算，NPU 批次无端到端加速。BM25 由 2×收紧至 4×使字符串保留
+下降 20pp；量化 7B 个案则在满足预算时删掉完整实体的一部分。两类证据分别揭示文档出局与
+细粒度信息受损，压缩质量、预算和运行效率必须共同衡量。
+
+
+
+
+                                    G14   ·   6
+北京理工大学 · 自然语言处理课程              | G14 方法级复现报告
+
+
+
+参考文献与公开来源（不计正文）
+正文为前 6 页。以下为参考文献及来源索引；论文正式条目与课程规范于 2026 年 11 月 22 日（Asia/Shanghai）核对。
+新增实验为随附本地证据，不将未发布目录写作公开网页。
+
+[1] Jiang, H., Wu, Q., Luo, X., Li, D., Lin, C.-Y., Yang, Y., & Qiu, L. 2024. LongLLMLingua: Accelerating and
+Enhancing LLMs in Long Context Scenarios via Prompt Compression. ACL 2024 (Long Papers). 本报告对照
+arXiv:2310.06839v2。
+[2] Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., & Liang, P. 2024. Lost in the
+Middle: How Language Models Use Long Contexts. Transactions of the Association for Computational
+Linguistics, 12:157–173.
+[3] Kwiatkowski, T., et al. 2019. Natural Questions: A Benchmark for Question Answering Research.
+Transactions of the Association for Computational Linguistics, 7:453–466.
+[4] Jiang, H., Wu, Q., Lin, C.-Y., Yang, Y., & Qiu, L. 2023. LLMLingua: Compressing Prompts for Accelerated
+Inference of Large Language Models. EMNLP 2023.
+[5] G14. 论文参数与固定实现对照（stage2-parameter-map.md）；记录 k 映射、预压缩、计数和恢复的差异。
+[6] G14. 阶段一离线审计、canonical 预测与 13 槽案例；stage1-foundation 公开记录。
+[7] G14. CUDA pilot 主比较：run.json、summary.json 与 stats.json；stage3-main-comparison 公开记录。
+[8] G14. 独立 NPU 消融、效率与恢复负例；stage4-ablation-efficiency 公开记录。
+[9] Microsoft. LLMLingua 公开实现，锁定提交 5a4c78ae18ab17a98cf997e8259354e546081d64。
+[10] Lost in the Middle. 数据、问答模板及评分代码，锁定提交 29b8a6d042ce29abccee3db1a73171a107d7e6af。
+[11] BIT 自然语言处理课程. 2026 年课程要求，第七节。验收由课程方判定，本文不推定评分。
+[12] G14. 2026-11-21 本机离线核验记录：命令、JUnit、资源 SHA 与四阶段审计随附 sources/local-verification/。
+被测代码为 main bdb11d3；链接指向代码提交，不冒充已推送的证据目录。
+[13] G14. CPU 压缩与保存回答重评分，2026-11-22。随附 sources/cpu-audit-20261122/；脚本
+cpu_audit_20261122.py。
+
+[14] G14. Gold answer string retention，2026-11-22。随附 sources/cpu-gold-retention-20261122/；脚本
+cpu_gold_retention_20261122.py。本地代码基线 5b19f83c24d4affabb4cbacb0aa707cbf6f75370。
+
+[15] G14. 本地 Mistral-7B-v0.1 Q4_K_M 官方算法执行、记录损失回放及后续数值诊断，2026-11-22。随
+附 sources/7b-final-validated/及 7b-workflow/；仅采用 VERIFIED-SUCCESS.json 确认的两档结果。
+
+本地随附 SOURCES.md 给出来源清单、对应批次、锁定分支头与文件 SHA-256；sources/保存实际用于报告的轻量表
+格与案例。原论文 PDF 位于用户指定本地目录；图 1 标注原文图号。图 2/3 均由真实记录绘制；图 3 区分 100 题统计与
+单题执行。
+
+
+
+
+                                                     G14   ·   7
+北京理工大学 · 自然语言处理课程          | G14 方法级复现报告
+
+
+
+附录 A 运行来源与证据范围（不计正文）
+A.1   锁定资源与真实运行
+压缩权重：NousResearch/Llama-2-7b-chat-hf；revision 351844e75ed0bcbbe3f10671b3c808d2b83894ee。
+DeepSeek 计数分词器：deepseek-ai/DeepSeek-V4.1-Flash；revision
+314113f8a7dadb388215396ba5fbee2c610a04d6。问答 API 模型名并不证明该版本被不可变固定。
+
+阶段四已记录环境：Python 3.12.0，torch 2.7.1，torch-npu 2.7.1.post2，transformers 4.53.1，tokenizers
+0.21.4，numpy 1.26.4，accelerate 1.0.1；设备 Ascend910B4。CANN 版本未登记，不能以 npu-smi 版本替代。
+
+11 月 21 日离线核验环境为 Python 3.13.5、tokenizers 0.22.1，与上述推理环境分开。prepare 已配齐公开 NQ 五 gz
+与上述固定 revision 的官方 tokenizer.json；六文件 SHA 与清单一致，不载权重、不调用付费 API。tokenizer
+SHA-256：
+c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b。
+
+ 阶段 / run_id                         证据定位（仓库路径）
+
+                                     reports/stage1-acceptance/predictions.jsonl；reports/stage1-
+ 一 d54b3118c61ea4930624
+                                     supplement/offline-audit.json
+
+ 二 a1bd26fe3d82dea3f65d              reports/smoke-stage2-acceptance.json；预算 396/400
+
+ 三 e8f151b9c286648caf98              reports/stage3-main/run.json、summary.json、stats.json
+
+                                     reports/stage4-ablation-efficiency/ablation.csv 与 inputs/
+ 四 a9d2295195adde90484d
+                                     ablation-run.json
+
+ 效率 2a7f4accf6127178a76b             同目录 efficiency.csv 与 inputs/efficiency-run.json
+阶段三 pilot 快照为 reports/stage3-main/run.json；默认 configs/stage3.json 是 main，不能冒充 pilot。此次本机
+四阶段审计的 api_calls 均为 0；阶段四已重建至独立输出目录，未覆盖原结果，JSON 一致、CSV 仅 CRLF/LF 差异。
+证据见随附 local-verification/与运行摘要[12]。
+
+阶段一 canonical 预测 SHA-256：
+cac37c9e84678f2f591af8c4f6ccdb7a69d010cf71eae5678b85109bcb27bd62。该校验和与原审计、本机新审计一
+致；13 槽首行、分数与 token 均已核对，主比较与消融分数未改。
+
+A.2   CPU 扩展与指标边界
+CPU 环境：8 逻辑核、MemTotal 16386416 kB（约 15.6 GiB）、Python 3.13.5、tokenizers 0.22.1；本次 CPU 实
+验不加载 LLM。新增两脚本均以固定分词器计数，压缩后才读取参考元数据。全部 1500 槽与问题级统计、差值区间、
+样例保存在[13,14]。
+
+跨度诊断：long_answer 在原始金文档的逐字覆盖仅 23%，故未报告完整长答案跨度保留指标。
+chunked_long_answer 在 100 题原始金文档中均逐字在场，压缩后的出现率为 original 100%、2× 72%、4×
+47%，仅作补充字符串诊断。
+
+保存回答重评分仍采用首行 best_subspan_em，300 槽不一致 0。全文匹配仅在同一题的 2 槽与官方首行分数不同，不
+能替换官方 EM。阶段三既有区间 bootstrap 2000 次；新增保留实验 10000 次，两者指标、推理来源和重复次数分别记
+录。
+
+A.3   可用证据与实际缺口
+阶段一保留 300 条回答与 13 个案例；阶段二保留验收及 4 条 accepted-sample；阶段三保留 run、summary、stats
+与 verification；阶段四保留 4700 行轻量 metrics，可重建消融/效率表。阶段二/三完整逐条回答、阶段四完整回答及
+各阶段压缩/问答缓存和校验和未取得。CUDA 具体型号、阶段四 CANN 版本未登记。完整检索记录见 sources/cpu-
+audit-20261122/UNAVAILABLE-RAW-OUTPUTS.md；其中“不能重跑”仅指缺原条件；本报告已另列量化 7B 的
+实际执行。
+
+项目编号为 G14/P15；四名成员姓名、实际分工及成员 2—4 个人运行/核验确认未提供，未代填或代勾。本报告保留已
+有证据和实际运行条件，不代填成员个人确认。
+
+
+
+                                           G14   ·   8
+北京理工大学 · 自然语言处理课程    | G14 方法级复现报告
+
+
+
+附录 A 续 验收与环境核验（不计正文）
+ 批次            槽数与结果                                 解释
+
+ 阶段一 smoke     20×5×3=300；EM 92.0/87.0/64.0%         依次为 original/BM25 2×/4×；预算 300/300
+
+ 阶段二 smoke     20×5×4=400；预算 396/400                 canonical run a1bd…；4 槽超标，不写成全合格
+
+ 历史离线审计        阶段一重评分不一致 0；API 0                     原记录耗时 2.055 秒，不是推理效率
+
+ 本机完整 pytest   77/77、退出 0；问答 API 0                   2026-11-21 17:46:58–17:47:02（北京时间）[12]
+阶段一已记录五个公开 gz 校验和一致、20 题跨位置文档集合与 gold 位置检查失败 0。阶段二 4 个异常均为
+同题 Long 4×，目标 742，实测 749/751/754/753 token；只报告现象，不推断完整缓存中尚未核实的根
+因。兼容旧分支 stage_3 的 394/400 不作为本报告口径。
+补充核验不改变模型分数：阶段一 300 个 API 输入比本地提示多 4 token；完整 pytest 的 77/77 来源为 11 月 21 日历史
+本机日志。以上与 11 月 22 日新增的 CPU 实验时间、耗时和指标分开，CPU 耗时不与 NPU 推理耗时拼接。
+
+
+
+
+                                       G14   ·   9
+北京理工大学 · 自然语言处理课程            | G14 方法级复现报告
+
+
+
+附录 B 13 条真实槽案例（1/4，不计正文）
+统一 run：d54b3118c61ea4930624；问答：deepseek-flash。以下为来源首行原文（保留英文以便核验），分数不重
+写。时间统一转换为 Asia/Shanghai。完整 64 位 ID 与 slot_id 随附 cases-verified.json，以下使用 12 位 ID 前缀定
+位，前缀在本组 13 槽中无歧义。
+
+S1-01 original / 位置 1
+问题：who was the first coronated king of manipur at kangla
+参考：Pakhangba；Pamheiba ｜            ID 前缀：ef848352f36b
+score=1；原始/压缩/目标=3289/3289/3289 token；2026-11-06 18:10:59（Asia/Shanghai）
+
+ Based on the provided search results, the first coronated king of Manipur at Kangla was **Pakhangba**,
+ who ascended the throne in 33 AD according to the royal chronicle "Cheitharol Kummaba" [Document 1].
+ The search results also mention that "Kanglei which is now called 'Kangla' was the first capital" and that
+ Pakhangpa gave birth to the seven clans of Meitei society [Document 2].
+诊断：无诊断标记。
+
+S1-02 bm25_2x / 位置 1
+问题：who was the first coronated king of manipur at kangla
+参考：Pakhangba；Pamheiba ｜            ID 前缀：ef848352f36b
+score=1；原始/压缩/目标=3289/1644/1644 token；2026-11-06 18:11:00（Asia/Shanghai）
+
+ Based on the provided search results, the first coronated king of Manipur at Kangla was **Pakhangba**.
+ According to Document [1], "'Kangla' was the royal palace since the reign of Pakhangba who ascended the
+ throne in 33 AD, according to 'Cheitharol Kummaba', the royal Chronicle of Manipur." Document [2] also
+ states that "Kanglei which is now called 'Kangla' was the first capital" and references the reign of "Konchin
+ Tukthapa Ipu Athoupa Pakhangpa."
+诊断：无诊断标记。
+
+S1-03 bm25_4x / 位置 1
+问题：who was the first coronated king of manipur at kangla
+参考：Pakhangba；Pamheiba ｜            ID 前缀：ef848352f36b
+score=0；原始/压缩/目标=3289/822/822 token；2026-11-06 18:11:02（Asia/Shanghai）
+
+ Based on the provided search results, the specific name of the first coronated king of Manipur at Kangla is
+ not explicitly stated. However, Document [1] mentions that "Kanglei which is now called 'Kangla' was the
+ first capital" and that mythological origins begin with the reign of "Konchin Tukthapa Ipu Athoupa
+ Pakhangpa," who gave birth to the seven clans of Meitei society.
+诊断：无诊断标记。
+
+
+
+
+                                                 G14   ·   10
+北京理工大学 · 自然语言处理课程           | G14 方法级复现报告
+
+
+
+附录 B 13 条真实槽案例（2/4，不计正文）
+S1-04 original / 位置 1
+问题：character in macbeth who is murdered and appears as a ghost
+参考：Lord Banquo；Banquo ｜           ID 前缀：0b6dde118f5c
+score=1；原始/压缩/目标=2898/2898/2898 token；2026-11-06 18:11:37（Asia/Shanghai）
+
+ The character in Macbeth who is murdered and appears as a ghost is Banquo. According to the search
+ results, Banquo is at first an ally to Macbeth, and the witches prophesy that Banquo will not be king
+ himself but that his descendants will be. Later, Macbeth sees Banquo as a threat and has him murdered
+ by two hired assassins, though Banquo's son Fleance escapes. Banquo's ghost returns in a later scene (the
+ Banquet Scene), causing Macbeth to react with alarm during a public feast.
+诊断：无诊断标记。
+
+S1-05 bm25_2x / 位置 1
+问题：character in macbeth who is murdered and appears as a ghost
+参考：Lord Banquo；Banquo ｜           ID 前缀：0b6dde118f5c
+score=1；原始/压缩/目标=2898/1449/1449 token；2026-11-06 18:11:39（Asia/Shanghai）
+
+ Based on the search results, the character in Macbeth who is murdered and appears as a ghost is
+ **Banquo**. Document [1] states that Macbeth "has him murdered by two hired assassins" and that
+ "Banquo's ghost returns in a later scene [Banquet Scene], causing Macbeth to react with alarm during a
+ public feast." Document [4] also describes the ghost of Banco (Banquo) sitting in Macbeth's place at the
+ table and Macbeth raving at the ghost.
+诊断：无诊断标记。
+
+S1-06 bm25_4x / 位置 1
+问题：character in macbeth who is murdered and appears as a ghost
+参考：Lord Banquo；Banquo ｜           ID 前缀：0b6dde118f5c
+score=1；原始/压缩/目标=2898/724/724 token；2026-11-06 18:11:40（Asia/Shanghai）
+
+ Based on the search results, the character in Macbeth who is murdered and later appears as a ghost is
+ **Banquo**. According to Document [1], Macbeth sees Banquo as a threat and has him murdered by two
+ hired assassins, and "Banquo's ghost returns in a later scene [Banquet Scene], causing Macbeth to react
+ with alarm during a public feast."
+诊断：无诊断标记。
+
+
+
+
+                                                G14   ·   11
+北京理工大学 · 自然语言处理课程           | G14 方法级复现报告
+
+
+
+附录 B 13 条真实槽案例（3/4，不计正文）
+S1-07 original / 位置 10
+问题：who sang the song how far is heaven
+参考：Los Lonely Boys ｜        ID 前缀：64a3debb5e07
+score=0；原始/压缩/目标=2928/2928/2928 token；2026-11-06 18:13:56（Asia/Shanghai）
+
+ Based on the provided search results, I cannot definitively answer who sang a song titled "How Far Is
+ Heaven." None of the documents mention a song with that exact title.
+诊断：无诊断标记。
+
+S1-08 bm25_2x / 位置 10
+问题：who sang the song how far is heaven
+参考：Los Lonely Boys ｜        ID 前缀：64a3debb5e07
+score=1；原始/压缩/目标=2928/1463/1464 token；2026-11-06 18:13:58（Asia/Shanghai）
+
+ Based on the provided search results, none of the documents contain information about a song titled
+ "How Far Is Heaven." The results discuss songs such as "If Heaven Wasn't So Far Away" (recorded by Rhett
+ Akins and later Justin Moore), "Heaven" (by Los Lonely Boys and by Warrant), "The Nearest Thing to
+ Heaven" (by Bunny Walters), "Far from Heaven" (a film), and "Little Bit of Heaven" (by Lisa Stansfield), but
+ none mention "How Far Is Heaven" or identify who sang it.
+诊断：首行有明确否认，但官方分数为 1。
+
+S1-09 bm25_4x / 位置 10
+问题：who sang the song how far is heaven
+参考：Los Lonely Boys ｜        ID 前缀：64a3debb5e07
+score=1；原始/压缩/目标=2928/732/732 token；2026-11-06 18:13:59（Asia/Shanghai）
+
+ Based on the provided search results, none of the documents contain information about a song titled
+ "How Far Is Heaven." The results mention songs such as "If Heaven Wasn't So Far Away," "Heaven" by Los
+ Lonely Boys, "The Nearest Thing to Heaven," and "Over the Hills and Far Away," but none of these match
+ the song in your question. Therefore, the search results do not provide an answer.
+诊断：首行有明确否认，但官方分数为 1。
+
+S1-10 original / 位置 5
+问题：who sang the song how far is heaven
+参考：Los Lonely Boys ｜        ID 前缀：64a3debb5e07
+score=0；原始/压缩/目标=2928/2928/2928 token；2026-11-06 18:13:03（Asia/Shanghai）
+
+ Based on the provided search results, there is no song titled "How Far Is Heaven." However, the search
+ results do contain information about several songs with "Heaven" in the title, including:
+诊断：参考答案不在首行、拼成一行后才会被同一评分函数记为 1。
+
+
+
+
+                                                G14   ·   12
+北京理工大学 · 自然语言处理课程           | G14 方法级复现报告
+
+
+
+附录 B 13 条真实槽案例（4/4，不计正文）
+S1-11 original / 位置 20
+问题：who sang the song how far is heaven
+参考：Los Lonely Boys ｜       ID 前缀：64a3debb5e07
+score=0；原始/压缩/目标=2928/2928/2928 token；2026-11-06 18:15:51（Asia/Shanghai）
+
+ Based on the search results, I cannot definitively answer who sang a song titled "How Far Is Heaven." The
+ provided documents discuss several songs with "Heaven" in the title, but none is exactly "How Far Is
+ Heaven."
+诊断：参考答案不在首行、拼成一行后才会被同一评分函数记为 1。
+
+S1-12 original / 位置 1
+问题：when did the astros change from the national league to the american league
+参考：2013；March 31, 2013       ｜   ID 前缀：eea8ae864c0e
+score=1；原始/压缩/目标=2841/2841/2841 token；2026-11-06 18:12:37（Asia/Shanghai）
+
+ The Astros moved to the American League West division in 2013, after spending their first 51 seasons in
+ the National League. It was announced that 2012 would be the last season for the Astros in the NL, and the
+ move was a condition for the sale to the new ownership group.
+诊断：无诊断标记。
+
+S1-13 bm25_4x / 位置 1
+问题：when did the astros change from the national league to the american league
+参考：2013；March 31, 2013       ｜   ID 前缀：eea8ae864c0e
+score=0；原始/压缩/目标=2841/708/710 token；2026-11-06 18:12:40（Asia/Shanghai）
+
+ The Astros moved to the American League after the 2017 American League Championship Series, where
+ they defeated the Boston Red Sox 3–1 in the ALDS; this was the Astros' fifth appearance in a League
+ Championship Series and their first since transferring from the National League to the American League.
+诊断：无诊断标记。
+
+可复查来源：reports/stage1-supplement/cases.md 与 canonical predictions.jsonl。本报告 13 条槽不代表 13 道独
+立问题，且不能替代尚缺的阶段二/三完整逐条记录。
+
+
+
+
+                                                G14   ·   13
+北京理工大学 · 自然语言处理课程      | G14 方法级复现报告
+
+
+
+附录 C 量化 7B 方法、运行与核验（不计正文）
+C.1 固定条件与预算口径
+样本为已有 gold_at_0 语料的首条 NQ 记录，question/index 预先固定，输入完整 20 文档，gold 只在输出冻结后评
+价。该 1 题独立于 100 题 BM25 统计；历史压缩器为 LLaMA-2-7B-Chat，本条件为 Mistral-7B-v0.1 Q4_K_M
+（7,241,732,096 参数）。官方 LongLLMLingua 提交 5a4c78ae18ab17a98cf997e8259354e546081d64 的排序、文档
+过滤、动态预算、阈值与迭代删词和组装未改，适配器仅替换初始化、tokenizer 与因果评分后端。
+
+ 项目                   固定值
+
+ 运行环境                 Python3.13.5；torch2.8.0+cpu；llama-cpp-python0.3.16；CPU-only，2 线程
+
+                      Q4_K_M GGUF；n_ctx4096；n_batch128；n_ubatch64；logits_all=True；
+ 模型与上下文
+                      seed42
+
+                      rate0.5/0.25；iterative_size200；动态比率 0.3；condition_compare=True；
+ 算法
+                      question after；原文档顺序
+
+                      context/token 过滤开启，sentence 过滤关闭；context_budget=+100；
+ 过滤与组装
+                      concate_question=False
+
+                      Mistral 计数：上下文 3451，含问题 3462；标准上下文预算 1725/862；上游软目标
+ 计数和预算
+                      1721/860
+
+ 资源与计时                加载 3.48s；2×/4×压缩 816.95/354.14s；进程峰值 RSS9.14GiB；两档无预算超限
+两档输出 1629/806 均低于两种预算，不作压缩后强裁。评分调用最大上下文 1871/1071，小于 4096，未隐藏截输入。
+模型加载前要求 MemAvailable>7.8GiB；单进程锁防并发，默认监测并保留 3GiB 可用内存，不足即退出 75。RSS 是
+进程内存，不等于 4,368,438,912 字节权重文件。
+
+C.2 评分适配器、回放范围与稳定性
+GGUF 词表重建 SentencePiece 解码，保留问题前缀与文档的 token 边界。适配器的 legacy-cache 形状张量仅记录
+token 标记；真正 llama.cpp KV 只复用未变前缀，其他情况重算。跨窗口裁 KV、padding 和批输入不支持。保存的
+68 次算法评分调用可用记录的逐 token 损失重放上游控制流程并重建同一输出；该回放检查输入/缓存/输出契约，不重
+新计算模型 NLL。
+
+数值稳定性限制：原 CPU 可选 repack/extra-buffer 路径后续独立重复探针出现 NLL 最大差 0.020716、logits 差
+0.619009；最初局部检查通过不能说明后端可稳定重复。禁用 extra buffers 并清除 KV 后，短序列 12 次、247-token
+序列与改变续写检查差为 0，但完整 4×运行因 3GiB 可用内存保护终止，未得到该条件的完整压缩结果。因此 1629/806
+仅是已完成运行的真实记录个案，不是稳定配对基准。具体内核原因尚未定位；证据见 sources/7b-numeric-
+followup/的诊断、CHECKS-PASSED 与 SAFETY_STOP。
+
+评分吞吐只在 token-loss-check.json 的短序列测得约 25.91 token/s（1.003s）；算法两档实际评分 token 总数
+23368/10462、排序前向 129.30/127.24s、细粒度前向 683.61/224.69s，具有缓存与上下文依赖，不外推一般吞吐或与
+CUDA 速度比较。
+
+
+
+
+                                        G14    ·   14
+北京理工大学 · 自然语言处理课程          | G14 方法级复现报告
+
+
+
+附录 C 续 复现工作流与校验（不计正文）
+C.3 命令与文件工作流
+命令以下述固定目录布局为前提：run_pilot_v3.py、gguf_adapter_v3.py、replay_recorded_nll_v3.py、
+analyze_pilot_v3.py 同目录；旁置 pinned/、mistral-tokenizer-from-gguf.model 及 GGUF 模型；数据脚本固定读
+取/workspace/g14-local-main/repo/data/raw/nq-open-20_total_documents_gold_at_0.jsonl.gz。报告随附四脚
+本为已核对哈希的来源副本，代码/权重资源在完整课程材料中按清单配置。
+
+原运行入口：cd /workspace/g14-local-7b；依次执行 venv/bin/python run_pilot_v3.py → venv/bin/python
+replay_recorded_nll_v3.py → venv/bin/python analyze_pilot_v3.py。入口无 CLI 参数，默认输出 final-
+validated/。为保留基线，复跑应先把上述代码与资源布局复制到新的工作目录，使用同一解释器调用新目录的三个脚
+本，而不在已有 final-validated 上重复运行。预期输出为两档 core-result、compressed 文本、评分 scoring-
+trace、记录损失回放与 CSV；模型加载约 3.48s，两档压缩合计约 19.52 分钟，非一般机器耗时保证。
+
+C.4 版本、哈希与结果定位
+权重分发：TheBloke/Mistral-7B-v0.1-GGUF；文件 mistral-7b-v0.1.Q4_K_M.gguf；revision
+d4ae605152c8de0d6570cf624c083fa57dd0d551；SHA-256：
+ce6253d2e91adea0c35924b38411b0434fa18fcb90c52980ce68187dbcbbe40c。
+
+run_pilot_v3.py SHA-256：
+d22d4eebba0ee254e62935ddf29d20d52ae35943b314eea8d83fc8a782e3ba2d
+gguf_adapter_v3.py SHA-256：
+c37a902922af224b94c1634132fa9380ed6e5af15294b03a9443b9f7bfab9067
+
+官方 prompt_compressor.py SHA-256：
+814e02e8dfaf33c2cd91d3990c0ecd9c42c1cb11ca57b665730bcf8fb2e4a2a4
+GGUF 导出 SentencePiece 文件 SHA-256：
+0860d72fa3a673cad8405045ae8fe0de2b2f41c23a1cf261152035bdcb7d3f8c
+
+压缩 2×文本 SHA-256：
+2acbd10f5f140e71ff7394967bb5a2bab547c4c91ed046092467863fa89b50ab
+压缩 4×文本 SHA-256：
+15a8b6607908885f0f07af572e2316dfa25459ab7146e2865b3027bde786efbd
+
+直接证据位于 sources/7b-final-validated/：VERIFIED-SUCCESS.json、RUN-MANIFEST.json、runtime.json、
+comparison-analysis.json、ppt-results-table.csv、ppt-case-excerpts.json 及 scoring-trace.jsonl。artifact-
+sha256.json 登记 32 项文件，报告整合时文件哈希复核一致；这不表示模型前向数值可稳定重复。后续数值探针与保护
+退出证据另存 sources/7b-numeric-followup/，不替代本例压缩数值。剩余脚本与资源哈希见 RUN-MANIFEST。
+
+
+
+
+                                               G14   ·   15
+

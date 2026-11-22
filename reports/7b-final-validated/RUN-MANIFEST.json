@@ -1,0 +1,27 @@
+{
+  "time_shanghai": "2026-11-22 10:59:02.740419",
+  "model_verification": {
+    "url": "https://huggingface.co/TheBloke/Mistral-7B-v0.1-GGUF/resolve/d4ae605152c8de0d6570cf624c083fa57dd0d551/mistral-7b-v0.1.Q4_K_M.gguf",
+    "bytes": 4368438912,
+    "sha256": "ce6253d2e91adea0c35924b38411b0434fa18fcb90c52980ce68187dbcbbe40c",
+    "download_seconds": 103.61436009407043
+  },
+  "pinned_official_commit": "5a4c78ae18ab17a98cf997e8259354e546081d64",
+  "files_sha256": {
+    "run_pilot_v3.py": "d22d4eebba0ee254e62935ddf29d20d52ae35943b314eea8d83fc8a782e3ba2d",
+    "gguf_adapter_v3.py": "c37a902922af224b94c1634132fa9380ed6e5af15294b03a9443b9f7bfab9067",
+    "pinned/llmlingua/prompt_compressor.py": "814e02e8dfaf33c2cd91d3990c0ecd9c42c1cb11ca57b665730bcf8fb2e4a2a4",
+    "pinned/llmlingua/utils.py": "6f3c1d7bb349413de5d5e8474380df7bd82aa4fd6d50766da9596495ca2d62bc",
+    "mistral-tokenizer-from-gguf.model": "0860d72fa3a673cad8405045ae8fe0de2b2f41c23a1cf261152035bdcb7d3f8c",
+    "v3-preflight.json": "993ba7e0ab7bbead6523ab14adb9e90fd1d649ccf013f8fb5178d4d760d63bd5",
+    "replay_recorded_nll_v3.py": "4625c0e95cb5ed264db50bd91dbdbaf442e32302eb44df373f6591b4447a6d3e",
+    "analyze_pilot_v3.py": "d0757ef3693cd0d5bb88c1808f65adfab9744542045bf6a09710300d9461ef57"
+  },
+  "correction": "HF-compatible SentencePiece decode fixes raw llama.cpp leading dummy space, preserving get_prefix_length boundary. Actual preflight matched exactly 11 question/newline tokens; zero document tokens consumed.",
+  "same_experiment_parameters": "Same verified weights, CPUthreads2, context4096, seed42, n_batch128, n_ubatch64, ratios2/4, official algorithm and original first NQ 20-document item. No input truncation.",
+  "one_model_lock": "fcntl model-run.lock",
+  "known_invalid_attempts": [
+    "root pilot.log: result metadata serializer failure",
+    "retry-validated: independent replay found decoder-prefix incompatibility; output excluded from PPT and stopped before 4x complete"
+  ]
+}

@@ -9,3 +9,7 @@
 
 # Preserve evidence media bytes exactly.
 /evidence/** -text
+
+# Preserve hashed Mistral 7B CPU artifacts and official-algorithm proof bytes.
+/reports/7b-final-validated/** -text
+/reproduction/mistral7b_cpu/** -text

@@ -1,0 +1,28 @@
+{
+  "changed_parts": [
+    "ppt/notesSlides/notesSlide8.xml",
+    "ppt/notesSlides/notesSlide9.xml",
+    "ppt/media/image3.png",
+    "ppt/media/media1.mp4"
+  ],
+  "all_other_parts_byte_identical": true,
+  "p1_8_native_and_p9_xml_byte_identical": true,
+  "all_rels_unchanged": true,
+  "p9_raw_picture_timing_hlink_unchanged": true,
+  "internal_media_relationships": [
+    {
+      "Id": "rId2",
+      "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/video",
+      "Target": "../media/media1.mp4"
+    },
+    {
+      "Id": "rId1",
+      "Type": "http://schemas.microsoft.com/office/2007/relationships/media",
+      "Target": "../media/media1.mp4"
+    }
+  ],
+  "zip_extracted_video_sha256": "11432726bc5380c935624f8af439affd537a4676106b28cf893b5647a89f5cc6",
+  "zip_extracted_poster_sha256": "e53fe62531ed410a734f79ed2c74eb17547f0ae1a0da5d5b1dfe5fd20b69a525",
+  "video_bytes": 7303452,
+  "candidate_sha256": "a861a1d37533cffac2e7dc5993b1c4544db8ca43ba97e4c7beb4744dfeb694f7"
+}

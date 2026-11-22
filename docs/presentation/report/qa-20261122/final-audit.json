@@ -1,0 +1,26 @@
+{
+  "pages": {
+    "total": 13,
+    "body": 6,
+    "references": 1,
+    "appendix": 6
+  },
+  "original_pdf_unchanged": true,
+  "saved_answer_rescore": {
+    "slots": 300,
+    "mismatches": 0,
+    "em": {
+      "bm25_2x": 0.87,
+      "original": 0.92,
+      "bm25_4x": 0.64
+    },
+    "full_text_disagreement_slots": 2,
+    "full_text_disagreement_questions": 1
+  },
+  "bounds_violations": [],
+  "render_review": "All 13 pages rendered; visual montage review, detailed pages 4,5,6. No clipping seen.",
+  "new_inference_runs": 0,
+  "cpu_experiment_evidence": "sources/cpu-audit-20261122 and sources/cpu-gold-retention-20261122",
+  "report_editor_executed_new_experiments": false,
+  "record_level_means_independently_verified": true
+}

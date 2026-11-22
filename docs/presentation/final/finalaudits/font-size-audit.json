@@ -1,0 +1,279 @@
+{
+  "requirements": {
+    "title": 28,
+    "body": 20,
+    "table": 18
+  },
+  "findings": "Tables 18pt accepted; page/section identifiers 16–18pt and legacy footer10pt protected; P5 position-detail heading18pt existing protected. No body under20 added. P1 raster and P9 poster not native font runs.",
+  "slides": [
+    {
+      "slide": 1,
+      "below_20pt_runs": [
+        {
+          "size": 18,
+          "text": "1"
+        },
+        {
+          "size": 10,
+          "text": "NLP 2026 · G14 · LongLLMLingua 复现"
+        },
+        {
+          "size": 10,
+          "text": "P1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "below_20pt_runs": [
+        {
+          "size": 18,
+          "text": "2"
+        },
+        {
+          "size": 10,
+          "text": "NLP 2026 · G14 · LongLLMLingua 复现"
+        },
+        {
+          "size": 10,
+          "text": "P2"
+        },
+        {
+          "size": 18,
+          "text": "方法"
+        },
+        {
+          "size": 18,
+          "text": "EM"
+        },
+        {
+          "size": 18,
+          "text": "实测压缩比"
+        },
+        {
+          "size": 18,
+          "text": "original"
+        },
+        {
+          "size": 18,
+          "text": "92.0%"
+        },
+        {
+          "size": 18,
+          "text": "1.000x"
+        },
+        {
+          "size": 18,
+          "text": "BM25 2x"
+        },
+        {
+          "size": 18,
+          "text": "87.0%"
+        },
+        {
+          "size": 18,
+          "text": "2.001x"
+        },
+        {
+          "size": 18,
+          "text": "BM25 4x"
+        },
+        {
+          "size": 18,
+          "text": "64.0%"
+        },
+        {
+          "size": 18,
+          "text": "4.007x"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "below_20pt_runs": [
+        {
+          "size": 18,
+          "text": "3"
+        },
+        {
+          "size": 10,
+          "text": "NLP 2026 · G14 · LongLLMLingua 复现"
+        },
+        {
+          "size": 10,
+          "text": "P3"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "below_20pt_runs": [
+        {
+          "size": 18,
+          "text": "4"
+        },
+        {
+          "size": 10,
+          "text": "NLP 2026 · G14 · LongLLMLingua 复现"
+        },
+        {
+          "size": 10,
+          "text": "P4"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "below_20pt_runs": [
+        {
+          "size": 18,
+          "text": "5"
+        },
+        {
+          "size": 10,
+          "text": "NLP 2026 · G14 · LongLLMLingua 复现"
+        },
+        {
+          "size": 10,
+          "text": "P5"
+        },
+        {
+          "size": 18,
+          "text": "位置1 / 5 / 10 / 15 / 20 · EM%"
+        },
+        {
+          "size": 18,
+          "text": "original"
+        },
+        {
+          "size": 18,
+          "text": "84 / 84 / 84 / 85 / 86"
+        },
+        {
+          "size": 18,
+          "text": "Long 2x"
+        },
+        {
+          "size": 18,
+          "text": "83 / 83 / 82 / 84 / 84"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "below_20pt_runs": [
+        {
+          "size": 18,
+          "text": "6"
+        },
+        {
+          "size": 10,
+          "text": "NLP 2026 · G14 · LongLLMLingua 复现"
+        },
+        {
+          "size": 10,
+          "text": "P6"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "below_20pt_runs": [
+        {
+          "size": 18,
+          "text": "7"
+        },
+        {
+          "size": 10,
+          "text": "NLP 2026 · G14 · LongLLMLingua 复现"
+        },
+        {
+          "size": 10,
+          "text": "P7"
+        },
+        {
+          "size": 18,
+          "text": "方法"
+        },
+        {
+          "size": 18,
+          "text": "EM"
+        },
+        {
+          "size": 18,
+          "text": "差值"
+        },
+        {
+          "size": 18,
+          "text": "original"
+        },
+        {
+          "size": 18,
+          "text": "84.6%"
+        },
+        {
+          "size": 18,
+          "text": "—"
+        },
+        {
+          "size": 18,
+          "text": "Long 2x"
+        },
+        {
+          "size": 18,
+          "text": "83.2%"
+        },
+        {
+          "size": 18,
+          "text": "−1.4 pp"
+        },
+        {
+          "size": 18,
+          "text": "Long 4x"
+        },
+        {
+          "size": 18,
+          "text": "79.0%"
+        },
+        {
+          "size": 18,
+          "text": "−5.6 pp"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "below_20pt_runs": [
+        {
+          "size": 16,
+          "text": "B1"
+        },
+        {
+          "size": 10,
+          "text": "NLP 2026 · G14 · LongLLMLingua 复现"
+        },
+        {
+          "size": 10,
+          "text": "B1"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "below_20pt_runs": [
+        {
+          "size": 16,
+          "text": "B2"
+        },
+        {
+          "size": 10,
+          "text": "NLP 2026 · G14 · LongLLMLingua 复现"
+        },
+        {
+          "size": 10,
+          "text": "B2"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "time_shanghai": "2026-11-22 10:58:39.883090",
+  "model_parameters": 7241732096,
+  "model": "Mistral-7B-v0.1-Q4_K_M",
+  "llama_cpp_python": "0.3.16",
+  "torch": "2.8.0+cpu",
+  "python": "3.13.5",
+  "backend_system_info": "CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | ",
+  "load_seconds": 3.4819958549996954,
+  "cpu_threads": 2,
+  "n_ctx": 4096,
+  "n_batch": 128,
+  "n_ubatch": 64,
+  "gpu_layers": 0,
+  "logits_all": true,
+  "rss_after_load_bytes": 9466531840,
+  "available_after_load_bytes": 7715065856,
+  "upstream_commit": "5a4c78ae18ab17a98cf997e8259354e546081d64"
+}

@@ -25,3 +25,12 @@
 - `cpu-audit-20261122/verify-submission-clean-package.json`：无 NQ 的课程包范围。
 - `package-inventory-20261122.md`：71.7 MB 与精简策略。
 - `REPORT-DELTA-20261122.md`：给正式报告用的短补记。
+
+
+## 已核验的本机 7B 压缩（2026-11-22，final-validated）
+
+- `7b-final-validated/`：仅此目录为采用结果；不要使用 retry-validated 或更早失败输出。
+- 模型：Mistral-7B-v0.1 Q4_K_M，CPU，2 线程，ctx 4096。单条 20 文档。无读者 EM。
+- 便携检查：`reproduction/mistral7b_cpu/portable/run_mistral7b_cpu.py --dry-run`（不加载权重）。
+- 正式报告已换为 `docs/presentation/report/report.pdf`（15 页，sha256 `8b41374fd4965a64b0c50960d6a4fc64e01ebf4c16b09e25b8ae4ab6dd2dbd1c`）。不要再把 11 页或 13 页稿当作正式报告。
+- 最终完整演示稿与新 60 秒视频哈希尚未给出，本索引不把当前测试用 PPT 称为最终发表稿。

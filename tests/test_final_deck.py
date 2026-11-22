@@ -6,13 +6,58 @@ from pathlib import Path
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-PPTX_SHA = "b2bb8abaa8fd8ea8e6d981a81b1def2d4dc4a67d0ff2d404a893636c1196182f"
-PDF_SHA = "f66aece4f5cf68b120aa14af0570f448fe9e00dda57d490b0e3d39bccdc294bd"
-REPORT_PDF_SHA = "c22fdba0788021c922433eec6bdad154f52e564c7ee0dabd0a2d2fd36bde4c3e"
-VIDEO_SHA = "3192f268b4a9daf937678d4bd8c154bb7b380e9723858023cbbcc099862eb3d6"
-POSTER_SHA = "f0dcb9d32a98ee4822c44712450664f993b59d8a1553ddea65b8f5c86447b5a8"
+PPTX_SHA = "f2a9bad7ad8e56a4eedc6cc3ad571aa5479439a11286fa86fc141d98208df406"
+PDF_SHA = "1aaa362c2498f81b68be7acb9679db31256e2290cbabee7c2e8e56c751a4ec88"
+REPORT_PDF_SHA = "8b41374fd4965a64b0c50960d6a4fc64e01ebf4c16b09e25b8ae4ab6dd2dbd1c"
+VIDEO_SHA = "11432726bc5380c935624f8af439affd537a4676106b28cf893b5647a89f5cc6"
+POSTER_SHA = "e53fe62531ed410a734f79ed2c74eb17547f0ae1a0da5d5b1dfe5fd20b69a525"
 EMBEDDED_MP4_PART = "ppt/media/media1.mp4"
-EMBEDDED_POSTER_PART = "ppt/media/core-evidence-poster.png"
+EMBEDDED_POSTER_PART = "ppt/media/image3.png"
+VIDEO_DURATION_SECONDS = 60.0
+
+
+def mp4_duration_seconds(data: bytes) -> float:
+    """Read movie-header duration from an ISO BMFF / MP4 buffer."""
+
+    def boxes(buf: bytes, start: int, end: int):
+        i = start
+        while i + 8 <= end:
+            size = int.from_bytes(buf[i : i + 4], "big")
+            typ = buf[i + 4 : i + 8]
+            if size == 1:
+                if i + 16 > end:
+                    break
+                size = int.from_bytes(buf[i + 8 : i + 16], "big")
+                hdr = 16
+            elif size == 0:
+                size = end - i
+                hdr = 8
+            else:
+                hdr = 8
+            if size < hdr or i + size > end:
+                break
+            yield typ, i + hdr, i + size
+            i += size
+
+    def walk(buf: bytes, start: int, end: int):
+        for typ, payload, box_end in boxes(buf, start, end):
+            if typ in {b"moov", b"trak", b"mdia"}:
+                yield from walk(buf, payload, box_end)
+            elif typ == b"mvhd":
+                yield buf[payload:box_end]
+
+    mvhds = list(walk(data, 0, len(data)))
+    assert mvhds, "mp4 has no mvhd box"
+    body = mvhds[0]
+    version = body[0]
+    if version == 1:
+        timescale = int.from_bytes(body[20:24], "big")
+        duration = int.from_bytes(body[24:32], "big")
+    else:
+        timescale = int.from_bytes(body[12:16], "big")
+        duration = int.from_bytes(body[16:20], "big")
+    assert timescale > 0
+    return duration / timescale
 
 
 def test_final_deck_has_nine_slides_and_is_not_the_old_template():
@@ -26,7 +71,14 @@ def test_final_deck_has_nine_slides_and_is_not_the_old_template():
         slides = [name for name in archive.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml", name)]
         blob = b"\n".join(archive.read(name) for name in archive.namelist() if name.endswith(".xml"))
     assert len(slides) == 9
-    assert b"python -m json.tool reports/stage3-main/run.json" in blob
+    # Visible slides are the final complete deck: P8 is the Mistral 7B CPU case,
+    # not a QA-EM table and not a "CPU extension" title page.
+    assert "本地压缩实测".encode("utf-8") in blob
+    assert "Wilhelm Conrad Röntgen".encode("utf-8") in blob
+    assert b"1629" in blob
+    assert b"806" in blob
+    assert "本例4×满足预算，但未保留完整姓名。".encode("utf-8") in blob
+    assert b"stage3-main" in blob
     assert b"stage3-pilot-as-run" not in blob
 
 
@@ -38,7 +90,7 @@ def test_saved_pilot_snapshot_is_readable_and_split_is_pilot():
     assert "1、2、3、4、5、8、6、9、7" in order
 
 
-def test_formal_report_is_present_with_eleven_pages():
+def test_formal_report_is_present_with_fifteen_pages():
     report = ROOT / "docs/presentation/report/report.pdf"
     assert report.is_file()
     assert (ROOT / "docs/presentation/report/report.docx").is_file()
@@ -46,7 +98,7 @@ def test_formal_report_is_present_with_eleven_pages():
     assert (ROOT / "docs/presentation/report/SOURCES.md").is_file()
     assert hashlib.sha256(report.read_bytes()).hexdigest() == REPORT_PDF_SHA
     info = (ROOT / "docs/presentation/report/pdfinfo.txt").read_text()
-    assert "Pages:           11" in info
+    assert "Pages:           15" in info
 
 
 def test_pptx_embeds_unique_core_video_without_external_media():
@@ -77,9 +129,21 @@ def test_pptx_embeds_unique_core_video_without_external_media():
                     assert match is not None
                     video_targets.append(match.group(1).decode("utf-8"))
         assert video_targets, "expected internal video or media relationships"
-        # Targets are written as ../media/media1.mp4 from slide rels (v10 lite embedded part name).
+        # Targets are written as ../media/media1.mp4 from slide rels (embedded part name).
         assert all(target.endswith("media/media1.mp4") for target in video_targets)
         assert len(set(video_targets)) == 1
+
+
+def test_core_evidence_video_duration_is_sixty_seconds():
+    evidence = (ROOT / "evidence/core-evidence-60s.mp4").read_bytes()
+    assert hashlib.sha256(evidence).hexdigest() == VIDEO_SHA
+    duration = mp4_duration_seconds(evidence)
+    assert abs(duration - VIDEO_DURATION_SECONDS) < 1e-6
+    with ZipFile(ROOT / "docs/presentation/final/slides.pptx") as archive:
+        embedded = archive.read(EMBEDDED_MP4_PART)
+    assert abs(mp4_duration_seconds(embedded) - VIDEO_DURATION_SECONDS) < 1e-6
+    verify = (ROOT / "evidence/core-evidence-verify.json").read_text()
+    assert '"duration_seconds": 60.0' in verify or '"duration_seconds": 60' in verify
 
 
 def test_slides_pdf_is_static_and_has_no_workspace_video_links():

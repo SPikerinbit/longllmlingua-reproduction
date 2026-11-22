@@ -1,0 +1,233 @@
+{
+  "cached_forward_checks": [
+    {
+      "call": 27,
+      "past_length": 210,
+      "shared_prefix_with_previous_same_branch": 238,
+      "continuation_changed": true,
+      "actual_backend_reused_prefix": 0,
+      "full_prefix_fresh_evaluation": true
+    },
+    {
+      "call": 28,
+      "past_length": 199,
+      "shared_prefix_with_previous_same_branch": 227,
+      "continuation_changed": true,
+      "actual_backend_reused_prefix": 0,
+      "full_prefix_fresh_evaluation": true
+    },
+    {
+      "call": 29,
+      "past_length": 335,
+      "shared_prefix_with_previous_same_branch": 335,
+      "continuation_changed": true,
+      "actual_backend_reused_prefix": 0,
+      "full_prefix_fresh_evaluation": true
+    },
+    {
+      "call": 30,
+      "past_length": 324,
+      "shared_prefix_with_previous_same_branch": 324,
+      "continuation_changed": true,
+      "actual_backend_reused_prefix": 0,
+      "full_prefix_fresh_evaluation": true
+    },
+    {
+      "call": 31,
+      "past_length": 518,
+      "shared_prefix_with_previous_same_branch": 718,
+      "continuation_changed": true,
+      "actual_backend_reused_prefix": 0,
+      "full_prefix_fresh_evaluation": true
+    },
+    {
+      "call": 32,
+      "past_length": 507,
+      "shared_prefix_with_previous_same_branch": 707,
+      "continuation_changed": true,
+      "actual_backend_reused_prefix": 0,
+      "full_prefix_fresh_evaluation": true
+    },
+    {
+      "call": 33,
+      "past_length": 718,
+      "shared_prefix_with_previous_same_branch": 839,
+      "continuation_changed": true,
+      "actual_backend_reused_prefix": 0,
+      "full_prefix_fresh_evaluation": true
+    },
+    {
+      "call": 34,
+      "past_length": 707,
+      "shared_prefix_with_previous_same_branch": 828,
+      "continuation_changed": true,
+      "actual_backend_reused_prefix": 0,
+      "full_prefix_fresh_evaluation": true
+    },
+    {
+      "call": 35,
+      "past_length": 901,
+      "shared_prefix_with_previous_same_branch": 911,
+      "continuation_changed": true,
+      "actual_backend_reused_prefix": 0,
+      "full_prefix_fresh_evaluation": true
+    },
+    {
+      "call": 36,
+      "past_length": 890,
+      "shared_prefix_with_previous_same_branch": 900,
+      "continuation_changed": true,
+      "actual_backend_reused_prefix": 0,
+      "full_prefix_fresh_evaluation": true
+    },
+    {
+      "call": 37,
+      "past_length": 1075,
+      "shared_prefix_with_previous_same_branch": 1075,
+      "continuation_changed": true,
+      "actual_backend_reused_prefix": 0,
+      "full_prefix_fresh_evaluation": true
+    },
+    {
+      "call": 38,
+      "past_length": 1064,
+      "shared_prefix_with_previous_same_branch": 1064,
+      "continuation_changed": true,
+      "actual_backend_reused_prefix": 0,
+      "full_prefix_fresh_evaluation": true
+    },
+    {
+      "call": 39,
+      "past_length": 1222,
+      "shared_prefix_with_previous_same_branch": 1222,
+      "continuation_changed": true,
+      "actual_backend_reused_prefix": 0,
+      "full_prefix_fresh_evaluation": true
+    },
+    {
+      "call": 40,
+      "past_length": 1211,
+      "shared_prefix_with_previous_same_branch": 1211,
+      "continuation_changed": true,
+      "actual_backend_reused_prefix": 0,
+      "full_prefix_fresh_evaluation": true
+    },
+    {
+      "call": 65,
+      "past_length": 182,
+      "shared_prefix_with_previous_same_branch": 194,
+      "continuation_changed": true,
+      "actual_backend_reused_prefix": 0,
+      "full_prefix_fresh_evaluation": true
+    },
+    {
+      "call": 66,
+      "past_length": 171,
+      "shared_prefix_with_previous_same_branch": 183,
+      "continuation_changed": true,
+      "actual_backend_reused_prefix": 0,
+      "full_prefix_fresh_evaluation": true
+    },
+    {
+      "call": 67,
+      "past_length": 280,
+      "shared_prefix_with_previous_same_branch": 288,
+      "continuation_changed": true,
+      "actual_backend_reused_prefix": 0,
+      "full_prefix_fresh_evaluation": true
+    },
+    {
+      "call": 68,
+      "past_length": 269,
+      "shared_prefix_with_previous_same_branch": 277,
+      "continuation_changed": true,
+      "actual_backend_reused_prefix": 0,
+      "full_prefix_fresh_evaluation": true
+    },
+    {
+      "call": 69,
+      "past_length": 428,
+      "shared_prefix_with_previous_same_branch": 565,
+      "continuation_changed": true,
+      "actual_backend_reused_prefix": 0,
+      "full_prefix_fresh_evaluation": true
+    },
+    {
+      "call": 70,
+      "past_length": 417,
+      "shared_prefix_with_previous_same_branch": 554,
+      "continuation_changed": true,
+      "actual_backend_reused_prefix": 0,
+      "full_prefix_fresh_evaluation": true
+    }
+  ],
+  "all_checked_prefixes_unchanged": true,
+  "all_cached_calls_fresh_backend": true,
+  "independent_changed_continuation_numerical_AB": {
+    "prefix_tokens": 5,
+    "text_a": "The capital of France is Paris. It is known for art.",
+    "text_b": "The capital of France is Lyon. It is known for food.",
+    "input_a": [
+      [
+        1,
+        415,
+        5565,
+        302,
+        4843,
+        349,
+        5465,
+        28723,
+        661,
+        349,
+        2651,
+        354,
+        1524,
+        28723
+      ]
+    ],
+    "input_b": [
+      [
+        1,
+        415,
+        5565,
+        302,
+        4843,
+        349,
+        10319,
+        266,
+        28723,
+        661,
+        349,
+        2651,
+        354,
+        2887,
+        28723
+      ]
+    ],
+    "cached_changed_loss": [
+      10.749703407287598,
+      0.016553591936826706,
+      0.9103097915649414,
+      1.5705556869506836,
+      0.2728586494922638,
+      4.031021595001221,
+      0.9386283159255981,
+      5.839681625366211,
+      3.3863179683685303
+    ],
+    "fresh_changed_loss": [
+      10.749703407287598,
+      0.016553591936826706,
+      0.9103097915649414,
+      1.5705556869506836,
+      0.2728586494922638,
+      4.031021595001221,
+      0.9386283159255981,
+      5.839681625366211,
+      3.3863179683685303
+    ],
+    "max_abs_difference": 0.0,
+    "same_loaded_model": true
+  },
+  "unsupported": "cross-window cache surgery; batches; padding"
+}

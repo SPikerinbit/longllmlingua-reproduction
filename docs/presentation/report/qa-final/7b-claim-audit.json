@@ -1,0 +1,44 @@
+{
+  "validated_artifact_hash_count": 32,
+  "all_match": true,
+  "workflow_source_hashes_match": true,
+  "input_context_tokens": 3451,
+  "with_question_tokens": 3462,
+  "output_tokens": [
+    1629,
+    806
+  ],
+  "standard_budgets": [
+    1725,
+    862
+  ],
+  "upstream_soft_budgets": [
+    1721,
+    860
+  ],
+  "both_budget_systems_pass": true,
+  "long_full_alias_retained": [
+    true,
+    false
+  ],
+  "bm25_target_output_tokens": [
+    1725,
+    862
+  ],
+  "bm25_matched_output_tokens": [
+    1629,
+    802
+  ],
+  "all_bm25_full_aliases_retained": true,
+  "trace_rows": 70,
+  "preflight_rows": 2,
+  "algorithm_calls": 68,
+  "algorithm_call_ids": "3-70",
+  "recorded_loss_control_flow_replay_match": true,
+  "independent_model_nll_recompute": false,
+  "native_backend_repeat_stable": false,
+  "stable_backend_full_compression_available": false,
+  "editor_added_inference_calls": 0,
+  "conditions": "One fixed first NQ record, complete20 documents; Mistral7B Q4_K_M CPU2threads",
+  "rejected_outputs_included": false
+}

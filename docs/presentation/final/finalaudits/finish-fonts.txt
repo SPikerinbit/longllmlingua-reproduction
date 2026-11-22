@@ -1,0 +1,5 @@
+/workspace/slides/g14-final-gHgjkK/preview-g1-media.pptx: 4 font(s), 2 missing that change visible text
+  Noto Sans CJK SC: 259 text run(s), 31 other [installed]
+  Inconsolata: 4 text run(s), 0 other [installed]
+  等线 (theme): 0 text run(s), 36 other [missing, renders as Noto Sans]
+  等线 Light (theme): 0 text run(s), 1 other [missing, renders as Noto Sans]

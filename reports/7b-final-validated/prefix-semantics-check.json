@@ -1,0 +1,8 @@
+{
+  "prefix": "who got the first nobel prize in physics\n\n",
+  "matched_prefix_tokens": 11,
+  "expected_prefix_tokens": 11,
+  "decoded_prefix": "who got the first nobel prize in physics\n\n",
+  "no_context_tokens_consumed": true,
+  "decoder": "Exact GGUF-vocabulary SentencePiece, HF-compatible dummy-prefix removal"
+}

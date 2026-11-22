@@ -1,0 +1,33 @@
+{
+  "instruction_tokens_with_default_BOS": 1,
+  "question_tokens_with_default_BOS": 10,
+  "context_segment_token_lengths_with_BOS": [
+    225,
+    153,
+    179,
+    153,
+    190,
+    176,
+    175,
+    177,
+    148,
+    171,
+    189,
+    149,
+    165,
+    174,
+    155,
+    164,
+    163,
+    193,
+    162,
+    172
+  ],
+  "sum_context_segment_token_lengths": 3433,
+  "internal_target_tokens_float": {
+    "2": 1721.0,
+    "4": 860.0
+  },
+  "formula": "(instruction_len + question_len + sum(context_lens))*rate - instruction_len; question not subtracted because concate_question=False",
+  "counting_note": "These are upstream internal soft fine-budget values, not standardized context-only floor(3451/ratio) or DeepSeek-tokenizer budgets."
+}

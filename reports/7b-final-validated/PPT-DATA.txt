@@ -1,0 +1,16 @@
+仅采用 final-validated；retry-validated 是已排除的适配器调试记录。
+条件：Mistral-7B-v0.1 / Q4_K_M / CPU 2线程 / 官方 LongLLMLingua 算法。
+样本：固定首题、完整20文档；1题不是100题统计。
+原始上下文：3451 Mistral tokens（加问题3462）。
+2×：1629 tokens；实际2.118×；816.95秒；完整答案姓名字符串保留。
+4×：806 tokens；实际4.282×；354.14秒；完整答案姓名字符串未保留（Wilhelm 被删）。
+本进程峰值RSS：9.14 GiB；不是4.07GiB权重文件大小。
+两档均无上下文预算超限：标准化预算1725/862；上游内部软目标1721/860。
+问题：who got the first nobel prize in physics
+原文片段：The first Nobel Prize in Physics was awarded in 1901 to Wilhelm Conrad Röntgen
+2×真实片段：The first Nobel Prize in Physics was awarded in 1901 to Wilhelm Conrad Röntgen
+4×真实片段：The first Nob Prize in Physics was in 1901 Conrad Röntgen
+同Mistral计数器BM25：2×1725 tokens、4×862 tokens，完整答案姓名字符串均保留；匹配Long输出预算时为1629和802 tokens，均保留。
+这是字符串保留个案，不是QA EM；不能宣称此个案Long胜过BM25。
+两档全部68次算法评分调用经记录NLL独立回放，输入IDs、缓存边界、压缩文本及重分词IDs全一致。
+固定种子42；官方源码未改；量化Mistral条件不与历史Llama2/DeepSeek计数主表混算。

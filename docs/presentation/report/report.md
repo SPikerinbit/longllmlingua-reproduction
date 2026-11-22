@@ -1,15 +1,15 @@
-# LongLLMLingua 方法级复现报告
+# LongLLMLingua 复现报告
 
-BIT 自然语言处理课程　G14
-2026年11月21日（Asia/Shanghai）
+BIT 自然语言处理课程　G14 / P15
+2026年11月22日（Asia/Shanghai）
 
-摘要　针对长上下文问答中的冗余与位置偏置，本文整理并核验 G14 已有的 LongLLMLingua 复现记录。CUDA pilot 100题上，2×压缩 EM 为83.2%，原始提示为84.6%；按题配对的差值95%区间为[−6.2, +3.0]个百分点。独立NPU实验表明问题感知文档筛选作用较大，但本批次未获得端到端加速。本文仅作既有实验汇编与离线核验，不声称重新推理。
+摘要　本文以Natural Questions多文档问答复现LongLLMLingua，并检验压缩、证据保留与运行开销的关系。历史CUDA 100题中，Long 2×的EM为83.2%，原始提示84.6%，配对差95%区间[−6.2,+3.0]pp；NPU消融显示问题感知排序贡献突出，但未获端到端加速。同100题的CPU BM25诊断中，2×/4×答案字符串保留率为75%/55%。本地量化Mistral-7B还完成官方算法的单题20文档执行：3451 token压至1629/806，4×删掉答案姓名的一部分，揭示预算满足与关键信息保留的差别。
 
 ## 1　问题与复现范围
 
-LongLLMLingua[1]通过提高与问题相关的信息密度、调整信息位置并恢复输出子序列，缓解长提示的成本与性能问题。本文检验三个问题：同一问答设置下能否在2×/4×压缩后保留准确率；哪些模块贡献较大；输入缩短是否转化为整条流水线加速。
+LongLLMLingua[1]通过提高与问题相关的信息密度、调整信息位置并恢复输出子序列，缓解长提示的成本与性能问题。本文检验问答准确率、模块贡献与端到端效率，并结合100题BM25诊断和本地量化7B执行，分析压缩预算如何影响证据保留。
 
-范围限定为 Natural Questions 的20文档多文档问答版本[2,3]与固定 pilot 100题、五个gold位置；不覆盖原论文全部基准、训练或GPT-3.5绝对分数。问答模型替换为deepseek-flash，因此属于方法级而非逐数值复现。500题仅有清单，不作为已完成结果。
+范围限定为 Natural Questions 的20文档多文档问答版本[2,3]与固定 pilot 100题、五个gold位置；不覆盖原论文全部基准、训练或GPT-3.5绝对分数。历史问答模型为deepseek-flash，本地执行采用量化Mistral-7B；这是方法级、缩规模及模型迁移复现。500题仅有清单。
 
 ## 2　方法与实现差异
 
@@ -19,7 +19,7 @@ LongLLMLingua[1]通过提高与问题相关的信息密度、调整信息位置�
 
 粗粒度阶段以文档条件下的问题及restrict后缀的困惑度刻画相关性；细粒度阶段利用问题感知对比困惑度迭代选择token，并按文档排名动态分配预算。压缩后的提示送入黑盒问答模型，恢复模块在问答后对输出作子序列恢复[1,4]。
 
-主比较关闭文档重排序，以保留五位置干预；重排序另列消融。固定实现中的k=2映射在当前路径无效，τ_ins=0.85与τ_que=0.9预压缩未实现；动态比率0.3按排名线性分配，不能宣称与论文控制完全等价[5]。
+主比较关闭文档重排序，以保留五位置干预；重排序另列消融。历史固定实现中的k=2映射在当前路径无效，τ_ins=0.85与τ_que=0.9预压缩未实现；动态比率0.3按排名线性分配，不能宣称与论文控制完全等价[5]。
 
 
 <!-- PAGE BREAK -->
@@ -42,20 +42,19 @@ LongLLMLingua[1]通过提高与问题相关的信息密度、调整信息位置�
 
 主指标沿用首行best_subspan_em：先取模型回答第一行，再按上游规范化规则检查参考答案子串。它不是语义正确性判定，否定句提及答案也可能得1分。统计先在每题内平均五位置，再计算方法与original的题内差值；以题目为单位配对bootstrap 2000次，seed=42，保留同题全部位置，报告95%区间[7]。不能把500槽当作500道独立题。
 
-所有方法共享题单、可见输入、模板、问答设置与计数口径。硬预算目标为⌊原始完整提示本地token数/目标倍率⌋；压缩器最多3轮收紧预算，保留超标槽而不删失。库内context_budget=“+100”是软余量，不是最终合格标准。恢复只作用于回答，且采用DeepSeek分词器，区别于论文恢复粒度[5]。
+历史问答批次内各方法共享题单、可见输入、模板、问答设置与计数口径。其硬预算目标为⌊原始完整提示本地token数/目标倍率⌋；压缩器最多3轮收紧预算，保留超标槽而不删失。库内context_budget=“+100”是软余量，不是最终合格标准。恢复只作用于回答，且采用DeepSeek分词器，区别于论文恢复粒度[5]。
 
 本地预算仅计提示文本，不含API聊天封装；阶段一300槽的API输入均比本地多4 token，不能将文本长度直接当账单。压缩率均值是逐槽比值的平均，不等于API输入总量之比。temperature=0和返回fingerprint亦不足以证明不可变模型快照。
 
-### 3.3　分阶段验收与证据等级
+### 3.3　分阶段验收与本地执行条件
 
-| 批次 | 槽数与结果 | 解释 |
+阶段一smoke为20题×5位置×3方法，保存回答的EM为92.0/87.0/64.0%；11月22日重新评分300槽，与原首行分数不一致0。阶段二20题×5位置×4方法的预算合格396/400；4个异常均属同题Long 4×，不能写成全部满足预算。完整验收与测试记录移至附录A。[6,13]
+
+| 实验 | 模型与计数器 | 用途 |
 | --- | --- | --- |
-| 阶段一 smoke | 20×5×3=300；EM 92.0/87.0/64.0% | 依次为original/BM25 2×/4×；预算300/300 |
-| 阶段二 smoke | 20×5×4=400；预算396/400 | canonical run a1bd…；4槽超标，不写成全合格 |
-| 历史离线审计 | 阶段一重评分不一致0；API 0 | 原记录耗时2.055秒，不是推理效率 |
-| 本机完整pytest | 77/77、退出0；问答API 0 | 2026-11-21 17:46:58–17:47:02（北京时间）[12] |
-
-阶段一已记录五个公开gz校验和一致、20题跨位置文档集合与gold位置检查失败0。阶段二4个异常均为同题Long 4×，目标742，实测749/751/754/753 token；只报告现象，不推断完整缓存中尚未核实的根因。兼容旧分支stage_3的394/400不作为本报告口径。
+| CUDA/NPU历史问答 | LLaMA-2-7B-Chat压缩；DeepSeek计数 | EM、消融与效率 |
+| CPU 100题诊断 | BM25；同上DeepSeek计数 | 证据保留，问题级区间 |
+| CPU 1题×2档 | Mistral-7B-v0.1 Q4_K_M；Mistral计数 | 官方算法实际执行与压缩个案 |
 
 
 <!-- PAGE BREAK -->
@@ -116,7 +115,7 @@ Long 2×相对original为−1.4pp，95% CI [−6.2, +3.0]跨0：数据未明确�
 
 ### 5.2　端到端效率而非仅token节约
 
-效率独立run 2a7f4accf6127178a76b共1200槽（12方法×100个共同题目—位置槽）。每方法去掉同一个首槽后为99槽，位置分布19/20/20/20/20；它们不是99道独立题。表3保留主要参照，完整12行见随附CSV。
+效率run 2a7f4accf6127178a76b共1200槽（12方法×100共同题目—位置槽）。每方法去同一首槽后99槽，位置19/20/20/20/20，不是99道独立题。完整12行见CSV。
 
 表3　NPU同批次耗时（秒）与峰值分配内存（十进制GB）；p50/p95分别为中位数/95分位。
 
@@ -128,14 +127,43 @@ Long 2×相对original为−1.4pp，95% CI [−6.2, +3.0]跨0：数据未明确�
 | Long 2× | 5.23 | 1.12 | 6.45 / 7.49 | 16.43 |
 | Long 4× | 7.38 | 1.05 | 8.57 / 12.88 | 14.99 |
 
-端到端包含压缩、API与恢复及流程开销。Long 2×为6.45秒，对比original 1.12秒，没有端到端加速；压缩开销在本批次占主导。各组件分位数不能直接相加得到总分位数。效率不等于API账单，也不包含Cursor会话计时；CUDA与NPU耗时不可相加。
+端到端含压缩、API、恢复与流程开销。Long 2×为6.45秒，original为1.12秒：压缩开销占主导，无端到端加速。组件分位数不可直接相加；效率不等于API账单，CUDA与NPU耗时不拼接。
 
 
 <!-- PAGE BREAK -->
 
-## 6　真实案例与误差边界
+## 6　压缩预算与关键信息保留
 
-附录B列出S1-01至S1-13的真实首行、参考答案、token和分数，均来自阶段一run d54b3118c61ea4930624并与canonical预测核对一致。13槽仅覆盖4题，不是13道独立问题，亦非阶段三LongLLMLingua逐样本误差集。
+### 6.1　100题BM25诊断：证据在场不等于答对
+
+在固定pilot 100题×五位置上重新执行original/BM25 2×/4×共1500槽；1000个BM25槽预算超标0，倍率2.001659×/4.006015×。筛选仅接收可见题目和文档，压缩后再检查答案别名。字符串保留指规范化后的官方别名仍为提示的连续子串。对100题内五位置先平均，再配对bootstrap 10000次（seed42），结果见图3左。[13,14]
+
+![图](figures/compression-evidence.png)
+
+图3　左：100题BM25字符串保留及问题级95%区间；右：1题Long量化Mistral条件的上下文token数。两面板分母与分词器不同。[14,15]
+
+BM25 2×/4×保留率为75% [66,83]/55% [45,65]；相对原始下降25pp [−34,−17]/45pp [−55,−35]，4×−2×为−20pp [−28,−12]。20题在2×保留、4×丢失，反向0；金文档入选73%/50%，平均排名7.26。例如5c55f7345b73的金文档排名8，2×选10篇而4×选5篇，丢失“enforcing racially separated educational facilities”。五位置结果相同源于BM25入选集合与排列无关，不说明阅读器位置鲁棒性。
+
+24题别名亦见于非金文档，6题含短于4字符的别名；排除两类风险后的75题上为66.7%/48.0%。原始100%只是数据答案在场的上限，不能替代历史回答EM；完整跨度与补充字段检验见附录A。
+
+### 6.2　量化7B执行：预算合格仍可损伤答案
+
+固定NQ首题、完整20文档，在CPU 2线程上执行未改动的官方Long算法，评分后端由GGUF适配器连接Mistral-7B-v0.1 Q4_K_M。上下文3451 Mistral token（含问题3462），不截输入、不事后裁切；两档结果如下，完整协议与回放见附录C。[15]
+
+| 方法/预算档 | 输出token | 实测倍率 | 耗时(s) | 完整姓名在场 |
+| --- | --- | --- | --- | --- |
+| Long 2× | 1629 | 2.118× | 816.95 | 是 |
+| Long 4× | 806 | 4.282× | 354.14 | 否 |
+| BM25 2× / 4× | 1725 / 862 | 2.001× / 4.003× | 0.019 / 0.007 | 均是 |
+
+问句为“who got the first nobel prize in physics”。Long 2×保留“Wilhelm Conrad Röntgen”，4×片段变为“The first Nob Prize in Physics was in 1901 Conrad Röntgen”，删除了Wilhelm。以Long实际输出量匹配预算时，BM25输出1629/802 token且均保留完整姓名。此例不支持Long优于BM25；它验证本地执行路径，显示更紧预算可破坏细粒度实体信息。只有1题，未运行阅读器或计算新EM；Mistral计数不与历史DeepSeek倍率混算。
+
+
+<!-- PAGE BREAK -->
+
+## 7　回答案例与误差边界
+
+附录B保留阶段一S1-01至S1-13的真实首行、参考答案、token和分数，与canonical预测一致。13槽覆盖4题，不是阶段三Long逐样本误差集。
 
 | 真实槽索引 | 观察 | 可支持的解释 |
 | --- | --- | --- |
@@ -148,57 +176,63 @@ Long 2×相对original为−1.4pp，95% CI [−6.2, +3.0]跨0：数据未明确�
 
 恢复负例中，Bantu Education Act回答截短后由1变0；Cracker Barrel两个位置输出替换为“645 stores in 44 states”等文本后得0。缺完整缓存与参考上下文，仅支持恢复可能损害既定EM，不声称已定位全部根因[8]。
 
-## 7　局限、代码与AI辅助披露
+## 8　讨论、局限与复现证据
 
-结论受单一数据集、100题、五位置及问答模型替代限制。硬预算、恢复分词器与无效k映射偏离论文；API版本非不可变快照。未预注册等效界值，消融区间未作多重比较校正，小差异不作稳健优劣结论。
+问答结论限于单一数据集、100题及五位置，7B仅1题。历史硬预算、恢复分词器与无效k映射偏离论文；API非不可变快照。未预注册等效界值，消融区间未作多重比较校正。
 
-CUDA型号、阶段四CANN及阶段二/三/四完整输出、压缩/问答缓存和校验和仍缺，不能独立重放全部推理；阶段一canonical预测已核验。历史tokenizers 0.21.0/0.21.4与本机离线0.22.1分开，阶段二16.67 GB与效率16.428 GB不合并。
+历史original在答案字符串在场时EM仍只有84.6%，证据在场并非答对的充分条件；4×丢失别名也不排除借助其他表述或内部知识答对。100题诊断定位BM25检索瓶颈，7B个案补充实体内部删词证据；NPU排序收益与之相容，但跨条件不能构成中介因果检验。
 
-代码依赖锁定版本的LLMLingua与Lost in the Middle；本文档更新未改源码或原结果。AI辅助仅用于汇编、写作、图表与排版，不生成模型回答、压缩文本或案例。2026-11-21初版所载43项为历史回传，当时未在报告环境亲跑。同日17:46:58–17:47:02（北京时间），本机完整pytest为77/77、退出0，问答API调用0；配齐公开NQ与固定分词器后，原72过/5因缺资源失败已解决[12]。这是离线代码/记录核验，不是重新推理3500槽，原分数未改。
+证据分三层：阶段一有300条保存回答可重评分；阶段三有CUDA汇总、分位置表及既有配对区间；阶段四有4700行轻量分数/预算/耗时指标，可离线重建消融与效率表，但不含完整回答。阶段二仅有验收摘要及少量样例。完整压缩/问答缓存未取得，本文不从聚合量反造原始回答；详细证据入口与版本见附录A。
 
-受控Cursor回答仍缺、无新分数，不把对话当DeepSeek API。代推进不冒充成员亲历，未代勾自检。占位包已生成，P号及四人登记信息仍缺。60秒核心演示视频已完成，CPU重算/评分与历史GPU/NPU结果分开展示；真人讲述计时及本人确认仍缺，不承诺满分。
+代码依赖锁定版LLMLingua与Lost in the Middle。AI辅助整理、分析、写作与排版；分数和案例来自保存记录或实际CPU程序。报告编辑未改仓库或原始结果。CPU实际程序输出包含本地7B官方算法压缩；未调用付费API或补造阅读器回答。
 
-## 8　结论
+## 9　结论
 
-本次方法级证据支持LongLLMLingua较传统压缩基线保留更多问答性能，问题感知排序贡献突出；但2×未证成等效，4×有预算超标，且本批次无端到端加速。结论受批次、计数口径和缺失原始输出限制。
+历史方法级比较中LongLLMLingua较传统基线保留更多问答性能，问题感知排序贡献突出；2×未证成等效，4×有18槽超预算，NPU批次无端到端加速。BM25由2×收紧至4×使字符串保留下降20pp；量化7B个案则在满足预算时删掉完整实体的一部分。两类证据分别揭示文档出局与细粒度信息受损，压缩质量、预算和运行效率必须共同衡量。
 
 
 <!-- PAGE BREAK -->
 
 ## 参考文献与公开来源（不计正文）
 
-正文为前5页。以下为参考文献及来源索引；公开网页核对日期：2026年11月21日（Asia/Shanghai）。文献作者以ACL Anthology正式条目核对，版权人不代替合著者名单。
+正文为前6页。以下为参考文献及来源索引；论文正式条目与课程规范于2026年11月22日（Asia/Shanghai）核对。新增实验为随附本地证据，不将未发布目录写作公开网页。
 
-[[1] Jiang, H., Wu, Q., Luo, X., Li, D., Lin, C.-Y., Yang, Y., & Qiu, L. 2024. LongLLMLingua: Accelerating and Enhancing LLMs in Long Context Scenarios via Prompt Compression. ACL 2024 (Long Papers). 本报告对照arXiv:2310.06839v2。 [点击来源]](https://aclanthology.org/2024.acl-long.91/)
+[[1] Jiang, H., Wu, Q., Luo, X., Li, D., Lin, C.-Y., Yang, Y., & Qiu, L. 2024. LongLLMLingua: Accelerating and Enhancing LLMs in Long Context Scenarios via Prompt Compression. ACL 2024 (Long Papers). 本报告对照arXiv:2310.06839v2。](https://aclanthology.org/2024.acl-long.91/)
 
-[[2] Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., & Liang, P. 2024. Lost in the Middle: How Language Models Use Long Contexts. Transactions of the Association for Computational Linguistics, 12:157–173. [点击来源]](https://aclanthology.org/2024.tacl-1.9/)
+[[2] Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., & Liang, P. 2024. Lost in the Middle: How Language Models Use Long Contexts. Transactions of the Association for Computational Linguistics, 12:157–173.](https://aclanthology.org/2024.tacl-1.9/)
 
-[[3] Kwiatkowski, T., et al. 2019. Natural Questions: A Benchmark for Question Answering Research. Transactions of the Association for Computational Linguistics, 7:453–466. [点击来源]](https://aclanthology.org/Q19-1026/)
+[[3] Kwiatkowski, T., et al. 2019. Natural Questions: A Benchmark for Question Answering Research. Transactions of the Association for Computational Linguistics, 7:453–466.](https://aclanthology.org/Q19-1026/)
 
-[[4] Jiang, H., Wu, Q., Lin, C.-Y., Yang, Y., & Qiu, L. 2023. LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models. EMNLP 2023. [点击来源]](https://aclanthology.org/2023.emnlp-main.825/)
+[[4] Jiang, H., Wu, Q., Lin, C.-Y., Yang, Y., & Qiu, L. 2023. LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models. EMNLP 2023.](https://aclanthology.org/2023.emnlp-main.825/)
 
-[[5] G14. 论文参数与固定实现对照（stage2-parameter-map.md）；记录k映射、预压缩、计数和恢复的差异。 [点击来源]](https://github.com/SPikerinbit/longllmlingua-reproduction/blob/a64294fe86584395e87a33867261094ff4cbf596/docs/stage2-parameter-map.md)
+[[5] G14. 论文参数与固定实现对照（stage2-parameter-map.md）；记录k映射、预压缩、计数和恢复的差异。](https://github.com/SPikerinbit/longllmlingua-reproduction/blob/a64294fe86584395e87a33867261094ff4cbf596/docs/stage2-parameter-map.md)
 
-[[6] G14. 阶段一离线审计、canonical预测与13槽案例；stage1-foundation公开记录。 [点击来源]](https://github.com/SPikerinbit/longllmlingua-reproduction/blob/fba1b896f889d30087280cbe57f8e5c0d161ac03/reports/stage1-supplement/cases.md)
+[[6] G14. 阶段一离线审计、canonical预测与13槽案例；stage1-foundation公开记录。](https://github.com/SPikerinbit/longllmlingua-reproduction/blob/fba1b896f889d30087280cbe57f8e5c0d161ac03/reports/stage1-supplement/cases.md)
 
-[[7] G14. CUDA pilot主比较：run.json、summary.json与stats.json；stage3-main-comparison公开记录。 [点击来源]](https://github.com/SPikerinbit/longllmlingua-reproduction/blob/e07ac7726faa364e15b1ff6b2ab0299c0aa84883/reports/stage3-main/stats.json)
+[[7] G14. CUDA pilot主比较：run.json、summary.json与stats.json；stage3-main-comparison公开记录。](https://github.com/SPikerinbit/longllmlingua-reproduction/blob/e07ac7726faa364e15b1ff6b2ab0299c0aa84883/reports/stage3-main/stats.json)
 
-[[8] G14. 独立NPU消融、效率与恢复负例；stage4-ablation-efficiency公开记录。 [点击来源]](https://github.com/SPikerinbit/longllmlingua-reproduction/tree/f08b229b3b650ab7c82aa366ba83a895d87f5fe9/reports/stage4-ablation-efficiency)
+[[8] G14. 独立NPU消融、效率与恢复负例；stage4-ablation-efficiency公开记录。](https://github.com/SPikerinbit/longllmlingua-reproduction/tree/f08b229b3b650ab7c82aa366ba83a895d87f5fe9/reports/stage4-ablation-efficiency)
 
-[[9] Microsoft. LLMLingua公开实现，锁定提交5a4c78ae18ab17a98cf997e8259354e546081d64。 [点击来源]](https://github.com/microsoft/LLMLingua/tree/5a4c78ae18ab17a98cf997e8259354e546081d64)
+[[9] Microsoft. LLMLingua公开实现，锁定提交5a4c78ae18ab17a98cf997e8259354e546081d64。](https://github.com/microsoft/LLMLingua/tree/5a4c78ae18ab17a98cf997e8259354e546081d64)
 
-[[10] Lost in the Middle. 数据、问答模板及评分代码，锁定提交29b8a6d042ce29abccee3db1a73171a107d7e6af。 [点击来源]](https://github.com/nelson-liu/lost-in-the-middle/tree/29b8a6d042ce29abccee3db1a73171a107d7e6af)
+[[10] Lost in the Middle. 数据、问答模板及评分代码，锁定提交29b8a6d042ce29abccee3db1a73171a107d7e6af。](https://github.com/nelson-liu/lost-in-the-middle/tree/29b8a6d042ce29abccee3db1a73171a107d7e6af)
 
-[[11] BIT自然语言处理课程. 2026年课程要求，第七节。验收由课程方判定，本文不推定评分。 [点击来源]](https://nlp.hltbit.top/2026/materials/w01/classroom/requirements.html)
+[[11] BIT自然语言处理课程. 2026年课程要求，第七节。验收由课程方判定，本文不推定评分。](https://nlp.hltbit.top/2026/materials/w01/classroom/requirements.html)
 
-[[12] G14. 2026-11-21本机离线核验记录：命令、JUnit、资源SHA与四阶段审计随附sources/local-verification/。被测代码为main bdb11d3；链接指向代码提交，不冒充已推送的证据目录。 [点击来源]](https://github.com/SPikerinbit/longllmlingua-reproduction/commit/bdb11d3b3e39523594c0ffcd6c058f6fb7bca1b4)
+[[12] G14. 2026-11-21本机离线核验记录：命令、JUnit、资源SHA与四阶段审计随附sources/local-verification/。被测代码为main bdb11d3；链接指向代码提交，不冒充已推送的证据目录。](https://github.com/SPikerinbit/longllmlingua-reproduction/commit/bdb11d3b3e39523594c0ffcd6c058f6fb7bca1b4)
 
-本地随附SOURCES.md给出来源清单、对应批次、锁定分支头与文件SHA-256；sources/保存实际用于报告的轻量表格与案例。原论文PDF位于用户指定本地目录；图1标注原文图号。本文新绘图2仅从真实分位置汇总重绘，未添加模拟点。
+[13] G14. CPU压缩与保存回答重评分，2026-11-22。随附sources/cpu-audit-20261122/；脚本cpu_audit_20261122.py。
+
+[14] G14. Gold answer string retention，2026-11-22。随附sources/cpu-gold-retention-20261122/；脚本cpu_gold_retention_20261122.py。本地代码基线5b19f83c24d4affabb4cbacb0aa707cbf6f75370。
+
+[15] G14. 本地Mistral-7B-v0.1 Q4_K_M官方算法执行、记录损失回放及后续数值诊断，2026-11-22。随附sources/7b-final-validated/及7b-workflow/；仅采用VERIFIED-SUCCESS.json确认的两档结果。
+
+本地随附SOURCES.md给出来源清单、对应批次、锁定分支头与文件SHA-256；sources/保存实际用于报告的轻量表格与案例。原论文PDF位于用户指定本地目录；图1标注原文图号。图2/3均由真实记录绘制；图3区分100题统计与单题执行。
 
 
 <!-- PAGE BREAK -->
 
-## 附录A　可追溯性与待补清单（不计正文）
+## 附录A　运行来源与证据范围（不计正文）
 
 ### A.1　锁定资源与真实运行
 
@@ -206,7 +240,7 @@ CUDA型号、阶段四CANN及阶段二/三/四完整输出、压缩/问答缓存
 
 阶段四已记录环境：Python 3.12.0，torch 2.7.1，torch-npu 2.7.1.post2，transformers 4.53.1，tokenizers 0.21.4，numpy 1.26.4，accelerate 1.0.1；设备Ascend910B4。CANN版本未登记，不能以npu-smi版本替代。
 
-本机离线核验环境为Python 3.13.5、tokenizers 0.22.1，与上述推理环境分开。prepare已配齐公开NQ五gz与上述固定revision的官方tokenizer.json；六文件SHA与清单一致，不载权重、不调用付费API。tokenizer SHA-256：
+11月21日离线核验环境为Python 3.13.5、tokenizers 0.22.1，与上述推理环境分开。prepare已配齐公开NQ五gz与上述固定revision的官方tokenizer.json；六文件SHA与清单一致，不载权重、不调用付费API。tokenizer SHA-256：
 c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b。
 
 | 阶段 / run_id | 证据定位（仓库路径） |
@@ -222,19 +256,35 @@ c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b。
 阶段一canonical预测SHA-256：
 cac37c9e84678f2f591af8c4f6ccdb7a69d010cf71eae5678b85109bcb27bd62。该校验和与原审计、本机新审计一致；13槽首行、分数与token均已核对，主比较与消融分数未改。
 
-### A.2　源稿差异处理记录
+### A.2　CPU扩展与指标边界
 
-| 项目 | 本报告处理 |
-| --- | --- |
-| stage2旧394/400 | 推荐分支口径396/400；旧兼容副本单独说明，不混用run |
-| PPT中的pilot配置入口 | 仓库不存在独立pilot-as-run配置文件；只引用真实run.json快照 |
-| 当前77/77 | 2026-11-21本机全套pytest全过；31/36/43/44是历史不同子集/回传，非同一全套口径。43为当日报告初版回传，当时未亲跑；详见[12] |
-| 环境与显存差异 | 阶段二CANN 8.5.2不外推至阶段四；tokenizers与峰值GB并列差异不暗改 |
-| 公开资源与资料包 | 缺tokenizer/NQ导致的5项失败已解决；占位包与60秒核心实录已完成，登记及本人确认仍缺 |
+CPU环境：8逻辑核、MemTotal 16386416 kB（约15.6 GiB）、Python 3.13.5、tokenizers 0.22.1；本次CPU实验不加载LLM。新增两脚本均以固定分词器计数，压缩后才读取参考元数据。全部1500槽与问题级统计、差值区间、样例保存在[13,14]。
 
-### A.3　实际剩余缺口
+跨度诊断：long_answer在原始金文档的逐字覆盖仅23%，故未报告完整长答案跨度保留指标。chunked_long_answer在100题原始金文档中均逐字在场，压缩后的出现率为original 100%、2× 72%、4× 47%，仅作补充字符串诊断。
 
-仍缺CUDA型号、阶段四CANN、阶段二/三/四完整逐条输出及压缩/问答缓存与校验和、受控Cursor回答、P号与四人登记信息、本人确认及真人讲述计时。公开资源已齐，课程占位包已生成但登记未齐。60秒1920×1080核心视频配中文讲解及字幕；真实GUI终端素材经剪辑，样本独立补拍。展示入口配置、字段隔离、已完成CPU BM25的3289→1644→822及gold丢失、保存回答评分边界和历史CUDA/NPU表。无现场GPU/NPU/Long新推理，非六章连续实时演算。视频为evidence/core-evidence-60s.mp4；文稿、字幕、剪辑对照及SHA见SOURCES。内嵌PPT制作中，未验证Windows播放；未代勾本人确认。
+保存回答重评分仍采用首行best_subspan_em，300槽不一致0。全文匹配仅在同一题的2槽与官方首行分数不同，不能替换官方EM。阶段三既有区间bootstrap 2000次；新增保留实验10000次，两者指标、推理来源和重复次数分别记录。
+
+### A.3　可用证据与实际缺口
+
+阶段一保留300条回答与13个案例；阶段二保留验收及4条accepted-sample；阶段三保留run、summary、stats与verification；阶段四保留4700行轻量metrics，可重建消融/效率表。阶段二/三完整逐条回答、阶段四完整回答及各阶段压缩/问答缓存和校验和未取得。CUDA具体型号、阶段四CANN版本未登记。完整检索记录见sources/cpu-audit-20261122/UNAVAILABLE-RAW-OUTPUTS.md；其中“不能重跑”仅指缺原条件；本报告已另列量化7B的实际执行。
+
+项目编号为G14/P15；四名成员姓名、实际分工及成员2—4个人运行/核验确认未提供，未代填或代勾。本报告保留已有证据和实际运行条件，不代填成员个人确认。
+
+
+<!-- PAGE BREAK -->
+
+## 附录A续　验收与环境核验（不计正文）
+
+| 批次 | 槽数与结果 | 解释 |
+| --- | --- | --- |
+| 阶段一 smoke | 20×5×3=300；EM 92.0/87.0/64.0% | 依次为original/BM25 2×/4×；预算300/300 |
+| 阶段二 smoke | 20×5×4=400；预算396/400 | canonical run a1bd…；4槽超标，不写成全合格 |
+| 历史离线审计 | 阶段一重评分不一致0；API 0 | 原记录耗时2.055秒，不是推理效率 |
+| 本机完整pytest | 77/77、退出0；问答API 0 | 2026-11-21 17:46:58–17:47:02（北京时间）[12] |
+
+阶段一已记录五个公开gz校验和一致、20题跨位置文档集合与gold位置检查失败0。阶段二4个异常均为同题Long 4×，目标742，实测749/751/754/753 token；只报告现象，不推断完整缓存中尚未核实的根因。兼容旧分支stage_3的394/400不作为本报告口径。
+
+补充核验不改变模型分数：阶段一300个API输入比本地提示多4 token；完整pytest的77/77来源为11月21日历史本机日志。以上与11月22日新增的CPU实验时间、耗时和指标分开，CPU耗时不与NPU推理耗时拼接。
 
 
 <!-- PAGE BREAK -->
@@ -402,3 +452,64 @@ The Astros moved to the American League after the 2017 American League Champions
 诊断：无诊断标记。
 
 可复查来源：reports/stage1-supplement/cases.md与canonical predictions.jsonl。本报告13条槽不代表13道独立问题，且不能替代尚缺的阶段二/三完整逐条记录。
+
+
+<!-- PAGE BREAK -->
+
+## 附录C　量化7B方法、运行与核验（不计正文）
+
+### C.1　固定条件与预算口径
+
+样本为已有gold_at_0语料的首条NQ记录，question/index预先固定，输入完整20文档，gold只在输出冻结后评价。该1题独立于100题BM25统计；历史压缩器为LLaMA-2-7B-Chat，本条件为Mistral-7B-v0.1 Q4_K_M（7,241,732,096参数）。官方LongLLMLingua提交5a4c78ae18ab17a98cf997e8259354e546081d64的排序、文档过滤、动态预算、阈值与迭代删词和组装未改，适配器仅替换初始化、tokenizer与因果评分后端。
+
+| 项目 | 固定值 |
+| --- | --- |
+| 运行环境 | Python3.13.5；torch2.8.0+cpu；llama-cpp-python0.3.16；CPU-only，2线程 |
+| 模型与上下文 | Q4_K_M GGUF；n_ctx4096；n_batch128；n_ubatch64；logits_all=True；seed42 |
+| 算法 | rate0.5/0.25；iterative_size200；动态比率0.3；condition_compare=True；question after；原文档顺序 |
+| 过滤与组装 | context/token过滤开启，sentence过滤关闭；context_budget=+100；concate_question=False |
+| 计数和预算 | Mistral计数：上下文3451，含问题3462；标准上下文预算1725/862；上游软目标1721/860 |
+| 资源与计时 | 加载3.48s；2×/4×压缩816.95/354.14s；进程峰值RSS9.14GiB；两档无预算超限 |
+
+两档输出1629/806均低于两种预算，不作压缩后强裁。评分调用最大上下文1871/1071，小于4096，未隐藏截输入。模型加载前要求MemAvailable>7.8GiB；单进程锁防并发，默认监测并保留3GiB可用内存，不足即退出75。RSS是进程内存，不等于4,368,438,912字节权重文件。
+
+### C.2　评分适配器、回放范围与稳定性
+
+GGUF词表重建SentencePiece解码，保留问题前缀与文档的token边界。适配器的legacy-cache形状张量仅记录token标记；真正llama.cpp KV只复用未变前缀，其他情况重算。跨窗口裁KV、padding和批输入不支持。保存的68次算法评分调用可用记录的逐token损失重放上游控制流程并重建同一输出；该回放检查输入/缓存/输出契约，不重新计算模型NLL。
+
+数值稳定性限制：原CPU可选repack/extra-buffer路径后续独立重复探针出现NLL最大差0.020716、logits差0.619009；最初局部检查通过不能说明后端可稳定重复。禁用extra buffers并清除KV后，短序列12次、247-token序列与改变续写检查差为0，但完整4×运行因3GiB可用内存保护终止，未得到该条件的完整压缩结果。因此1629/806仅是已完成运行的真实记录个案，不是稳定配对基准。具体内核原因尚未定位；证据见sources/7b-numeric-followup/的诊断、CHECKS-PASSED与SAFETY_STOP。
+
+评分吞吐只在token-loss-check.json的短序列测得约25.91 token/s（1.003s）；算法两档实际评分token总数23368/10462、排序前向129.30/127.24s、细粒度前向683.61/224.69s，具有缓存与上下文依赖，不外推一般吞吐或与CUDA速度比较。
+
+
+<!-- PAGE BREAK -->
+
+## 附录C续　复现工作流与校验（不计正文）
+
+### C.3　命令与文件工作流
+
+命令以下述固定目录布局为前提：run_pilot_v3.py、gguf_adapter_v3.py、replay_recorded_nll_v3.py、analyze_pilot_v3.py同目录；旁置pinned/、mistral-tokenizer-from-gguf.model及GGUF模型；数据脚本固定读取/workspace/g14-local-main/repo/data/raw/nq-open-20_total_documents_gold_at_0.jsonl.gz。报告随附四脚本为已核对哈希的来源副本，代码/权重资源在完整课程材料中按清单配置。
+
+原运行入口：cd /workspace/g14-local-7b；依次执行 venv/bin/python run_pilot_v3.py → venv/bin/python replay_recorded_nll_v3.py → venv/bin/python analyze_pilot_v3.py。入口无CLI参数，默认输出final-validated/。为保留基线，复跑应先把上述代码与资源布局复制到新的工作目录，使用同一解释器调用新目录的三个脚本，而不在已有final-validated上重复运行。预期输出为两档core-result、compressed文本、评分scoring-trace、记录损失回放与CSV；模型加载约3.48s，两档压缩合计约19.52分钟，非一般机器耗时保证。
+
+### C.4　版本、哈希与结果定位
+
+权重分发：TheBloke/Mistral-7B-v0.1-GGUF；文件mistral-7b-v0.1.Q4_K_M.gguf；revision d4ae605152c8de0d6570cf624c083fa57dd0d551；SHA-256：
+ce6253d2e91adea0c35924b38411b0434fa18fcb90c52980ce68187dbcbbe40c。
+
+run_pilot_v3.py SHA-256：
+d22d4eebba0ee254e62935ddf29d20d52ae35943b314eea8d83fc8a782e3ba2d
+gguf_adapter_v3.py SHA-256：
+c37a902922af224b94c1634132fa9380ed6e5af15294b03a9443b9f7bfab9067
+
+官方prompt_compressor.py SHA-256：
+814e02e8dfaf33c2cd91d3990c0ecd9c42c1cb11ca57b665730bcf8fb2e4a2a4
+GGUF导出SentencePiece文件SHA-256：
+0860d72fa3a673cad8405045ae8fe0de2b2f41c23a1cf261152035bdcb7d3f8c
+
+压缩2×文本SHA-256：
+2acbd10f5f140e71ff7394967bb5a2bab547c4c91ed046092467863fa89b50ab
+压缩4×文本SHA-256：
+15a8b6607908885f0f07af572e2316dfa25459ab7146e2865b3027bde786efbd
+
+直接证据位于sources/7b-final-validated/：VERIFIED-SUCCESS.json、RUN-MANIFEST.json、runtime.json、comparison-analysis.json、ppt-results-table.csv、ppt-case-excerpts.json及scoring-trace.jsonl。artifact-sha256.json登记32项文件，报告整合时文件哈希复核一致；这不表示模型前向数值可稳定重复。后续数值探针与保护退出证据另存sources/7b-numeric-followup/，不替代本例压缩数值。剩余脚本与资源哈希见RUN-MANIFEST。

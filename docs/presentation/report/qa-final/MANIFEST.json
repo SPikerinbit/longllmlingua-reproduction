@@ -1,0 +1,56 @@
+{
+  "title": "LongLLMLingua 复现报告",
+  "course_group": "G14",
+  "paper": "P15",
+  "timezone": "Asia/Shanghai",
+  "pages": {
+    "body": 6,
+    "references": 1,
+    "appendix": 8,
+    "total": 15
+  },
+  "deliverables": {
+    "report.md": {
+      "bytes": 38986,
+      "sha256": "36ca93fbbb9ea729ad08ca43de0e65f8e245ea1a69e1dc0c3489f7b513827109"
+    },
+    "report.pdf": {
+      "bytes": 988393,
+      "sha256": "8b41374fd4965a64b0c50960d6a4fc64e01ebf4c16b09e25b8ae4ab6dd2dbd1c"
+    },
+    "report.docx": {
+      "bytes": 417351,
+      "sha256": "b8601a5229e2f5dff690f48e2725e28922807cb73092b0deb774fdad75927c8b"
+    }
+  },
+  "charts": [
+    "figures/paper-figure2.png",
+    "figures/stage3-position.png",
+    "figures/compression-evidence.png",
+    "figures/cpu-retention-ci.png"
+  ],
+  "only_local7b_results_source": "/workspace/g14-local-7b/final-validated",
+  "7b_audit": "qa/7b-claim-audit.json",
+  "cpu_audit": "qa/cpu-record-verification.json",
+  "final_pdf_audit": "qa/final-audit.json",
+  "case_count": 13,
+  "case_unique_questions": 4,
+  "case_source_unchanged": true,
+  "preserved_checkpoints": {
+    "/workspace/reports/g14-core-final/report.pdf": "c22fdba0788021c922433eec6bdad154f52e564c7ee0dabd0a2d2fd36bde4c3e",
+    "/workspace/reports/g14-20261122-cpu-extended/report.pdf": "dc6a0a718e83e2d9e350ac7d187342e44830831c1c34ccdcd20b69e058966af7",
+    "/workspace/reports/g14-final-before-20261122-1123/report.pdf": "3b9d119ab6b057ba4cff037fb1a65764297897b66c7aa2d40b5a135420afbadb",
+    "/workspace/reports/g14-final-before-20261122-1446/report.pdf": "25ea0571064eafb5480a289a7f094a55addfa8e5638d7a28fdc523ba10d5ea23"
+  },
+  "not_performed": [
+    "PPT editing",
+    "Git write",
+    "upload",
+    "publish",
+    "Release",
+    "new reader generation",
+    "new demo-run metric inclusion"
+  ],
+  "numeric_scope_audit": "qa/numeric-scope-audit.json",
+  "classification": "Completed single-case native CPU run; recorded-loss algorithm replay; extended native-repeatability limitation documented; no stable-backend full compression result"
+}

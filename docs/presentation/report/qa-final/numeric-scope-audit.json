@@ -1,0 +1,18 @@
+{
+  "diagnosis_nll_max_abs": 0.020716369152069092,
+  "diagnosis_logits_max_abs": 0.6190086603164673,
+  "local_probe_only": {
+    "repeat_passes": 12,
+    "long_input_tokens": 247,
+    "max_repeat_nll_abs": 0,
+    "changed_continuation_max_abs": 0
+  },
+  "stable_full4x_result": false,
+  "recorded_loss_replay_not_model_forward_recompute": true,
+  "no_inference_executed_by_editor": true,
+  "followup_files": {
+    "CHECKS-PASSED.json": "ddb8772c2d885d97ed875edee3d3f735382b349a3d39c3ce36499fb9b652845b",
+    "SAFETY_STOP.json": "ee00ce74701cdd52d5ae119caae6a15ab38ce11a80a5c75802b697ff48c527ff",
+    "CAPTURE-NUMERIC-DIAGNOSIS.json": "616de702aa1a9c793ca4a3bf8e0f59faf1075aa92b887ff78a32b500d342fe82"
+  }
+}

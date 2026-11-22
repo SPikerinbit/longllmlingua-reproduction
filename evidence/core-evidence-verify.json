@@ -1,49 +1,16 @@
 {
-  "sha256": {
-    "mp4": "3192f268b4a9daf937678d4bd8c154bb7b380e9723858023cbbcc099862eb3d6",
-    "poster": "f0dcb9d32a98ee4822c44712450664f993b59d8a1553ddea65b8f5c86447b5a8",
-    "srt": "c5032092117b79f7e90428af2b7e5f5e10a89923410042f8004e22be770a51b7",
-    "wav": "29fe007d963cdd84a6a05684f71bd694ba7b00d6b10fc4e47459f59bcbfb0291",
-    "mp3": "18f108ad1c9cb4fcfc8a12756d4d902461ff0514659741c5a41781638a35f9ec"
-  },
-  "sizes": {
-    "mp4": 6954031,
-    "poster": 419251,
-    "srt": 1246,
-    "wav": 11520078,
-    "mp3": 701732
-  },
-  "probe": {
-    "format": {
-      "duration": "60.010000",
-      "size": "6954031",
-      "bit_rate": "927049"
-    },
-    "streams": [
-      {
-        "codec_name": "h264",
-        "profile": "Constrained Baseline",
-        "width": 1280,
-        "height": 720,
-        "pix_fmt": "yuv420p",
-        "level": 31,
-        "avg_frame_rate": "15/1",
-        "nb_frames": "900",
-        "bit_rate": "820610",
-        "refs": 1,
-        "has_b_frames": 0,
-        "bits_per_raw_sample": 8
-      },
-      {
-        "codec_name": "aac",
-        "profile": "LC",
-        "avg_frame_rate": "0/0",
-        "nb_frames": "2586",
-        "sample_rate": "44100",
-        "channels": 2,
-        "bit_rate": "103142"
-      }
-    ],
-    "notes": "Video stream duration is 60.000s (900 frames at 15 fps). Container duration is 60.010s. AAC bitrate is the measured stream value; encode target was 128 kbps CBR-style setting."
-  }
+  "file": "core-evidence-60s.mp4",
+  "bytes": 7303452,
+  "sha256": "11432726bc5380c935624f8af439affd537a4676106b28cf893b5647a89f5cc6",
+  "duration_seconds": 60.0,
+  "frames": 900,
+  "width": 1280,
+  "height": 720,
+  "fps": 15,
+  "video_codec": "h264 Constrained Baseline Level 3.1 yuv420p",
+  "audio_codec": "AAC-LC 44.1 kHz stereo",
+  "source_name": "g14-7b-evidence-60s.mp4",
+  "ending_caption": "预算达标之外，还要检查完整人名的保留。",
+  "no_reader_EM": true,
+  "notes": "Course package uses the standard filename core-evidence-60s.mp4 with these bytes. Process footage and the validated compression case are presented separately; see FACTUAL-AUDIT.md and SHOT-MAP.md."
 }

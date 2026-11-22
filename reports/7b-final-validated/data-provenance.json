@@ -1,0 +1,10 @@
+{
+  "source_file": "/workspace/g14-local-main/repo/data/raw/nq-open-20_total_documents_gold_at_0.jsonl.gz",
+  "source_gzip_sha256": "69a8dd87a45f07fb3ed9b804917a89db975cd6e488682fc838edca029cc3881f",
+  "record_index": 0,
+  "question": "who got the first nobel prize in physics",
+  "document_count": 20,
+  "all_20_visible_source_titles_texts_used": true,
+  "canonical_raw_item_sha256": "0d8b96a7aae15f5bf700b32a528a10e5454ee0204d92321e8ad8147ee7215d35",
+  "sample_selection": "First record fixed before compression; no gold-based sample selection"
+}

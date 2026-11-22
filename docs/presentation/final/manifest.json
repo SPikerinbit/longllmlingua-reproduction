@@ -1,0 +1,93 @@
+{
+  "files": [
+    {
+      "path": "contact.jpg",
+      "bytes": 182113,
+      "sha256": "eb3f9cc178dab66c94067b268b5f0606284aedd1ca23f58328c2f54205e41305"
+    },
+    {
+      "path": "finalaudits/NOTES.md",
+      "bytes": 20363,
+      "sha256": "b870f82a55b030b52629c26c8ca1152ee587f40de3a627c9ce383c4036da543c"
+    },
+    {
+      "path": "finalaudits/embedded-ffprobe.json",
+      "bytes": 4452,
+      "sha256": "7e36aa0804bc6e8b728fc992575163ff37f2cea07ca43901fb3e4b943f3f9060"
+    },
+    {
+      "path": "finalaudits/finish-byte-audit.json",
+      "bytes": 1098,
+      "sha256": "52b8ce2db24372f70a12fe322f15e9f0114d1ebd0968537a4cff66877adee8f9"
+    },
+    {
+      "path": "finalaudits/finish-final-schema.txt",
+      "bytes": 52,
+      "sha256": "a6fe7653463771d5253645e2189559cbc89924bdc4d5dcb4e9b6abecca4e4458"
+    },
+    {
+      "path": "finalaudits/finish-fonts.txt",
+      "bytes": 365,
+      "sha256": "1d14dbac4bcaee5fc06401cc7583b44434677ed038dae59d3eac3792d72ed36e"
+    },
+    {
+      "path": "finalaudits/finish-overlap.txt",
+      "bytes": 70,
+      "sha256": "deebc246055baab38d96afd85826eca4669db3eb3c770dfdc7a00f46aee72bfc"
+    },
+    {
+      "path": "finalaudits/finish-review.json",
+      "bytes": 1012,
+      "sha256": "38f7e05e670bf6fd7694a8163a02166d464c51fef45fc5b8ce058b931bfdd2e6"
+    },
+    {
+      "path": "finalaudits/font-size-audit.json",
+      "bytes": 5112,
+      "sha256": "a6d48917b1ba0883792863fcfaef286d82ac4f66fd64320d8d425f1291443ef7"
+    },
+    {
+      "path": "finalaudits/g1-media-protection-audit.json",
+      "bytes": 999,
+      "sha256": "3f3a28416dab80fe843bff1a6b784aa112cb39660e9ec87ca61b073d6dab24cc"
+    },
+    {
+      "path": "finalaudits/g1-media-validation.json",
+      "bytes": 910,
+      "sha256": "407653cbd04ae0a74fde481d6fe20bf47039eb1d7c612d00c60fcf158b06f21a"
+    },
+    {
+      "path": "finalaudits/original-evidence-notes.md",
+      "bytes": 15057,
+      "sha256": "fd6fa140c1b0625aa7514249b4348d7f9a351ead0e93c89396d9547db8fb3839"
+    },
+    {
+      "path": "finalaudits/pdf-audit.json",
+      "bytes": 297,
+      "sha256": "ab33aff30c9c357ca2bb03c8c44bd949556b8b4d62058aeb6f6b1e83f8fffd53"
+    },
+    {
+      "path": "finalaudits/video-FACTUAL-AUDIT.md",
+      "bytes": 2734,
+      "sha256": "0527fe4506ea9a2d6d1d5d6a6a5155dcc032c5556d669ec3b5d71b03de1a2311"
+    },
+    {
+      "path": "finalaudits/video-SHOT-MAP.md",
+      "bytes": 1380,
+      "sha256": "aaafc434ffe4fa0258f7888ed70adf5912decb6f89b8576b3f36765a96f44dc3"
+    },
+    {
+      "path": "slides.pdf",
+      "bytes": 587322,
+      "sha256": "1aaa362c2498f81b68be7acb9679db31256e2290cbabee7c2e8e56c751a4ec88"
+    },
+    {
+      "path": "slides.pptx",
+      "bytes": 8059881,
+      "sha256": "f2a9bad7ad8e56a4eedc6cc3ad571aa5479439a11286fa86fc141d98208df406"
+    }
+  ],
+  "slides": 9,
+  "pdf_pages": 9,
+  "video_duration_seconds": 60,
+  "pptx_hash_matches_working_final": true
+}

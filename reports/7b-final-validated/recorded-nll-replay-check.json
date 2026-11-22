@@ -1,0 +1,20 @@
+{
+  "method": "No model loaded. Unchanged pinned official algorithm rerun with recorded real per-token NLL and independent GGUF-derived SentencePiece tokenizer. Every scoring input ID, prefix-cache length, condition mode/position and final text/IDs verified.",
+  "cases": [
+    {
+      "ratio": 2,
+      "exact_text_and_all_result_fields_match": true,
+      "exact_output_ids_match": true,
+      "scoring_calls_replayed": 38,
+      "output_sha256": "2acbd10f5f140e71ff7394967bb5a2bab547c4c91ed046092467863fa89b50ab"
+    },
+    {
+      "ratio": 4,
+      "exact_text_and_all_result_fields_match": true,
+      "exact_output_ids_match": true,
+      "scoring_calls_replayed": 30,
+      "output_sha256": "15a8b6607908885f0f07af572e2316dfa25459ab7146e2865b3027bde786efbd"
+    }
+  ],
+  "real_inference_added": false
+}

@@ -1,0 +1,20 @@
+{
+  "source": "candidate ZIP-extracted media-verification/embedded.mp4",
+  "codec_duration": "PASS 60.000s / 900 frames / 1280x720 / 15fps / H264 Constrained Baseline3.1 / yuv420p / CABAC0 / B0 / refs1 / keyframes every30frames / AAC-LC44100 stereo",
+  "decoder": "full video+audio decode completed with no errors",
+  "faststart_atoms": [
+    "ftyp",
+    "moov",
+    "free",
+    "mdat"
+  ],
+  "embedded_hash_matches_supplied": true,
+  "normal_internal_relations": true,
+  "ppaction_media_empty_rid_preserved": true,
+  "60000ms_timing_preserved": true,
+  "schema": "OK vs prior",
+  "overlap": "no findings",
+  "poster_render": "P9 inspected; no clipping/overlap; exact enlarged geometry retained",
+  "visual_audio_review": "parent-provided PASS, not a Windows PowerPoint playback test",
+  "remaining": "Windows PowerPoint playback/audio and human timing not tested; existing 等线/等线 Light absent on box"
+}

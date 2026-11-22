@@ -1,0 +1,220 @@
+{
+  "dataset": "nq-open-20_total_documents_gold_at_0.jsonl.gz",
+  "record_index": 0,
+  "item": {
+    "question": "who got the first nobel prize in physics",
+    "answers": [
+      "Wilhelm Conrad Röntgen"
+    ],
+    "ctxs": [
+      {
+        "title": "List of Nobel laureates in Physics",
+        "text": "The first Nobel Prize in Physics was awarded in 1901 to Wilhelm Conrad Röntgen, of Germany, who received 150,782 SEK, which is equal to 7,731,004 SEK in December 2007.  John Bardeen is the only laureate to win the prize twice—in 1956 and 1972. Maria Skłodowska-Curie also won two Nobel Prizes, for physics in 1903 and chemistry in 1911. William Lawrence Bragg was, until October 2014, the youngest ever Nobel laureate; he won the prize in 1915 at the age of 25. Two women have won the prize: Curie and Maria Goeppert-Mayer (1963). As of 2017, the prize has been awarded",
+        "hasanswer": true,
+        "isgold": true
+      },
+      {
+        "id": "628725",
+        "title": "Nobel Prize in Physics",
+        "text": "receive a diploma, a medal and a document confirming the prize amount. Nobel Prize in Physics The Nobel Prize in Physics () is a yearly award given by the Royal Swedish Academy of Sciences for those who have made the most outstanding contributions for mankind in the field of physics. It is one of the five Nobel Prizes established by the will of Alfred Nobel in 1895 and awarded since 1901; the others being the Nobel Prize in Chemistry, Nobel Prize in Literature, Nobel Peace Prize, and Nobel Prize in Physiology or Medicine. The first Nobel Prize in Physics was",
+        "score": "1.6234328",
+        "hasanswer": false,
+        "original_retrieval_index": 0,
+        "isgold": false
+      },
+      {
+        "id": "4107064",
+        "title": "Norwegian Americans",
+        "text": "science, Ernest Lawrence won the Nobel Prize in Physics in 1939. Lars Onsager won the 1968 Nobel Prize in Chemistry. Norman Borlaug, father of the Green Revolution, won the Nobel Peace Prize in 1970. Christian B. Anfinsen won the Nobel Prize for chemistry in 1972. Ivar Giaever won the Nobel Prize in Physics 1973. Carl Richard Hagen is noted for his work in physics. In engineering, Clayton Jacobson II is credited with the invention of the modern personal watercraft. Ole Singstad was a pioneer of underwater tunnels. Ole Evinrude invented the first outboard motor with practical commercial application, recognizable today",
+        "score": "1.6037977",
+        "hasanswer": false,
+        "original_retrieval_index": 1,
+        "isgold": false
+      },
+      {
+        "id": "628713",
+        "title": "Nobel Prize in Physics",
+        "text": "Nobel Prize in Physics The Nobel Prize in Physics () is a yearly award given by the Royal Swedish Academy of Sciences for those who have made the most outstanding contributions for mankind in the field of physics. It is one of the five Nobel Prizes established by the will of Alfred Nobel in 1895 and awarded since 1901; the others being the Nobel Prize in Chemistry, Nobel Prize in Literature, Nobel Peace Prize, and Nobel Prize in Physiology or Medicine. The first Nobel Prize in Physics was awarded to physicist Wilhelm Röntgen in recognition of the extraordinary services he",
+        "score": "1.5958772",
+        "hasanswer": false,
+        "original_retrieval_index": 2,
+        "isgold": false
+      },
+      {
+        "id": "2112526",
+        "title": "École normale supérieure (Paris)",
+        "text": "was also awarded the Abel prize. In addition, eight \"normaliens\" have gone on to receive the Nobel Prize in Physics: Claude Cohen-Tannoudji, Pierre-Gilles de Gennes, Albert Fert, Alfred Kastler, Gabriel Lippmann, Louis Néel, Jean Baptiste Perrin and Serge Haroche, while other ENS physicists include such major figures as Paul Langevin, famous for developing Langevin dynamics and the Langevin equation. Alumnus Paul Sabatier won the Nobel Prize in Chemistry. A ranking of universities worldwide based on ratios of alumni to Nobel prize-winners published in 2016 by American scholars Stephen Hsu and Jonathan Wai placed ENS as the first university worldwide, far",
+        "score": "1.5804691",
+        "hasanswer": false,
+        "original_retrieval_index": 3,
+        "isgold": false
+      },
+      {
+        "id": "628714",
+        "title": "Nobel Prize in Physics",
+        "text": "rendered by the discovery of the remarkable rays (or x-rays). This award is administered by the Nobel Foundation and widely regarded as the most prestigious award that a scientist can receive in physics. It is presented in Stockholm at an annual ceremony on 10 December, the anniversary of Nobel's death. Through 2018, a total of 209 individuals have been awarded the prize. Only three women (1.4% of laureates) have won the Nobel Prize in Physics: Marie Curie in 1903, Maria Goeppert Mayer in 1963, and Donna Strickland in 2018. Alfred Nobel, in his last will and testament, stated that his",
+        "score": "1.5673295",
+        "hasanswer": false,
+        "original_retrieval_index": 4,
+        "isgold": false
+      },
+      {
+        "id": "3549152",
+        "title": "E. C. George Sudarshan",
+        "text": "had developed the breakthrough. In 2007, Sudarshan told the \"Hindustan Times\", \"The 2005 Nobel prize for Physics was awarded for my work, but I wasn't the one to get it. Each one of the discoveries that this Nobel was given for work based on my research.\" Sudarshan also commented on not being selected for the 1979 Nobel, \"Steven Weinberg, Sheldon Glashow and Abdus Salam built on work I had done as a 26-year-old student. If you give a prize for a building, shouldn’t the fellow who built the first floor be given the prize before those who built the second",
+        "score": "1.5553916",
+        "hasanswer": false,
+        "original_retrieval_index": 5,
+        "isgold": false
+      },
+      {
+        "id": "471045",
+        "title": "Svante Arrhenius",
+        "text": "Wilhelm Ostwald, Theodore Richards) and to attempt to deny them to his enemies (Paul Ehrlich, Walther Nernst, Dmitri Mendeleev). In 1901 Arrhenius was elected to the Swedish Academy of Sciences, against strong opposition. In 1903 he became the first Swede to be awarded the Nobel Prize in chemistry. In 1905, upon the founding of the Nobel Institute for Physical Research at Stockholm, he was appointed rector of the institute, the position where he remained until retirement in 1927. He was elected a Foreign Member of the Royal Society (ForMemRS) in 1910. In 1911 he won the first Willard Gibbs Award.",
+        "score": "1.5523762",
+        "hasanswer": false,
+        "original_retrieval_index": 6,
+        "isgold": false
+      },
+      {
+        "id": "359734",
+        "title": "Scientist",
+        "text": "and pursued through a unique method, was essentially in place. Ramón y Cajal won the Nobel Prize in 1906 for his remarkable observations in neuroanatomy. Marie Curie became the first female to win the Nobel Prize and the first person to win it twice. Her efforts led to the development of nuclear energy and Radio therapy for the treatment of cancer. In 1922, she was appointed a member of the International Commission on Intellectual Co-operation by the Council of the League of Nations. She campaigned for scientist's right to patent their discoveries and inventions. She also campaigned for free access",
+        "score": "1.5481238",
+        "hasanswer": false,
+        "original_retrieval_index": 7,
+        "isgold": false
+      },
+      {
+        "id": "14087661",
+        "title": "Nobel Prize in Chemistry",
+        "text": "on December 10, the anniversary of Nobel's death. The first Nobel Prize in Chemistry was awarded in 1901 to Jacobus Henricus van 't Hoff, of the Netherlands, \"for his discovery of the laws of chemical dynamics and osmotic pressure in solutions.\" From 1901 to 2018, the award has been bestowed on a total of 180 individuals. Alfred Nobel stipulated in his last will and testament that his money be used to create a series of prizes for those who confer the \"greatest benefit on mankind\" in physics, chemistry, peace, physiology or medicine, and literature. Though Nobel wrote several wills during",
+        "score": "1.5469623",
+        "hasanswer": false,
+        "original_retrieval_index": 8,
+        "isgold": false
+      },
+      {
+        "id": "284495",
+        "title": "Nobel Prize",
+        "text": "His son, George Paget Thomson, received the same prize in 1937 for showing that they also have the properties of waves. William Henry Bragg and his son, William Lawrence Bragg, shared the Physics Prize in 1915 for inventing the X-ray spectrometer. Niels Bohr was awarded the Physics prize in 1922, as was his son, Aage Bohr, in 1975. Manne Siegbahn, who received the Physics Prize in 1924, was the father of Kai Siegbahn, who received the Physics Prize in 1981. Hans von Euler-Chelpin, who received the Chemistry Prize in 1929, was the father of Ulf von Euler, who was awarded",
+        "score": "1.5466753",
+        "hasanswer": false,
+        "original_retrieval_index": 9,
+        "isgold": false
+      },
+      {
+        "id": "1960629",
+        "title": "C. V. Raman",
+        "text": "of winning the Nobel Prize in Physics as well but was disappointed when the Nobel Prize went to Owen Richardson in 1928 and to Louis de Broglie in 1929. He was so confident of winning the prize in 1930 that he booked tickets in July, even though the awards were to be announced in November, and would scan each day's newspaper for announcement of the prize, tossing it away if it did not carry the news. He did eventually win the 1930 Nobel Prize in Physics \"for his work on the scattering of light and for the discovery of the",
+        "score": "1.5402515",
+        "hasanswer": false,
+        "original_retrieval_index": 10,
+        "isgold": false
+      },
+      {
+        "id": "284453",
+        "title": "Nobel Prize",
+        "text": "A group including 42 Swedish writers, artists, and literary critics protested against this decision, having expected Leo Tolstoy to be awarded. Some, including Burton Feldman, have criticised this prize because they consider Prudhomme a mediocre poet. Feldman's explanation is that most of the Academy members preferred Victorian literature and thus selected a Victorian poet. The first Physiology or Medicine Prize went to the German physiologist and microbiologist Emil von Behring. During the 1890s, von Behring developed an antitoxin to treat diphtheria, which until then was causing thousands of deaths each year. The first Nobel Peace Prize went to the Swiss",
+        "score": "1.536334",
+        "hasanswer": false,
+        "original_retrieval_index": 11,
+        "isgold": false
+      },
+      {
+        "id": "602326",
+        "title": "Sussex",
+        "text": "in 1929 with Christiaan Eijkman, for discovering the growth-stimulating vitamins. Martin Ryle shared the Nobel Prize for Physics in 1974 with Cornishman Antony Hewish, the first Nobel prize awarded in recognition of astronomical research. While working at the University of Sussex, Harold Kroto won the 1996 Nobel Prize in Chemistry with Richard Smalley and Robert Curl from Rice University in the USA for the discovery of fullerenes. David Mumford is a mathematician known for distinguished work in algebraic geometry and then for research into vision and pattern theory. He won the International Mathematical Union's Fields Medal in 1974 and in",
+        "score": "1.5305964",
+        "hasanswer": false,
+        "original_retrieval_index": 12,
+        "isgold": false
+      },
+      {
+        "id": "628717",
+        "title": "Nobel Prize in Physics",
+        "text": "be awarded. In 1900, the Nobel Foundation's newly created statutes were promulgated by King Oscar II. According to Nobel's will, The Royal Swedish Academy of sciences were to award the Prize in Physics. A maximum of three Nobel laureates and two different works may be selected for the Nobel Prize in Physics. Compared with other Nobel Prizes, the nomination and selection process for the prize in Physics is long and rigorous. This is a key reason why it has grown in importance over the years to become the most important prize in Physics. The Nobel laureates are selected by the",
+        "score": "1.5304587",
+        "hasanswer": false,
+        "original_retrieval_index": 13,
+        "isgold": false
+      },
+      {
+        "id": "628722",
+        "title": "Nobel Prize in Physics",
+        "text": "death (1833–1896). Nobel's portrait also appears on the obverse of the Nobel Peace Prize medal and the Medal for the Prize in Economics, but with a slightly different design. The image on the reverse of a medal varies according to the institution awarding the prize. The reverse sides of the Nobel Prize medals for Chemistry and Physics share the same design of Nature, as a Goddess, whose veil is held up by the Genius of Science. These medals and the ones for Physiology/Medicine and Literature were designed by Erik Lindberg in 1902. Nobel laureates receive a diploma directly from the",
+        "score": "1.5299162",
+        "hasanswer": false,
+        "original_retrieval_index": 14,
+        "isgold": false
+      },
+      {
+        "id": "628721",
+        "title": "Nobel Prize in Physics",
+        "text": "a prize, as the discoverers die by the time the impact of their work is appreciated. A Physics Nobel Prize laureate earns a gold medal, a diploma bearing a citation, and a sum of money. The Nobel Prize medals, minted by Myntverket in Sweden and the Mint of Norway since 1902, are registered trademarks of the Nobel Foundation. Each medal has an image of Alfred Nobel in left profile on the obverse. The Nobel Prize medals for Physics, Chemistry, Physiology or Medicine, and Literature have identical obverses, showing the image of Alfred Nobel and the years of his birth and",
+        "score": "1.5291939",
+        "hasanswer": false,
+        "original_retrieval_index": 15,
+        "isgold": false
+      },
+      {
+        "id": "507141",
+        "title": "Ernest Lawrence",
+        "text": "National Laboratory's Cosmotron had generated a 1 GeV beam. In addition to the Nobel Prize, Lawrence received the Elliott Cresson Medal and the Hughes Medal in 1937, the Comstock Prize in Physics in 1938, the Duddell Medal and Prize in 1940, the Holley Medal in 1942, the Medal for Merit in 1946, the William Procter Prize in 1951, Faraday Medal in 1952, and the Enrico Fermi Award from the Atomic Energy Commission in 1957. He was made an Officer of the Legion d'Honneur in 1948, and was the first recipient of the Sylvanus Thayer Award by the US Military Academy",
+        "score": "1.5274912",
+        "hasanswer": false,
+        "original_retrieval_index": 16,
+        "isgold": false
+      },
+      {
+        "id": "8111043",
+        "title": "First Step to Nobel Prize in Physics",
+        "text": "the winner was an American student. In 2009, the prize went to Mor Tzaban, a high school student from Netivot, Israel. In 2012, the first prize winner was another Israeli teenager, Yuval Katzenelson of Kiryat Gat, who presented a paper entitled \"Kinetic energy of inert gas in a regenerative system of activated carbon.\" The Israeli delegation won 14 more prizes in the competition: 9 Israelis students won second prize, one won third prize and one won fourth prize. First Step to Nobel Prize in Physics The First Step to Nobel Prize in Physics is an annual international competition in research",
+        "score": "1.5272348",
+        "hasanswer": false,
+        "original_retrieval_index": 17,
+        "isgold": false
+      },
+      {
+        "id": "592283",
+        "title": "St John's College, Cambridge",
+        "text": "Nobel Prize winners: Sir Edward Appleton, for discovering the Appleton layer, Sir John Cockcroft KCB, physicist who first split the atom, Allan Cormack, for the invention of the CAT scan, Paul Dirac, one of the founders of quantum mechanics, Sir Nevill Francis Mott, for work on the behaviour of electrons in magnetic solids, Abdus Salam, for unifying the electromagnetic force and the weak force, Frederick Sanger, molecular biologist, Maurice Wilkins, awarded Nobel prize for Medicine or Physiology with Watson and Crick for discovering the structure of DNA, and Eric Maskin (visiting & honorary fellow), awarded the Nobel Memorial Prize in",
+        "score": "1.5256275",
+        "hasanswer": false,
+        "original_retrieval_index": 18,
+        "isgold": false
+      }
+    ],
+    "nq_annotated_gold": {
+      "title": "List of Nobel laureates in Physics",
+      "long_answer": "The first Nobel Prize in Physics was awarded in 1901 to Wilhelm Conrad Röntgen, of Germany, who received 150,782 SEK, which is equal to 7,731,004 SEK in December 2007. John Bardeen is the only laureate to win the prize twice—in 1956 and 1972. Maria Skłodowska-Curie also won two Nobel Prizes, for physics in 1903 and chemistry in 1911. William Lawrence Bragg was, until October 2014, the youngest ever Nobel laureate; he won the prize in 1915 at the age of 25. Two women have won the prize: Curie and Maria Goeppert-Mayer (1963). As of 2017, the prize has been awarded to 206 individuals. There have been six years in which the Nobel Prize in Physics was not awarded (1916, 1931, 1934, 1940–1942).",
+      "chunked_long_answer": "The first Nobel Prize in Physics was awarded in 1901 to Wilhelm Conrad Röntgen, of Germany, who received 150,782 SEK, which is equal to 7,731,004 SEK in December 2007.  John Bardeen is the only laureate to win the prize twice—in 1956 and 1972. Maria Skłodowska-Curie also won two Nobel Prizes, for physics in 1903 and chemistry in 1911. William Lawrence Bragg was, until October 2014, the youngest ever Nobel laureate; he won the prize in 1915 at the age of 25. Two women have won the prize: Curie and Maria Goeppert-Mayer (1963). As of 2017, the prize has been awarded",
+      "short_answers": [
+        "Wilhelm Conrad Röntgen"
+      ]
+    }
+  },
+  "context": [
+    "Document [1](Title: List of Nobel laureates in Physics) The first Nobel Prize in Physics was awarded in 1901 to Wilhelm Conrad Röntgen, of Germany, who received 150,782 SEK, which is equal to 7,731,004 SEK in December 2007.  John Bardeen is the only laureate to win the prize twice—in 1956 and 1972. Maria Skłodowska-Curie also won two Nobel Prizes, for physics in 1903 and chemistry in 1911. William Lawrence Bragg was, until October 2014, the youngest ever Nobel laureate; he won the prize in 1915 at the age of 25. Two women have won the prize: Curie and Maria Goeppert-Mayer (1963). As of 2017, the prize has been awarded",
+    "Document [2](Title: Nobel Prize in Physics) receive a diploma, a medal and a document confirming the prize amount. Nobel Prize in Physics The Nobel Prize in Physics () is a yearly award given by the Royal Swedish Academy of Sciences for those who have made the most outstanding contributions for mankind in the field of physics. It is one of the five Nobel Prizes established by the will of Alfred Nobel in 1895 and awarded since 1901; the others being the Nobel Prize in Chemistry, Nobel Prize in Literature, Nobel Peace Prize, and Nobel Prize in Physiology or Medicine. The first Nobel Prize in Physics was",
+    "Document [3](Title: Norwegian Americans) science, Ernest Lawrence won the Nobel Prize in Physics in 1939. Lars Onsager won the 1968 Nobel Prize in Chemistry. Norman Borlaug, father of the Green Revolution, won the Nobel Peace Prize in 1970. Christian B. Anfinsen won the Nobel Prize for chemistry in 1972. Ivar Giaever won the Nobel Prize in Physics 1973. Carl Richard Hagen is noted for his work in physics. In engineering, Clayton Jacobson II is credited with the invention of the modern personal watercraft. Ole Singstad was a pioneer of underwater tunnels. Ole Evinrude invented the first outboard motor with practical commercial application, recognizable today",
+    "Document [4](Title: Nobel Prize in Physics) Nobel Prize in Physics The Nobel Prize in Physics () is a yearly award given by the Royal Swedish Academy of Sciences for those who have made the most outstanding contributions for mankind in the field of physics. It is one of the five Nobel Prizes established by the will of Alfred Nobel in 1895 and awarded since 1901; the others being the Nobel Prize in Chemistry, Nobel Prize in Literature, Nobel Peace Prize, and Nobel Prize in Physiology or Medicine. The first Nobel Prize in Physics was awarded to physicist Wilhelm Röntgen in recognition of the extraordinary services he",
+    "Document [5](Title: École normale supérieure (Paris)) was also awarded the Abel prize. In addition, eight \"normaliens\" have gone on to receive the Nobel Prize in Physics: Claude Cohen-Tannoudji, Pierre-Gilles de Gennes, Albert Fert, Alfred Kastler, Gabriel Lippmann, Louis Néel, Jean Baptiste Perrin and Serge Haroche, while other ENS physicists include such major figures as Paul Langevin, famous for developing Langevin dynamics and the Langevin equation. Alumnus Paul Sabatier won the Nobel Prize in Chemistry. A ranking of universities worldwide based on ratios of alumni to Nobel prize-winners published in 2016 by American scholars Stephen Hsu and Jonathan Wai placed ENS as the first university worldwide, far",
+    "Document [6](Title: Nobel Prize in Physics) rendered by the discovery of the remarkable rays (or x-rays). This award is administered by the Nobel Foundation and widely regarded as the most prestigious award that a scientist can receive in physics. It is presented in Stockholm at an annual ceremony on 10 December, the anniversary of Nobel's death. Through 2018, a total of 209 individuals have been awarded the prize. Only three women (1.4% of laureates) have won the Nobel Prize in Physics: Marie Curie in 1903, Maria Goeppert Mayer in 1963, and Donna Strickland in 2018. Alfred Nobel, in his last will and testament, stated that his",
+    "Document [7](Title: E. C. George Sudarshan) had developed the breakthrough. In 2007, Sudarshan told the \"Hindustan Times\", \"The 2005 Nobel prize for Physics was awarded for my work, but I wasn't the one to get it. Each one of the discoveries that this Nobel was given for work based on my research.\" Sudarshan also commented on not being selected for the 1979 Nobel, \"Steven Weinberg, Sheldon Glashow and Abdus Salam built on work I had done as a 26-year-old student. If you give a prize for a building, shouldn’t the fellow who built the first floor be given the prize before those who built the second",
+    "Document [8](Title: Svante Arrhenius) Wilhelm Ostwald, Theodore Richards) and to attempt to deny them to his enemies (Paul Ehrlich, Walther Nernst, Dmitri Mendeleev). In 1901 Arrhenius was elected to the Swedish Academy of Sciences, against strong opposition. In 1903 he became the first Swede to be awarded the Nobel Prize in chemistry. In 1905, upon the founding of the Nobel Institute for Physical Research at Stockholm, he was appointed rector of the institute, the position where he remained until retirement in 1927. He was elected a Foreign Member of the Royal Society (ForMemRS) in 1910. In 1911 he won the first Willard Gibbs Award.",
+    "Document [9](Title: Scientist) and pursued through a unique method, was essentially in place. Ramón y Cajal won the Nobel Prize in 1906 for his remarkable observations in neuroanatomy. Marie Curie became the first female to win the Nobel Prize and the first person to win it twice. Her efforts led to the development of nuclear energy and Radio therapy for the treatment of cancer. In 1922, she was appointed a member of the International Commission on Intellectual Co-operation by the Council of the League of Nations. She campaigned for scientist's right to patent their discoveries and inventions. She also campaigned for free access",
+    "Document [10](Title: Nobel Prize in Chemistry) on December 10, the anniversary of Nobel's death. The first Nobel Prize in Chemistry was awarded in 1901 to Jacobus Henricus van 't Hoff, of the Netherlands, \"for his discovery of the laws of chemical dynamics and osmotic pressure in solutions.\" From 1901 to 2018, the award has been bestowed on a total of 180 individuals. Alfred Nobel stipulated in his last will and testament that his money be used to create a series of prizes for those who confer the \"greatest benefit on mankind\" in physics, chemistry, peace, physiology or medicine, and literature. Though Nobel wrote several wills during",
+    "Document [11](Title: Nobel Prize) His son, George Paget Thomson, received the same prize in 1937 for showing that they also have the properties of waves. William Henry Bragg and his son, William Lawrence Bragg, shared the Physics Prize in 1915 for inventing the X-ray spectrometer. Niels Bohr was awarded the Physics prize in 1922, as was his son, Aage Bohr, in 1975. Manne Siegbahn, who received the Physics Prize in 1924, was the father of Kai Siegbahn, who received the Physics Prize in 1981. Hans von Euler-Chelpin, who received the Chemistry Prize in 1929, was the father of Ulf von Euler, who was awarded",
+    "Document [12](Title: C. V. Raman) of winning the Nobel Prize in Physics as well but was disappointed when the Nobel Prize went to Owen Richardson in 1928 and to Louis de Broglie in 1929. He was so confident of winning the prize in 1930 that he booked tickets in July, even though the awards were to be announced in November, and would scan each day's newspaper for announcement of the prize, tossing it away if it did not carry the news. He did eventually win the 1930 Nobel Prize in Physics \"for his work on the scattering of light and for the discovery of the",
+    "Document [13](Title: Nobel Prize) A group including 42 Swedish writers, artists, and literary critics protested against this decision, having expected Leo Tolstoy to be awarded. Some, including Burton Feldman, have criticised this prize because they consider Prudhomme a mediocre poet. Feldman's explanation is that most of the Academy members preferred Victorian literature and thus selected a Victorian poet. The first Physiology or Medicine Prize went to the German physiologist and microbiologist Emil von Behring. During the 1890s, von Behring developed an antitoxin to treat diphtheria, which until then was causing thousands of deaths each year. The first Nobel Peace Prize went to the Swiss",
+    "Document [14](Title: Sussex) in 1929 with Christiaan Eijkman, for discovering the growth-stimulating vitamins. Martin Ryle shared the Nobel Prize for Physics in 1974 with Cornishman Antony Hewish, the first Nobel prize awarded in recognition of astronomical research. While working at the University of Sussex, Harold Kroto won the 1996 Nobel Prize in Chemistry with Richard Smalley and Robert Curl from Rice University in the USA for the discovery of fullerenes. David Mumford is a mathematician known for distinguished work in algebraic geometry and then for research into vision and pattern theory. He won the International Mathematical Union's Fields Medal in 1974 and in",
+    "Document [15](Title: Nobel Prize in Physics) be awarded. In 1900, the Nobel Foundation's newly created statutes were promulgated by King Oscar II. According to Nobel's will, The Royal Swedish Academy of sciences were to award the Prize in Physics. A maximum of three Nobel laureates and two different works may be selected for the Nobel Prize in Physics. Compared with other Nobel Prizes, the nomination and selection process for the prize in Physics is long and rigorous. This is a key reason why it has grown in importance over the years to become the most important prize in Physics. The Nobel laureates are selected by the",
+    "Document [16](Title: Nobel Prize in Physics) death (1833–1896). Nobel's portrait also appears on the obverse of the Nobel Peace Prize medal and the Medal for the Prize in Economics, but with a slightly different design. The image on the reverse of a medal varies according to the institution awarding the prize. The reverse sides of the Nobel Prize medals for Chemistry and Physics share the same design of Nature, as a Goddess, whose veil is held up by the Genius of Science. These medals and the ones for Physiology/Medicine and Literature were designed by Erik Lindberg in 1902. Nobel laureates receive a diploma directly from the",
+    "Document [17](Title: Nobel Prize in Physics) a prize, as the discoverers die by the time the impact of their work is appreciated. A Physics Nobel Prize laureate earns a gold medal, a diploma bearing a citation, and a sum of money. The Nobel Prize medals, minted by Myntverket in Sweden and the Mint of Norway since 1902, are registered trademarks of the Nobel Foundation. Each medal has an image of Alfred Nobel in left profile on the obverse. The Nobel Prize medals for Physics, Chemistry, Physiology or Medicine, and Literature have identical obverses, showing the image of Alfred Nobel and the years of his birth and",
+    "Document [18](Title: Ernest Lawrence) National Laboratory's Cosmotron had generated a 1 GeV beam. In addition to the Nobel Prize, Lawrence received the Elliott Cresson Medal and the Hughes Medal in 1937, the Comstock Prize in Physics in 1938, the Duddell Medal and Prize in 1940, the Holley Medal in 1942, the Medal for Merit in 1946, the William Procter Prize in 1951, Faraday Medal in 1952, and the Enrico Fermi Award from the Atomic Energy Commission in 1957. He was made an Officer of the Legion d'Honneur in 1948, and was the first recipient of the Sylvanus Thayer Award by the US Military Academy",
+    "Document [19](Title: First Step to Nobel Prize in Physics) the winner was an American student. In 2009, the prize went to Mor Tzaban, a high school student from Netivot, Israel. In 2012, the first prize winner was another Israeli teenager, Yuval Katzenelson of Kiryat Gat, who presented a paper entitled \"Kinetic energy of inert gas in a regenerative system of activated carbon.\" The Israeli delegation won 14 more prizes in the competition: 9 Israelis students won second prize, one won third prize and one won fourth prize. First Step to Nobel Prize in Physics The First Step to Nobel Prize in Physics is an annual international competition in research",
+    "Document [20](Title: St John's College, Cambridge) Nobel Prize winners: Sir Edward Appleton, for discovering the Appleton layer, Sir John Cockcroft KCB, physicist who first split the atom, Allan Cormack, for the invention of the CAT scan, Paul Dirac, one of the founders of quantum mechanics, Sir Nevill Francis Mott, for work on the behaviour of electrons in magnetic solids, Abdus Salam, for unifying the electromagnetic force and the weak force, Frederick Sanger, molecular biologist, Maurice Wilkins, awarded Nobel prize for Medicine or Physiology with Watson and Crick for discovering the structure of DNA, and Eric Maskin (visiting & honorary fellow), awarded the Nobel Memorial Prize in"
+  ],
+  "question": "who got the first nobel prize in physics"
+}

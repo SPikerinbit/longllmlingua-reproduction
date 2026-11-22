@@ -1,0 +1,27 @@
+{
+  "workflow": "edit",
+  "phase": "finish",
+  "slide_count": 9,
+  "reviewed_slides": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "visuals": "No clipping or unintended overlap; native slide content identical to input.",
+  "notes_fix": "P3–7 presenter narratives were misattached; corrected their association and P1–7 schedule. Only notesSlide1–7.xml changed.",
+  "remaining": [
+    "P1 original paper raster microtext, protected",
+    "P9 poster supplemental microtext, protected; key evidence native on P8 and in reviewed video",
+    "等线 / 等线 Light not on box; theme font names preserved",
+    "Windows PowerPoint playback and human rehearsal not tested; parent will test exact final PPTX in LibreOffice"
+  ],
+  "video_review": "Supplied visual+audio PASS, not independently repeated here; exact final embed/poster hash rechecked",
+  "delivery": "local only; no upload/publication/repository changes",
+  "timing": "300s slides +60s video +90s QA +30s changeover =480s"
+}

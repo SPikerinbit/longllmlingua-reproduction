@@ -1,0 +1,51 @@
+{
+  "n_slots": 1500,
+  "n_questions": 100,
+  "methods": {
+    "original": {
+      "retention": 1,
+      "gold_selected": 1,
+      "chunk_retention": 1,
+      "reliable_n": 75,
+      "reliable_retention": 1,
+      "positions": {
+        "1": 1,
+        "5": 1,
+        "10": 1,
+        "15": 1,
+        "20": 1
+      }
+    },
+    "bm25_2x": {
+      "retention": 0.75,
+      "gold_selected": 0.73,
+      "chunk_retention": 0.72,
+      "reliable_n": 75,
+      "reliable_retention": 0.6666666666666666,
+      "positions": {
+        "1": 0.75,
+        "5": 0.75,
+        "10": 0.75,
+        "15": 0.75,
+        "20": 0.75
+      }
+    },
+    "bm25_4x": {
+      "retention": 0.55,
+      "gold_selected": 0.5,
+      "chunk_retention": 0.47,
+      "reliable_n": 75,
+      "reliable_retention": 0.48,
+      "positions": {
+        "1": 0.55,
+        "5": 0.55,
+        "10": 0.55,
+        "15": 0.55,
+        "20": 0.55
+      }
+    }
+  },
+  "2x_yes_4x_no_unique_questions": 20,
+  "mean_gold_rank": 7.26,
+  "compression_slots": 1500
+}

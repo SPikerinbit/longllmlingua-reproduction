@@ -1,0 +1,10 @@
+{
+  "gguf_adapter.py": "d02235aaf98c67cfa9ab0a9cce16bc9befab0c1e0f3d81a231d2b3f816450b66",
+  "run_pilot.py": "d4caa2f39a91aa3c1ac697f49f99500474a4bb39114b1d2ea98a6514d3c4790c",
+  "requirements-frozen.txt": "27c92136b8c92340cafe1c7ff7bfedae028f80585f4c6bc657635458f821fc91",
+  "BUILD-CONFIG.json": "54683c9e9ed81f3bfcbe25c12a6d105329d3a843fdfe74dae257691c0412b00a",
+  "original-model-card.md": "418b17bd94d6b448cd5b6f476a4077129b563f447f36bd94e31b259bd6fcba7a",
+  "model-metadata.json": "e9babeccc60bc6da122d866a4f05202f966c5cb35ef95e8342e73fb65c5733bd",
+  "pinned/llmlingua/prompt_compressor.py": "814e02e8dfaf33c2cd91d3990c0ecd9c42c1cb11ca57b665730bcf8fb2e4a2a4",
+  "pinned/llmlingua/utils.py": "6f3c1d7bb349413de5d5e8474380df7bd82aa4fd6d50766da9596495ca2d62bc"
+}

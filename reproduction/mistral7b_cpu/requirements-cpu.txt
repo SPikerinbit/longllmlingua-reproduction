@@ -1,0 +1,8 @@
+# Recorded versions from the validated CPU run (runtime.json). Install on a 16GiB-class CPU machine if you later rerun.
+# This file does not download weights.
+llama-cpp-python==0.3.16
+torch==2.8.0
+sentencepiece
+rank-bm25
+psutil
+numpy

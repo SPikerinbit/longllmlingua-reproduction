@@ -1,0 +1,13 @@
+{
+  "completed_time_shanghai": "2026-11-22 11:18:16.102045",
+  "completed_conditions": [
+    2,
+    4
+  ],
+  "questions": 1,
+  "documents_per_question": 20,
+  "model": "Mistral-7B-v0.1 Q4_K_M",
+  "no_reader_QA_or_EM": true,
+  "files_validated": true,
+  "peak_rss_kib": 9585616
+}

@@ -37,3 +37,5 @@
 20 个问题、100 个槽（5 个位置对称出现）上 2x 保留字符串而 4x 不保留；其中 14 题 / 70 槽属于较干净子集。4x 保留则 2x 一定保留（0 个反向违反）。较干净例子里，常见原因是金文档 BM25 名次在约 6–8，2x 还能排进约 10–11 篇，4x 只留下约 5 篇因而丢掉金文档，例如别名 “enforcing racially separated educational facilities”、“Dilwale Dulhania Le Jayenge”、“Eyjafjallajökull”、“Andreas Vesalius”。少数槽是 4x 仍选入金文档但前缀截断切掉了别名。详见 `cases-2x-vs-4x.json`。
 
 复现：在已 `python -m reproduction prepare` 的仓库根运行 `python scripts/cpu_gold_retention_20261122.py`，输出请写到新的日期目录。
+
+`cases-2x-vs-4x.json` 里的 `n_slots_2x_yes_4x_no` 为 100，这是同一 20 个问题在 5 个位置上的重复计数，独立问题数是 20；该历史 JSON 保持原样，不改写。
