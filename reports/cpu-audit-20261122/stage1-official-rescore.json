@@ -1,0 +1,21 @@
+{
+  "kind": "recomputed_metrics_on_saved_answers",
+  "n": 300,
+  "official_rescore_mismatches_vs_stored": 0,
+  "mismatches": [],
+  "official_em_by_method": {
+    "bm25_2x": 0.87,
+    "bm25_4x": 0.64,
+    "original": 0.92
+  },
+  "stored_em_by_method": {
+    "bm25_2x": 0.87,
+    "bm25_4x": 0.64,
+    "original": 0.92
+  },
+  "variant_disagreements_with_official": {
+    "full_text": 2
+  },
+  "note": "official_first_line is the course metric (first line, best_subspan_em). Other variants are diagnostic only and do not replace official EM.",
+  "slot_rows_sha256": "05a0c0c2f3cb2e5da8a7346343783bd725f65ccb0463ca4188e29b3a9cee5a0f"
+}

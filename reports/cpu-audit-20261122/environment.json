@@ -1,0 +1,22 @@
+{
+  "recorded_at": "2026-11-22 10:03:18 UTC+08:00",
+  "timezone": "Asia/Shanghai",
+  "hostname": "grok-bot-vm-532414443",
+  "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+  "platform": "Linux-6.12.113+-x86_64-with-glibc2.41",
+  "logical_cpus": 8,
+  "meminfo": {
+    "MemTotal": "16386416 kB",
+    "MemFree": "2343688 kB",
+    "MemAvailable": "4683380 kB",
+    "Buffers": "101540 kB",
+    "Cached": "2403520 kB"
+  },
+  "nvidia_smi": "not found on this machine",
+  "cuda_visible_devices": null,
+  "llama_weight_paths_checked": {
+    "/cache/models/llama-2-7b-chat": false,
+    "/workspace/g14-local-main/cache": false
+  },
+  "git_head": "ref: refs/heads/main"
+}

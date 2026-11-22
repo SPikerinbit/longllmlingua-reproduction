@@ -40,6 +40,7 @@ def test_question_id_independent_of_document_position(sample):
     assert question_id(other) == question_id(sample)
 
 
+@pytest.mark.requires_prepared_data
 @pytest.mark.parametrize("method,ratio", [("original", 1), ("bm25_2x", 2), ("bm25_4x", 4)])
 def test_real_tokenizer_budget_and_order(sample, config, method, ratio):
     counter = TokenCounter()
@@ -161,6 +162,7 @@ def test_interrupted_final_result_line(tmp_path):
     assert read_jsonl(path) == [{"status": "success"}]
 
 
+@pytest.mark.requires_prepared_data
 def test_full_real_data_nested_manifests():
     from reproduction.data import load_position, document_set
     smoke = json.loads((ROOT / "manifests/smoke.json").read_text())
@@ -186,6 +188,7 @@ def test_missing_document_id_uses_content_without_gold(sample):
     assert before == document_id(document)
 
 
+@pytest.mark.requires_prepared_data
 def test_runner_interrupt_resume_and_cache_rebuild(config, sample, tmp_path, monkeypatch):
     import reproduction.api as api_module
     import reproduction.runner as runner

@@ -1,0 +1,216 @@
+{
+  "kind": "retrieved_history_plus_aggregates",
+  "stage3_run_id": "e8f151b9c286648caf98",
+  "stage3_device_recorded": "cuda:0",
+  "stage3_model_path_recorded": "/cache/models/llama-2-7b-chat",
+  "stage3_budget_and_em": [
+    {
+      "method": "original",
+      "success": 500,
+      "mean_em_published": 0.846,
+      "mean_actual_ratio": 1.0,
+      "budget_satisfied_rate": 1.0,
+      "approx_budget_misses": 0
+    },
+    {
+      "method": "bm25_2x",
+      "success": 500,
+      "mean_em_published": 0.724,
+      "mean_actual_ratio": 2.001659249299371,
+      "budget_satisfied_rate": 1.0,
+      "approx_budget_misses": 0
+    },
+    {
+      "method": "bm25_4x",
+      "success": 500,
+      "mean_em_published": 0.558,
+      "mean_actual_ratio": 4.006014731935584,
+      "budget_satisfied_rate": 1.0,
+      "approx_budget_misses": 0
+    },
+    {
+      "method": "llmlingua_2x",
+      "success": 500,
+      "mean_em_published": 0.468,
+      "mean_actual_ratio": 2.043583184994991,
+      "budget_satisfied_rate": 1.0,
+      "approx_budget_misses": 0
+    },
+    {
+      "method": "llmlingua_4x",
+      "success": 500,
+      "mean_em_published": 0.356,
+      "mean_actual_ratio": 4.172981157130074,
+      "budget_satisfied_rate": 1.0,
+      "approx_budget_misses": 0
+    },
+    {
+      "method": "longllmlingua_2x",
+      "success": 500,
+      "mean_em_published": 0.832,
+      "mean_actual_ratio": 2.0799542177673707,
+      "budget_satisfied_rate": 1.0,
+      "approx_budget_misses": 0
+    },
+    {
+      "method": "longllmlingua_4x",
+      "success": 500,
+      "mean_em_published": 0.79,
+      "mean_actual_ratio": 4.089871205331284,
+      "budget_satisfied_rate": 0.964,
+      "approx_budget_misses": 18
+    }
+  ],
+  "stage3_paired_ci": [
+    {
+      "method": "bm25_2x",
+      "baseline": "original",
+      "mean_delta": -0.122,
+      "ci_low": -0.192,
+      "ci_high": -0.057999999999999996,
+      "ci_crosses_zero": false,
+      "note": "CI crossing zero is not evidence of equivalence."
+    },
+    {
+      "method": "bm25_4x",
+      "baseline": "original",
+      "mean_delta": -0.288,
+      "ci_low": -0.3760000000000002,
+      "ci_high": -0.19400000000000003,
+      "ci_crosses_zero": false,
+      "note": "CI crossing zero is not evidence of equivalence."
+    },
+    {
+      "method": "llmlingua_2x",
+      "baseline": "original",
+      "mean_delta": -0.378,
+      "ci_low": -0.4680000000000002,
+      "ci_high": -0.292,
+      "ci_crosses_zero": false,
+      "note": "CI crossing zero is not evidence of equivalence."
+    },
+    {
+      "method": "llmlingua_4x",
+      "baseline": "original",
+      "mean_delta": -0.49,
+      "ci_low": -0.5760000000000001,
+      "ci_high": -0.3999999999999999,
+      "ci_crosses_zero": false,
+      "note": "CI crossing zero is not evidence of equivalence."
+    },
+    {
+      "method": "longllmlingua_2x",
+      "baseline": "original",
+      "mean_delta": -0.013999999999999999,
+      "ci_low": -0.06199999999999999,
+      "ci_high": 0.029999999999999992,
+      "ci_crosses_zero": true,
+      "note": "CI crossing zero is not evidence of equivalence."
+    },
+    {
+      "method": "longllmlingua_4x",
+      "baseline": "original",
+      "mean_delta": -0.056,
+      "ci_low": -0.11600000000000002,
+      "ci_high": -0.003999999999999993,
+      "ci_crosses_zero": false,
+      "note": "CI crossing zero is not evidence of equivalence."
+    }
+  ],
+  "stage3_longllmlingua_4x_budget_misses_18_of_500": true,
+  "stage4_coverage": {
+    "ablation": {
+      "expected": 3500,
+      "success": 3500
+    },
+    "efficiency": {
+      "expected": 1200,
+      "success": 1200,
+      "failed": 0,
+      "missing": 0,
+      "complete": true,
+      "failures": []
+    },
+    "overall_planned_efficiency_complete": true
+  },
+  "stage4_ablation_recovery_from_saved_scores": {
+    "original": {
+      "same": 500,
+      "improved": 0,
+      "worsened": 0,
+      "n": 500
+    },
+    "longllmlingua_2x": {
+      "same": 497,
+      "improved": 0,
+      "worsened": 3,
+      "n": 500
+    },
+    "longllmlingua_2x_no_coarse": {
+      "same": 500,
+      "improved": 0,
+      "worsened": 0,
+      "n": 500
+    },
+    "longllmlingua_2x_no_fine": {
+      "same": 500,
+      "improved": 0,
+      "worsened": 0,
+      "n": 500
+    },
+    "longllmlingua_2x_no_dynamic": {
+      "same": 497,
+      "improved": 2,
+      "worsened": 1,
+      "n": 500
+    },
+    "longllmlingua_2x_no_restrict": {
+      "same": 500,
+      "improved": 0,
+      "worsened": 0,
+      "n": 500
+    },
+    "longllmlingua_2x_reorder": {
+      "same": 500,
+      "improved": 0,
+      "worsened": 0,
+      "n": 500
+    }
+  },
+  "stage4_ablation_budget": {
+    "original": {
+      "ok": 500,
+      "miss": 0
+    },
+    "longllmlingua_2x": {
+      "ok": 500,
+      "miss": 0
+    },
+    "longllmlingua_2x_no_coarse": {
+      "ok": 500,
+      "miss": 0
+    },
+    "longllmlingua_2x_no_fine": {
+      "ok": 500,
+      "miss": 0
+    },
+    "longllmlingua_2x_no_dynamic": {
+      "ok": 500,
+      "miss": 0
+    },
+    "longllmlingua_2x_no_restrict": {
+      "ok": 500,
+      "miss": 0
+    },
+    "longllmlingua_2x_reorder": {
+      "ok": 500,
+      "miss": 0
+    }
+  },
+  "hypothesis_reading": {
+    "main_comparison_cuda_pilot100": "LongLLMLingua 2x EM 83.2% vs original 84.6%; paired 95% CI for the difference crosses 0, so this does not establish a significant drop or statistical equivalence. It is better than same-ratio BM25 and LLMLingua.",
+    "longllmlingua_4x_budget": "18/500 slots missed the hard budget; not a strict equal-budget comparison.",
+    "ablation_npu": "Removing coarse-grained question awareness drops EM from 82.6% to 45.0% with CI excluding 0. Several other component CIs cross 0; that is not equivalence.",
+    "not_a_full_llm_reproduction_on_this_cpu_host": "This machine has no LLaMA-2-7B weights and no GPU/NPU. CPU work here cannot newly run LongLLMLingua or LLMLingua compression."
+  }
+}

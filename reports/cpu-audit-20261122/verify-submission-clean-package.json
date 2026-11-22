@@ -1,0 +1,24 @@
+{
+  "recorded_at": "2026-11-22 10:07:43 UTC+08:00",
+  "root": "/workspace/g14-release-p15/staging-20261122-audit/code",
+  "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+  "platform": "Linux-6.12.113+-x86_64-with-glibc2.41",
+  "prepared_data_present": false,
+  "scopes": {
+    "packaged_without_prepare": {
+      "argv": [
+        "-m",
+        "not requires_prepared_data",
+        "--tb=line"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.8006445819992223,
+      "stdout_tail": "........................................................................ [ 97%]\n..                                                                       [100%]\n74 passed, 5 deselected in 0.56s",
+      "stderr_tail": ""
+    },
+    "full_after_prepare": {
+      "skipped": true,
+      "reason": "NQ gz or tokenizer.json not present under data/; run python -m reproduction prepare first."
+    }
+  }
+}

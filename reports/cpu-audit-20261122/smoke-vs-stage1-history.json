@@ -1,0 +1,8 @@
+{
+  "kind": "recomputed_compression_vs_historical_stage1",
+  "matched": 300,
+  "missing_in_history": 0,
+  "token_or_ratio_diffs": 0,
+  "diffs": [],
+  "note": "Compares CPU rebuild of prompts/token counts to stage-one saved predictions; no new answers."
+}

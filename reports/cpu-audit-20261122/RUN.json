@@ -1,0 +1,79 @@
+{
+  "kind": "run_manifest",
+  "started_at": "2026-11-22 10:03:18 UTC+08:00",
+  "finished_at": "2026-11-22 10:04:53 UTC+08:00",
+  "wall_seconds": 95.3079084000019,
+  "repo_script": "scripts/cpu_audit_20261122.py",
+  "output_dir": "reports/cpu-audit-20261122",
+  "did_not": [
+    "call DeepSeek or any paid API",
+    "load or run LLaMA-2-7B / LongLLMLingua / LLMLingua",
+    "compute new EM without saved or newly generated answers",
+    "overwrite historical reports/stage*-* files"
+  ],
+  "outputs": {
+    "RUN.json": {
+      "bytes": 2427,
+      "sha256": "2110b6b1e9cdd1a5be8984f6bf30ef71b2f2146ff4bf05a82edc403a74a99636"
+    },
+    "environment.json": {
+      "bytes": 676,
+      "sha256": "fb3a915d535b2b8721f4084374bafd1a1d984dc1af28de720f181343e4237b91"
+    },
+    "pilot-bm25-compression-summary.json": {
+      "bytes": 3324,
+      "sha256": "48d312a79cab2fb6b86ec002f14bca563189ad46c326fa4c21b5018bd11209f4"
+    },
+    "pilot-bm25-compression.jsonl": {
+      "bytes": 740160,
+      "sha256": "bbfa0b3f25eb5892ae92e2c4a4e2e04e28a05c14d731a2f7654553ecb89775c2"
+    },
+    "published-history-aggregates.json": {
+      "bytes": 5896,
+      "sha256": "de56ecb11af29c3bf67a9f5fc968b1546a275ad71b933619226a8c7153d785d9"
+    },
+    "smoke-bm25-compression-summary.json": {
+      "bytes": 3373,
+      "sha256": "3e64091e4ad703aa0bc757419bae7300f83407efbe346192fb11e532f1a5b96c"
+    },
+    "smoke-bm25-compression.jsonl": {
+      "bytes": 147943,
+      "sha256": "32feb434246851eded9e5509467a0e440d08974886d5c01c886dd5134726fecc"
+    },
+    "smoke-vs-stage1-history.json": {
+      "bytes": 255,
+      "sha256": "1e96e28458fb7e700f61f542223794e7019643254d576d2081f89ec293b2eef8"
+    },
+    "stage1-official-rescore.json": {
+      "bytes": 631,
+      "sha256": "39f54ae50a6a3ef92bf64475c252353d87fa6bf9eb1813c7336554c90e417b83"
+    },
+    "stage1-rescore-slots.jsonl": {
+      "bytes": 105860,
+      "sha256": "05a0c0c2f3cb2e5da8a7346343783bd725f65ccb0463ca4188e29b3a9cee5a0f"
+    },
+    "stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "headline": {
+    "official_rescore_mismatches": 0,
+    "official_em": {
+      "bm25_2x": 0.87,
+      "bm25_4x": 0.64,
+      "original": 0.92
+    },
+    "smoke_token_diffs_vs_history": 0,
+    "pilot_slots": 1500,
+    "pilot_budget_misses": {
+      "original": 0,
+      "bm25_2x": 0,
+      "bm25_4x": 0
+    }
+  }
+}

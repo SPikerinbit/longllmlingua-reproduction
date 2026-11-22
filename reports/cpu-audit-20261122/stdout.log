@@ -1,0 +1,19 @@
+{
+  "finished_at": "2026-11-22 10:04:53 UTC+08:00",
+  "wall_seconds": 95.3079084000019,
+  "headline": {
+    "official_rescore_mismatches": 0,
+    "official_em": {
+      "bm25_2x": 0.87,
+      "bm25_4x": 0.64,
+      "original": 0.92
+    },
+    "smoke_token_diffs_vs_history": 0,
+    "pilot_slots": 1500,
+    "pilot_budget_misses": {
+      "original": 0,
+      "bm25_2x": 0,
+      "bm25_4x": 0
+    }
+  }
+}

@@ -49,3 +49,17 @@ AI 使用：2026-11-21 用 Cursor 里的编码助手整理了上述汇报文档�
 ## 成员四（阶段四；待本人填写）
 
 待替换。应写的路径至少包括 `configs/stage4-ablation.json`、`configs/stage4-efficiency.json`、run `a9d2295195adde90484d` 与 `2a7f4accf6127178a76b`、`python scripts/analyze_stage4.py`、`environment-current.json`。要写明消融 EM 82.6% 不是主比较的 83.2%。
+
+
+## 仓库客观记录的阶段职责（第三人称；不是本人确认）
+
+以下只根据已经入库的配置、run 记录、结果文件和脚本路径整理，供对照四人分工。**不是**成员二至四的亲历陈述，也**没有**填写姓名或签字，不能替代上面仍待本人替换的三段。约 25% 的划分是原先的计划口径，不是经本人确认的工作量证明。
+
+| 阶段 | 计划负责人 | 仓库中能对应到的任务与结果 | 个人确认状态 |
+| --- | --- | --- | --- |
+| 一 | 成员一（姓名仍以登记表为准，待补） | 数据与清单、模板与 `best_subspan_em`、BM25 与原始提示；验收 run `d54b3118c61ea4930624`，`reports/stage1-acceptance/`，300/300 槽，EM 92.0/87.0/64.0；2026-11-21 与 2026-11-22 均可离线重评分且与入库分数一致。完整 `outputs/stage1/...` 缓存仍不在 git。成员一节为由该成员路径写出的初稿，见上文。 | 上文成员一节已写个人运行/核验；登记表姓名仍缺 |
+| 二 | 成员二（待本人填写） | 入口 `python -m reproduction.stage2`，配置 `configs/stage2.json`，参数对照 `docs/stage2-parameter-map.md`。smoke run `a1bd26fe3d82dea3f65d`（记录开始于 2026-11-07 02:04:10 +08，设备 `npu:0`，权重路径 `/cache/models/llama-2-7b-chat`），结果在 `reports/stage2-smoke/`。仓库只有摘要和少量样本，没有 400 槽完整原始输出。 | 未获得本人确认，不得写成已勾选 |
+| 三 | 成员三（待本人填写） | 入口 `python -m reproduction.stage3`，配置 `configs/stage3.json`。主比较 run `e8f151b9c286648caf98`（记录开始于 2026-11-09 21:28:03 +08，设备只写到 `cuda:0`，未见具体 GPU 型号），`reports/stage3-main/`：pilot 100 题、3500/3500 槽。LongLLMLingua 2x EM 83.2%，相对原始提示的配对 95% 区间跨越 0，不能写成显著性下降或等价；4x 有 18/500 条未满足硬预算。完整逐条输出不在仓库。 | 未获得本人确认 |
+| 四 | 成员四（待本人填写） | 配置 `configs/stage4-ablation.json` 与 `configs/stage4-efficiency.json`；消融 run `a9d2295195adde90484d`、效率 run `2a7f4accf6127178a76b`（设备 `npu:0`，环境记录为 Ascend 910B4）。分析入口 `python scripts/analyze_stage4.py`，结果在 `reports/stage4-ablation-efficiency/`。完整方法 EM 82.6%，不要与主比较的 83.2% 混用。移除粗粒度问题感知后为 45.0%，区间不含 0；若干其他组件区间跨越 0，不能写成等价。CANN 工具包版本仍未单独记录。 | 未获得本人确认 |
+
+2026-11-22 的 CPU 离线审计与 pilot 上的 BM25 压缩扩展见 `reports/cpu-audit-20261122/`。那是在无 GPU、无 LLaMA 权重的机器上做的压缩与重评分，不能记成 LongLLMLingua 的新推理，也不计入成员二至四的亲历运行。

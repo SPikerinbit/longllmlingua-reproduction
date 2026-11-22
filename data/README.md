@@ -28,6 +28,19 @@ DeepSeek 分词器是 `deepseek-ai/DeepSeek-V4.1-Flash` revision `314113f8a7dadb
 
 上游该提交的 README 没有单独附上 Natural Questions 数据的许可证文件。本说明不填写仓库里没有出现的许可证名称。打包前由成员一打开 Google Research 的 Natural Questions 发布页，把那一句许可补进行文；补上之前，zip 里不要再分发那五个 gz。
 
+
+## 许可核验记录（2026-11-22，Asia/Shanghai）
+
+本组使用的五个问答文件来自 nelson-liu/lost-in-the-middle 提交 `29b8a6d042ce29abccee3db1a73171a107d7e6af`，其代码许可证为 MIT。这些文件构建自 Natural Questions 与检索结果，**不能**把 MIT 直接写成 NQ 本身的许可证。
+
+同日打开官方页面的结果：
+
+- `https://ai.google.com/research/NaturalQuestions` 与 `https://ai.google.com/research/NaturalQuestions/termsAndConditions`：HTTP 502，未能从该页读到许可正文。
+- `https://raw.githubusercontent.com/google-research-datasets/natural-questions/master/LICENSE`：成功取得 Apache License 2.0 文本（约 11358 字节）。该文件是 Google Research 数据集代码仓库中的 LICENSE，是否覆盖我们使用的 20 文档衍生 jsonl，官方主页未能在同日核对。
+- 第三方 Hugging Face 卡片另写 Creative Commons Attribution-ShareAlike 3.0 Unported。这与仓库 LICENSE 的表述不一致，本说明不在二者之间擅自选定，也不把 NQ 写成 MIT。
+
+因此提交包默认仍不附带五个 NQ gz。需要数据时按下面「取得方式」下载，并用 `manifests/resources.json` 核验哈希。若后续从官方主页确认了可再分发的条款，再决定是否把小规模已校验文件放进包内。
+
 ## 取得方式
 
 在仓库根目录执行：

@@ -122,3 +122,18 @@ vendor/           固定上游参考、模板、评分函数和许可证
 - 数据构造、模板与 `best_subspan_em` 来源于 [Lost in the Middle](https://github.com/nelson-liu/lost-in-the-middle)，固定版本及校验信息见 `manifests/resources.json`。
 - 历史 k=2 近似映射在当前 LongLLMLingua 路径中无效；论文的指令/问题预压缩未实现，恢复使用固定 DeepSeek tokenizer。具体差异见参数映射表。
 - 模型权重、完整原始/处理数据、完整预测缓存、凭证、虚拟环境及大型日志不提交。上游版权和许可证保留在 `vendor/`。
+
+
+## 2026-11-22 CPU 离线审计与测试范围
+
+本机（8 逻辑 CPU，无 NVIDIA GPU，无 `/cache/models/llama-2-7b-chat`）在 2026-11-22 做了不调用付费 API、不加载压缩权重的离线工作，输出在 [`reports/cpu-audit-20261122/`](reports/cpu-audit-20261122/)。其中：对阶段一 300 条已保存回答做官方重评分（与入库分数一致）；在固定 smoke 上重建 BM25/原始提示，token 与入库记录 0 差异；在固定 pilot 100 题五位置上新跑 BM25 压缩预算与计时（**没有新的回答，因此没有新的 EM**）。这不能称为 LongLLMLingua 的新推理。阶段二/三/四完整原始输出仍未找回，说明见该目录 `UNAVAILABLE-RAW-OUTPUTS.md`。
+
+测试标记：`requires_prepared_data` 表示需要先执行 `python -m reproduction prepare` 取得 NQ 与 tokenizer。断言没有放宽。课程包在复制 `results`→`reports` 并放入演示稿与证据后，可先跑：
+
+```bash
+python scripts/verify_submission.py
+# 等价于：pytest -m "not requires_prepared_data"
+# 配齐数据后再跑完整 pytest，不要把缺数据时的失败说成测试写错。
+```
+
+历史 77 项离线记录仍在 `reports/local-verification/`，未改写。当前仓库完整套件为 79 项（含演示稿哈希钉死）。
