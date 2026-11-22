@@ -137,3 +137,6 @@ python scripts/verify_submission.py
 ```
 
 历史 77 项离线记录仍在 `reports/local-verification/`，未改写。当前仓库完整套件为 79 项（含演示稿哈希钉死）。
+
+
+同日稍后的第二项压缩-only 实验见 [`reports/cpu-gold-retention-20261122/`](reports/cpu-gold-retention-20261122/)：在同一固定 pilot 上，于选择完成后再测金答案字符串是否仍在压缩提示中（不是 EM）。问题级均值 original 1.00、BM25 2x 0.75、BM25 4x 0.55，配对自助区间见该目录。分类索引与报告补记见 [`reports/RESULTS-INDEX-20261122.md`](reports/RESULTS-INDEX-20261122.md) 和 [`reports/REPORT-DELTA-20261122.md`](reports/REPORT-DELTA-20261122.md)。课程包体积说明见 [`reports/package-inventory-20261122.md`](reports/package-inventory-20261122.md)。

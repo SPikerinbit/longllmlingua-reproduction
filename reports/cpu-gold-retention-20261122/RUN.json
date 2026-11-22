@@ -1,0 +1,152 @@
+{
+  "kind": "run_manifest",
+  "started_at": "2026-11-22 10:18:03 UTC+08:00",
+  "finished_at": "2026-11-22 10:18:03 UTC+08:00",
+  "wall_seconds": 63.47936753799877,
+  "compress_wall_seconds": 62.76565424599903,
+  "repo_script": "scripts/cpu_gold_retention_20261122.py",
+  "output_dir": "reports/cpu-gold-retention-20261122",
+  "did_not": [
+    "call DeepSeek or any paid API",
+    "load or run LLaMA-2-7B / LongLLMLingua / LLMLingua",
+    "compute answer EM or invent model answers",
+    "use gold answers or isgold/hasanswer for document selection",
+    "report a complete long-answer span metric when the field is not verbatim in the provided documents",
+    "overwrite reports/cpu-audit-20261122 or historical stage reports"
+  ],
+  "headline": {
+    "n_questions": 100,
+    "n_slots": 1500,
+    "string_retention_question_mean": {
+      "original": {
+        "n": 100,
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "bm25_2x": {
+        "n": 100,
+        "mean": 0.75,
+        "ci_low": 0.66,
+        "ci_high": 0.83,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "bm25_4x": {
+        "n": 100,
+        "mean": 0.55,
+        "ci_low": 0.45,
+        "ci_high": 0.65,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      }
+    },
+    "gold_doc_selected_question_mean": {
+      "original": {
+        "n": 100,
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "bm25_2x": {
+        "n": 100,
+        "mean": 0.73,
+        "ci_low": 0.64,
+        "ci_high": 0.82,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "bm25_4x": {
+        "n": 100,
+        "mean": 0.5,
+        "ci_low": 0.4,
+        "ci_high": 0.6,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      }
+    },
+    "paired_2x_minus_original_string": {
+      "n": 100,
+      "mean": -0.25,
+      "ci_low": -0.34,
+      "ci_high": -0.17,
+      "bootstrap_samples": 10000,
+      "seed": 42,
+      "unit": "question",
+      "confidence": 0.95
+    },
+    "paired_4x_minus_original_string": {
+      "n": 100,
+      "mean": -0.45,
+      "ci_low": -0.55,
+      "ci_high": -0.35,
+      "bootstrap_samples": 10000,
+      "seed": 42,
+      "unit": "question",
+      "confidence": 0.95
+    },
+    "paired_4x_minus_2x_string": {
+      "n": 100,
+      "mean": -0.2,
+      "ci_low": -0.28,
+      "ci_high": -0.12,
+      "bootstrap_samples": 10000,
+      "seed": 42,
+      "unit": "question",
+      "confidence": 0.95
+    },
+    "span_decision": "Do not report a complete long-answer span-retention metric. Verbatim long_answer coverage on this 100-question pilot is 0.230. The provided 20-doc texts are not guaranteed to contain the NQ long-answer string.",
+    "data_ceiling": {
+      "alias_present_in_full_gold_document": {
+        "n": 100,
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "any_alias_already_in_a_nongold_document": {
+        "n": 100,
+        "mean": 0.24,
+        "ci_low": 0.16,
+        "ci_high": 0.33,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "question_has_short_alias_lt_4_norm_chars": {
+        "n": 100,
+        "mean": 0.06,
+        "ci_low": 0.02,
+        "ci_high": 0.11,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "n_questions_alias_missing_from_gold_doc": 0,
+      "n_questions_with_unrelated_nongold_hit": 24,
+      "n_questions_with_short_alias": 6
+    },
+    "n_cases_2x_yes_4x_no": 100
+  }
+}

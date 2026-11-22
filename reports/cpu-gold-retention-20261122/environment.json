@@ -1,0 +1,8 @@
+{
+  "recorded_at": "2026-11-22 10:17:00 UTC+08:00",
+  "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+  "platform": "Linux-6.12.113+-x86_64-with-glibc2.41",
+  "cpu_count": 8,
+  "gpu": "no nvidia-smi",
+  "executable": "/workspace/g14-local-main/venv/bin/python"
+}

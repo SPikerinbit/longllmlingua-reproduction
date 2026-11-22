@@ -96,7 +96,7 @@ def write_package_readme(path: Path, head: str, built_at: str) -> None:
 
 本压缩包按课程要求的根目录放置 `report.pdf`、`slides.pptx`、`slides.pdf`、`README.md`、`code/`、`configs/`、`results/`、`data/README.md`、`contributions.md`，并附带 `manifests/`、`docs/`、`evidence/`、`notes/`。
 
-这是 2026-11-22（Asia/Shanghai）在仓库工作树上打的**本地包**，用于补齐课程 zip 测试路径、写入 CPU 离线审计结果，以及更新贡献说明与数据许可核验记录。它**还没有**推送到 GitHub，也**不是**对已发布 Release 的替换。当前 `slides.pptx` / `slides.pdf` 仍是仓库里的 v10 轻量版字节；若演示稿工人随后交出新稿，应以新稿替换后再做提交包。
+这是 2026-11-22（Asia/Shanghai）在仓库工作树上打的**本地精简包**，用于正式根目录交付、写入 CPU 离线审计与金答案保留结果，并只保留现行测试需要的演示稿/证据镜像。它**还没有**推送到 GitHub，也**不是**对已发布 Release 的替换。未装入旧版演示稿、页渲染图、旁路离线视频和重复的第三份 pptx。当前 `slides.pptx` / `slides.pdf` 仍是仓库里的 v10 轻量版字节，官方根与 `code/docs/presentation/final/` 应为同一组字节；若随后用用户微编辑的新稿替换，必须同时替换所有镜像，且在父进程给出新哈希前不要改测试钉。
 
 源提交 HEAD：`{head}`，并包含当时尚未提交的审计脚本、测试标记和说明文件。打包时间：{built_at}。
 
@@ -165,8 +165,8 @@ def zip_dir(src: Path, dest_zip: Path) -> None:
 
 
 def main() -> int:
-    default_staging = Path("/workspace/g14-release-p15/staging-20261122-audit")
-    default_zip = Path("/workspace/g14-release-p15/NLP2026_G14_P15-20261122-local-audit.zip")
+    default_staging = Path("/workspace/g14-release-p15/staging-20261122-slim")
+    default_zip = Path("/workspace/g14-release-p15/NLP2026_G14_P15-20261122-slim-local.zip")
     staging = Path(sys.argv[1]) if len(sys.argv) > 1 else default_staging
     dest_zip = Path(sys.argv[2]) if len(sys.argv) > 2 else default_zip
     if staging.exists():
@@ -193,16 +193,65 @@ def main() -> int:
             copy_file(src, code / name)
     copy_tree(REPO / "configs", code / "configs")
     copy_tree(REPO / "manifests", code / "manifests")
-    copy_tree(REPO / "docs", code / "docs")
-    copy_tree(REPO / "evidence", code / "evidence")
+    # Slim docs: experiment notes at code/docs, plus only presentation files
+    # that current tests resolve under ROOT. Do not ship preview renders,
+    # historical v6-v10 decks, paper PDF copies, or a third official pptx.
+    for rel in (
+        "docs/experiments.md",
+        "docs/stage1-implementation.md",
+        "docs/stage2-implementation.md",
+        "docs/stage2-parameter-map.md",
+        "docs/presentation/final/slides.pptx",
+        "docs/presentation/final/slides.pdf",
+        "docs/presentation/slides/G14-LongLLMLingua-template.pptx",
+        "docs/presentation/04-speaker-map.md",
+        "docs/presentation/02-score-evidence.md",
+        "docs/presentation/report-draft.md",
+        "docs/presentation/members/member3/task.md",
+        "docs/presentation/report/report.pdf",
+        "docs/presentation/report/report.docx",
+        "docs/presentation/report/report.md",
+        "docs/presentation/report/SOURCES.md",
+        "docs/presentation/report/pdfinfo.txt",
+    ):
+        src = REPO / rel
+        if src.is_file():
+            copy_file(src, code / rel)
+    for rel in (
+        "evidence/core-evidence-60s.mp4",
+        "evidence/core-evidence-60s.srt",
+        "evidence/core-evidence-SHA256SUMS.txt",
+        "evidence/core-evidence-verify.json",
+        "evidence/README.md",
+    ):
+        src = REPO / rel
+        if src.is_file():
+            copy_file(src, code / rel)
     (code / "data").mkdir(parents=True, exist_ok=True)
     copy_file(REPO / "data/README.md", code / "data/README.md")
 
-    # official mirrors at zip root
+    # official mirrors at zip root: experiment docs only, current evidence only
     copy_tree(REPO / "configs", staging / "configs")
     copy_tree(REPO / "manifests", staging / "manifests")
-    copy_tree(REPO / "docs", staging / "docs")
-    copy_tree(REPO / "evidence", staging / "evidence")
+    for rel in (
+        "docs/experiments.md",
+        "docs/stage1-implementation.md",
+        "docs/stage2-implementation.md",
+        "docs/stage2-parameter-map.md",
+    ):
+        src = REPO / rel
+        if src.is_file():
+            copy_file(src, staging / rel)
+    for rel in (
+        "evidence/core-evidence-60s.mp4",
+        "evidence/core-evidence-60s.srt",
+        "evidence/core-evidence-SHA256SUMS.txt",
+        "evidence/core-evidence-verify.json",
+        "evidence/README.md",
+    ):
+        src = REPO / rel
+        if src.is_file():
+            copy_file(src, staging / rel)
 
     # results: reports minus midterm
     copy_tree(REPO / "reports", staging / "results")

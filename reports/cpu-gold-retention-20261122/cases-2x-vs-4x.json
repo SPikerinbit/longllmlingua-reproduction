@@ -1,0 +1,407 @@
+{
+  "kind": "qualitative_cases_from_compression_only",
+  "n_slots_2x_yes_4x_no": 100,
+  "n_questions_2x_yes_4x_no": 20,
+  "n_cleaner": 70,
+  "n_cleaner_questions": 14,
+  "shown_first": 12,
+  "cases": [
+    {
+      "tag": "cleaner",
+      "question_id": "5c55f7345b73cc7418b887cd745e43341ebae3d6693637d0b68a288d92be8dbe",
+      "position": 1,
+      "aliases": [
+        "enforcing racially separated educational facilities"
+      ],
+      "min_alias_norm_chars": 51,
+      "original_string_retained": true,
+      "bm25_2x": {
+        "string_retained": true,
+        "gold_doc_selected": true,
+        "gold_doc_truncated": false,
+        "gold_retrieval_ranks": [
+          8
+        ],
+        "n_selected": 10,
+        "actual_ratio": 2.0
+      },
+      "bm25_4x": {
+        "string_retained": false,
+        "gold_doc_selected": false,
+        "gold_doc_truncated": false,
+        "gold_retrieval_ranks": [
+          8
+        ],
+        "n_selected": 5,
+        "actual_ratio": 4.002773925104022
+      },
+      "reason": [
+        "gold document dropped under 4x budget"
+      ]
+    },
+    {
+      "tag": "cleaner",
+      "question_id": "5c55f7345b73cc7418b887cd745e43341ebae3d6693637d0b68a288d92be8dbe",
+      "position": 5,
+      "aliases": [
+        "enforcing racially separated educational facilities"
+      ],
+      "min_alias_norm_chars": 51,
+      "original_string_retained": true,
+      "bm25_2x": {
+        "string_retained": true,
+        "gold_doc_selected": true,
+        "gold_doc_truncated": false,
+        "gold_retrieval_ranks": [
+          8
+        ],
+        "n_selected": 10,
+        "actual_ratio": 2.0
+      },
+      "bm25_4x": {
+        "string_retained": false,
+        "gold_doc_selected": false,
+        "gold_doc_truncated": false,
+        "gold_retrieval_ranks": [
+          8
+        ],
+        "n_selected": 5,
+        "actual_ratio": 4.002773925104022
+      },
+      "reason": [
+        "gold document dropped under 4x budget"
+      ]
+    },
+    {
+      "tag": "cleaner",
+      "question_id": "5c55f7345b73cc7418b887cd745e43341ebae3d6693637d0b68a288d92be8dbe",
+      "position": 10,
+      "aliases": [
+        "enforcing racially separated educational facilities"
+      ],
+      "min_alias_norm_chars": 51,
+      "original_string_retained": true,
+      "bm25_2x": {
+        "string_retained": true,
+        "gold_doc_selected": true,
+        "gold_doc_truncated": false,
+        "gold_retrieval_ranks": [
+          8
+        ],
+        "n_selected": 10,
+        "actual_ratio": 2.0
+      },
+      "bm25_4x": {
+        "string_retained": false,
+        "gold_doc_selected": false,
+        "gold_doc_truncated": false,
+        "gold_retrieval_ranks": [
+          8
+        ],
+        "n_selected": 5,
+        "actual_ratio": 4.002773925104022
+      },
+      "reason": [
+        "gold document dropped under 4x budget"
+      ]
+    },
+    {
+      "tag": "cleaner",
+      "question_id": "5c55f7345b73cc7418b887cd745e43341ebae3d6693637d0b68a288d92be8dbe",
+      "position": 15,
+      "aliases": [
+        "enforcing racially separated educational facilities"
+      ],
+      "min_alias_norm_chars": 51,
+      "original_string_retained": true,
+      "bm25_2x": {
+        "string_retained": true,
+        "gold_doc_selected": true,
+        "gold_doc_truncated": false,
+        "gold_retrieval_ranks": [
+          8
+        ],
+        "n_selected": 10,
+        "actual_ratio": 2.0
+      },
+      "bm25_4x": {
+        "string_retained": false,
+        "gold_doc_selected": false,
+        "gold_doc_truncated": false,
+        "gold_retrieval_ranks": [
+          8
+        ],
+        "n_selected": 5,
+        "actual_ratio": 4.002773925104022
+      },
+      "reason": [
+        "gold document dropped under 4x budget"
+      ]
+    },
+    {
+      "tag": "cleaner",
+      "question_id": "5c55f7345b73cc7418b887cd745e43341ebae3d6693637d0b68a288d92be8dbe",
+      "position": 20,
+      "aliases": [
+        "enforcing racially separated educational facilities"
+      ],
+      "min_alias_norm_chars": 51,
+      "original_string_retained": true,
+      "bm25_2x": {
+        "string_retained": true,
+        "gold_doc_selected": true,
+        "gold_doc_truncated": false,
+        "gold_retrieval_ranks": [
+          8
+        ],
+        "n_selected": 10,
+        "actual_ratio": 2.0
+      },
+      "bm25_4x": {
+        "string_retained": false,
+        "gold_doc_selected": false,
+        "gold_doc_truncated": false,
+        "gold_retrieval_ranks": [
+          8
+        ],
+        "n_selected": 5,
+        "actual_ratio": 4.002773925104022
+      },
+      "reason": [
+        "gold document dropped under 4x budget"
+      ]
+    },
+    {
+      "tag": "cleaner",
+      "question_id": "c50e828b993afc6629a55bcc8e514aadf82542b63d40193a21b42a4d0d12405c",
+      "position": 1,
+      "aliases": [
+        "Dilwale Dulhania Le Jayenge"
+      ],
+      "min_alias_norm_chars": 27,
+      "original_string_retained": true,
+      "bm25_2x": {
+        "string_retained": true,
+        "gold_doc_selected": true,
+        "gold_doc_truncated": false,
+        "gold_retrieval_ranks": [
+          7
+        ],
+        "n_selected": 11,
+        "actual_ratio": 2.0016920473773268
+      },
+      "bm25_4x": {
+        "string_retained": false,
+        "gold_doc_selected": false,
+        "gold_doc_truncated": false,
+        "gold_retrieval_ranks": [
+          7
+        ],
+        "n_selected": 5,
+        "actual_ratio": 4.01925254813137
+      },
+      "reason": [
+        "gold document dropped under 4x budget"
+      ]
+    },
+    {
+      "tag": "cleaner",
+      "question_id": "c50e828b993afc6629a55bcc8e514aadf82542b63d40193a21b42a4d0d12405c",
+      "position": 5,
+      "aliases": [
+        "Dilwale Dulhania Le Jayenge"
+      ],
+      "min_alias_norm_chars": 27,
+      "original_string_retained": true,
+      "bm25_2x": {
+        "string_retained": true,
+        "gold_doc_selected": true,
+        "gold_doc_truncated": false,
+        "gold_retrieval_ranks": [
+          7
+        ],
+        "n_selected": 11,
+        "actual_ratio": 2.0016920473773268
+      },
+      "bm25_4x": {
+        "string_retained": false,
+        "gold_doc_selected": false,
+        "gold_doc_truncated": false,
+        "gold_retrieval_ranks": [
+          7
+        ],
+        "n_selected": 5,
+        "actual_ratio": 4.01925254813137
+      },
+      "reason": [
+        "gold document dropped under 4x budget"
+      ]
+    },
+    {
+      "tag": "cleaner",
+      "question_id": "c50e828b993afc6629a55bcc8e514aadf82542b63d40193a21b42a4d0d12405c",
+      "position": 10,
+      "aliases": [
+        "Dilwale Dulhania Le Jayenge"
+      ],
+      "min_alias_norm_chars": 27,
+      "original_string_retained": true,
+      "bm25_2x": {
+        "string_retained": true,
+        "gold_doc_selected": true,
+        "gold_doc_truncated": false,
+        "gold_retrieval_ranks": [
+          7
+        ],
+        "n_selected": 11,
+        "actual_ratio": 2.0016920473773268
+      },
+      "bm25_4x": {
+        "string_retained": false,
+        "gold_doc_selected": false,
+        "gold_doc_truncated": false,
+        "gold_retrieval_ranks": [
+          7
+        ],
+        "n_selected": 5,
+        "actual_ratio": 4.01925254813137
+      },
+      "reason": [
+        "gold document dropped under 4x budget"
+      ]
+    },
+    {
+      "tag": "cleaner",
+      "question_id": "c50e828b993afc6629a55bcc8e514aadf82542b63d40193a21b42a4d0d12405c",
+      "position": 15,
+      "aliases": [
+        "Dilwale Dulhania Le Jayenge"
+      ],
+      "min_alias_norm_chars": 27,
+      "original_string_retained": true,
+      "bm25_2x": {
+        "string_retained": true,
+        "gold_doc_selected": true,
+        "gold_doc_truncated": false,
+        "gold_retrieval_ranks": [
+          7
+        ],
+        "n_selected": 11,
+        "actual_ratio": 2.0016920473773268
+      },
+      "bm25_4x": {
+        "string_retained": false,
+        "gold_doc_selected": false,
+        "gold_doc_truncated": false,
+        "gold_retrieval_ranks": [
+          7
+        ],
+        "n_selected": 5,
+        "actual_ratio": 4.01925254813137
+      },
+      "reason": [
+        "gold document dropped under 4x budget"
+      ]
+    },
+    {
+      "tag": "cleaner",
+      "question_id": "c50e828b993afc6629a55bcc8e514aadf82542b63d40193a21b42a4d0d12405c",
+      "position": 20,
+      "aliases": [
+        "Dilwale Dulhania Le Jayenge"
+      ],
+      "min_alias_norm_chars": 27,
+      "original_string_retained": true,
+      "bm25_2x": {
+        "string_retained": true,
+        "gold_doc_selected": true,
+        "gold_doc_truncated": false,
+        "gold_retrieval_ranks": [
+          7
+        ],
+        "n_selected": 11,
+        "actual_ratio": 2.0016920473773268
+      },
+      "bm25_4x": {
+        "string_retained": false,
+        "gold_doc_selected": false,
+        "gold_doc_truncated": false,
+        "gold_retrieval_ranks": [
+          7
+        ],
+        "n_selected": 5,
+        "actual_ratio": 4.01925254813137
+      },
+      "reason": [
+        "gold document dropped under 4x budget"
+      ]
+    },
+    {
+      "tag": "cleaner",
+      "question_id": "7bb119aada2fcdecc60c2e79a366e8d10dbc773f130a87f96f2138627f8be10f",
+      "position": 1,
+      "aliases": [
+        "Eyjafjallajökull"
+      ],
+      "min_alias_norm_chars": 16,
+      "original_string_retained": true,
+      "bm25_2x": {
+        "string_retained": true,
+        "gold_doc_selected": true,
+        "gold_doc_truncated": false,
+        "gold_retrieval_ranks": [
+          6
+        ],
+        "n_selected": 10,
+        "actual_ratio": 2.0
+      },
+      "bm25_4x": {
+        "string_retained": false,
+        "gold_doc_selected": false,
+        "gold_doc_truncated": false,
+        "gold_retrieval_ranks": [
+          6
+        ],
+        "n_selected": 5,
+        "actual_ratio": 4.002472187886279
+      },
+      "reason": [
+        "gold document dropped under 4x budget"
+      ]
+    },
+    {
+      "tag": "cleaner",
+      "question_id": "4c26e7c3cd6f2c40188c6b9e83194d0ec4c84530b1afbe5e9ed73883764ac9b8",
+      "position": 1,
+      "aliases": [
+        "Andreas Vesalius"
+      ],
+      "min_alias_norm_chars": 16,
+      "original_string_retained": true,
+      "bm25_2x": {
+        "string_retained": true,
+        "gold_doc_selected": true,
+        "gold_doc_truncated": false,
+        "gold_retrieval_ranks": [
+          8
+        ],
+        "n_selected": 11,
+        "actual_ratio": 2.0
+      },
+      "bm25_4x": {
+        "string_retained": false,
+        "gold_doc_selected": false,
+        "gold_doc_truncated": false,
+        "gold_retrieval_ranks": [
+          8
+        ],
+        "n_selected": 5,
+        "actual_ratio": 4.004854368932039
+      },
+      "reason": [
+        "gold document dropped under 4x budget"
+      ]
+    }
+  ],
+  "note": "These illustrate document drop vs prefix truncation. They are not answer EM."
+}

@@ -1,0 +1,27 @@
+{
+  "finished_at": "2026-11-22 10:18:03 UTC+08:00",
+  "wall_seconds": 63.47936753799877,
+  "headline_string_retention": {
+    "original": 1.0,
+    "bm25_2x": 0.75,
+    "bm25_4x": 0.55
+  },
+  "cis": {
+    "original": [
+      1.0,
+      1.0
+    ],
+    "bm25_2x": [
+      0.66,
+      0.83
+    ],
+    "bm25_4x": [
+      0.45,
+      0.65
+    ]
+  },
+  "ceiling": 1.0,
+  "span_coverage_long": 0.23,
+  "n_cases_2x_yes_4x_no": 100,
+  "out": "/workspace/g14-local-main/repo/reports/cpu-gold-retention-20261122"
+}

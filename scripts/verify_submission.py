@@ -40,6 +40,22 @@ def has_prepared_data() -> bool:
     return all((raw / name).is_file() for name in needed)
 
 
+def ensure_reports(root: Path) -> str | None:
+    """Course zip may keep results/ at the official root and reports/ under code/.
+
+    If reports/ is missing, copy ../results (or leave a message). Does not skip tests.
+    """
+    reports = root / "reports"
+    if any(reports.glob("*")):
+        return None
+    sibling = root.parent / "results"
+    if sibling.is_dir() and any(sibling.glob("*")):
+        import shutil
+        shutil.copytree(sibling, reports, dirs_exist_ok=True)
+        return f"copied {sibling} -> {reports}"
+    return "reports/ missing and no sibling results/ to copy; tests that read reports will fail"
+
+
 def run_pytest(args, cwd):
     started = time.perf_counter()
     proc = subprocess.run(
@@ -74,6 +90,7 @@ def main():
     }
     env = {**os.environ, "PYTHONPATH": str(ROOT)}
     os.environ.update(env)
+    result["reports_setup"] = ensure_reports(ROOT)
     result["scopes"]["packaged_without_prepare"] = run_pytest(
         ["-m", "not requires_prepared_data", "--tb=line"], ROOT
     )

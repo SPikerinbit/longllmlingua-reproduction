@@ -1,0 +1,1123 @@
+{
+  "kind": "new_experiment_compression_only_gold_retention",
+  "not_answer_em": true,
+  "definition": {
+    "string_retention": "After official normalize_answer (Lost in the Middle), at least one gold alias is a contiguous substring of the normalized compressed prompt.",
+    "gold_document_selected": "The isgold document id is among selected_doc_ids after budgeted BM25 or original.",
+    "retrieval_rank": "1-based BM25 rank of the gold document among the 20 docs (not a string test; empty for original).",
+    "evaluated_after_selection": true,
+    "selection_inputs": "visible_sample only: question and document id/title/text",
+    "denominator": "100 pilot questions (seed 42 nested split). Five gold positions are repeated measures of the same questions, not 500 independent slots.",
+    "false_positive_bounds": {
+      "unrelated_nongold_document": "An official-normalized alias already occurs in at least one non-gold document of the 20-doc set, before compression.",
+      "short_alias": "Official-normalized alias shorter than 4 characters.",
+      "alias_in_question": "The alias is a substring of the normalized question (would make prompt match trivial)."
+    },
+    "span_evidence": "nq_annotated_gold.long_answer is an NQ annotation field. It is used only when it is a verbatim substring of the provided gold document. Otherwise span retention is not reported for that item; no span is invented."
+  },
+  "split": "pilot",
+  "n_questions": 100,
+  "n_positions": 5,
+  "n_methods": 3,
+  "n_slots": 1500,
+  "seed_of_split": 42,
+  "bootstrap": {
+    "samples": 10000,
+    "seed": 42,
+    "unit": "question",
+    "paired": "differences use the same 100 questions"
+  },
+  "compress_wall_seconds": 62.76565424599903,
+  "by_method": {
+    "original": {
+      "answer_string_retention": {
+        "n": 100,
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "answer_string_retention_reliable_subset": {
+        "n": 75,
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95,
+        "subset_rule": "alias present in full gold doc AND no nongold alias hit AND min official-norm alias length >= 4"
+      },
+      "chunked_long_answer_retention": {
+        "n": 100,
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "chunked_long_answer_retention_reliable_subset": {
+        "n": 75,
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95,
+        "subset_rule": "alias present in full gold doc AND no nongold alias hit AND min official-norm alias length >= 4"
+      },
+      "gold_document_selected": {
+        "n": 100,
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_selected_reliable_subset": {
+        "n": 75,
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95,
+        "subset_rule": "alias present in full gold doc AND no nongold alias hit AND min official-norm alias length >= 4"
+      },
+      "gold_document_truncated": {
+        "n": 100,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_truncated_reliable_subset": {
+        "n": 75,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95,
+        "subset_rule": "alias present in full gold doc AND no nongold alias hit AND min official-norm alias length >= 4"
+      }
+    },
+    "bm25_2x": {
+      "answer_string_retention": {
+        "n": 100,
+        "mean": 0.75,
+        "ci_low": 0.66,
+        "ci_high": 0.83,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "answer_string_retention_reliable_subset": {
+        "n": 75,
+        "mean": 0.6666666666666666,
+        "ci_low": 0.56,
+        "ci_high": 0.7733333333333333,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95,
+        "subset_rule": "alias present in full gold doc AND no nongold alias hit AND min official-norm alias length >= 4"
+      },
+      "chunked_long_answer_retention": {
+        "n": 100,
+        "mean": 0.72,
+        "ci_low": 0.63,
+        "ci_high": 0.81,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "chunked_long_answer_retention_reliable_subset": {
+        "n": 75,
+        "mean": 0.6666666666666666,
+        "ci_low": 0.56,
+        "ci_high": 0.7733333333333333,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95,
+        "subset_rule": "alias present in full gold doc AND no nongold alias hit AND min official-norm alias length >= 4"
+      },
+      "gold_document_selected": {
+        "n": 100,
+        "mean": 0.73,
+        "ci_low": 0.64,
+        "ci_high": 0.82,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_selected_reliable_subset": {
+        "n": 75,
+        "mean": 0.68,
+        "ci_low": 0.5733333333333334,
+        "ci_high": 0.7866666666666666,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95,
+        "subset_rule": "alias present in full gold doc AND no nongold alias hit AND min official-norm alias length >= 4"
+      },
+      "gold_document_truncated": {
+        "n": 100,
+        "mean": 0.01,
+        "ci_low": 0.0,
+        "ci_high": 0.03,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_truncated_reliable_subset": {
+        "n": 75,
+        "mean": 0.013333333333333334,
+        "ci_low": 0.0,
+        "ci_high": 0.04,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95,
+        "subset_rule": "alias present in full gold doc AND no nongold alias hit AND min official-norm alias length >= 4"
+      },
+      "mean_gold_bm25_rank": {
+        "n": 100,
+        "mean": 7.26,
+        "ci_low": 6.15,
+        "ci_high": 8.4,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      }
+    },
+    "bm25_4x": {
+      "answer_string_retention": {
+        "n": 100,
+        "mean": 0.55,
+        "ci_low": 0.45,
+        "ci_high": 0.65,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "answer_string_retention_reliable_subset": {
+        "n": 75,
+        "mean": 0.48,
+        "ci_low": 0.37333333333333335,
+        "ci_high": 0.5869999999999952,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95,
+        "subset_rule": "alias present in full gold doc AND no nongold alias hit AND min official-norm alias length >= 4"
+      },
+      "chunked_long_answer_retention": {
+        "n": 100,
+        "mean": 0.47,
+        "ci_low": 0.37,
+        "ci_high": 0.57,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "chunked_long_answer_retention_reliable_subset": {
+        "n": 75,
+        "mean": 0.4533333333333333,
+        "ci_low": 0.3466666666666667,
+        "ci_high": 0.5733333333333334,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95,
+        "subset_rule": "alias present in full gold doc AND no nongold alias hit AND min official-norm alias length >= 4"
+      },
+      "gold_document_selected": {
+        "n": 100,
+        "mean": 0.5,
+        "ci_low": 0.4,
+        "ci_high": 0.6,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_selected_reliable_subset": {
+        "n": 75,
+        "mean": 0.49333333333333335,
+        "ci_low": 0.38666666666666666,
+        "ci_high": 0.6,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95,
+        "subset_rule": "alias present in full gold doc AND no nongold alias hit AND min official-norm alias length >= 4"
+      },
+      "gold_document_truncated": {
+        "n": 100,
+        "mean": 0.03,
+        "ci_low": 0.0,
+        "ci_high": 0.07,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_truncated_reliable_subset": {
+        "n": 75,
+        "mean": 0.04,
+        "ci_low": 0.0,
+        "ci_high": 0.09333333333333334,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95,
+        "subset_rule": "alias present in full gold doc AND no nongold alias hit AND min official-norm alias length >= 4"
+      },
+      "mean_gold_bm25_rank": {
+        "n": 100,
+        "mean": 7.26,
+        "ci_low": 6.16,
+        "ci_high": 8.4,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      }
+    }
+  },
+  "by_method_and_position": {
+    "original|p1": {
+      "answer_string_retention": {
+        "n": 100,
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "chunked_long_answer_retention": {
+        "n": 100,
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_selected": {
+        "n": 100,
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_truncated": {
+        "n": 100,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      }
+    },
+    "original|p5": {
+      "answer_string_retention": {
+        "n": 100,
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "chunked_long_answer_retention": {
+        "n": 100,
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_selected": {
+        "n": 100,
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_truncated": {
+        "n": 100,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      }
+    },
+    "original|p10": {
+      "answer_string_retention": {
+        "n": 100,
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "chunked_long_answer_retention": {
+        "n": 100,
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_selected": {
+        "n": 100,
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_truncated": {
+        "n": 100,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      }
+    },
+    "original|p15": {
+      "answer_string_retention": {
+        "n": 100,
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "chunked_long_answer_retention": {
+        "n": 100,
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_selected": {
+        "n": 100,
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_truncated": {
+        "n": 100,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      }
+    },
+    "original|p20": {
+      "answer_string_retention": {
+        "n": 100,
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "chunked_long_answer_retention": {
+        "n": 100,
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_selected": {
+        "n": 100,
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_truncated": {
+        "n": 100,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      }
+    },
+    "bm25_2x|p1": {
+      "answer_string_retention": {
+        "n": 100,
+        "mean": 0.75,
+        "ci_low": 0.66,
+        "ci_high": 0.83,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "chunked_long_answer_retention": {
+        "n": 100,
+        "mean": 0.72,
+        "ci_low": 0.63,
+        "ci_high": 0.81,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_selected": {
+        "n": 100,
+        "mean": 0.73,
+        "ci_low": 0.64,
+        "ci_high": 0.81,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_truncated": {
+        "n": 100,
+        "mean": 0.01,
+        "ci_low": 0.0,
+        "ci_high": 0.03,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      }
+    },
+    "bm25_2x|p5": {
+      "answer_string_retention": {
+        "n": 100,
+        "mean": 0.75,
+        "ci_low": 0.66,
+        "ci_high": 0.83,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "chunked_long_answer_retention": {
+        "n": 100,
+        "mean": 0.72,
+        "ci_low": 0.63,
+        "ci_high": 0.81,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_selected": {
+        "n": 100,
+        "mean": 0.73,
+        "ci_low": 0.64,
+        "ci_high": 0.82,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_truncated": {
+        "n": 100,
+        "mean": 0.01,
+        "ci_low": 0.0,
+        "ci_high": 0.03,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      }
+    },
+    "bm25_2x|p10": {
+      "answer_string_retention": {
+        "n": 100,
+        "mean": 0.75,
+        "ci_low": 0.66,
+        "ci_high": 0.83,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "chunked_long_answer_retention": {
+        "n": 100,
+        "mean": 0.72,
+        "ci_low": 0.63,
+        "ci_high": 0.81,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_selected": {
+        "n": 100,
+        "mean": 0.73,
+        "ci_low": 0.64,
+        "ci_high": 0.81,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_truncated": {
+        "n": 100,
+        "mean": 0.01,
+        "ci_low": 0.0,
+        "ci_high": 0.03,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      }
+    },
+    "bm25_2x|p15": {
+      "answer_string_retention": {
+        "n": 100,
+        "mean": 0.75,
+        "ci_low": 0.66,
+        "ci_high": 0.83,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "chunked_long_answer_retention": {
+        "n": 100,
+        "mean": 0.72,
+        "ci_low": 0.63,
+        "ci_high": 0.81,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_selected": {
+        "n": 100,
+        "mean": 0.73,
+        "ci_low": 0.64,
+        "ci_high": 0.82,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_truncated": {
+        "n": 100,
+        "mean": 0.01,
+        "ci_low": 0.0,
+        "ci_high": 0.03,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      }
+    },
+    "bm25_2x|p20": {
+      "answer_string_retention": {
+        "n": 100,
+        "mean": 0.75,
+        "ci_low": 0.66,
+        "ci_high": 0.83,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "chunked_long_answer_retention": {
+        "n": 100,
+        "mean": 0.72,
+        "ci_low": 0.63,
+        "ci_high": 0.81,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_selected": {
+        "n": 100,
+        "mean": 0.73,
+        "ci_low": 0.64,
+        "ci_high": 0.82,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_truncated": {
+        "n": 100,
+        "mean": 0.01,
+        "ci_low": 0.0,
+        "ci_high": 0.03,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      }
+    },
+    "bm25_4x|p1": {
+      "answer_string_retention": {
+        "n": 100,
+        "mean": 0.55,
+        "ci_low": 0.45,
+        "ci_high": 0.65,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "chunked_long_answer_retention": {
+        "n": 100,
+        "mean": 0.47,
+        "ci_low": 0.37,
+        "ci_high": 0.57,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_selected": {
+        "n": 100,
+        "mean": 0.5,
+        "ci_low": 0.4,
+        "ci_high": 0.6,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_truncated": {
+        "n": 100,
+        "mean": 0.03,
+        "ci_low": 0.0,
+        "ci_high": 0.07,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      }
+    },
+    "bm25_4x|p5": {
+      "answer_string_retention": {
+        "n": 100,
+        "mean": 0.55,
+        "ci_low": 0.45,
+        "ci_high": 0.6402499999999963,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "chunked_long_answer_retention": {
+        "n": 100,
+        "mean": 0.47,
+        "ci_low": 0.37,
+        "ci_high": 0.57,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_selected": {
+        "n": 100,
+        "mean": 0.5,
+        "ci_low": 0.4,
+        "ci_high": 0.6,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_truncated": {
+        "n": 100,
+        "mean": 0.03,
+        "ci_low": 0.0,
+        "ci_high": 0.07,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      }
+    },
+    "bm25_4x|p10": {
+      "answer_string_retention": {
+        "n": 100,
+        "mean": 0.55,
+        "ci_low": 0.45,
+        "ci_high": 0.65,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "chunked_long_answer_retention": {
+        "n": 100,
+        "mean": 0.47,
+        "ci_low": 0.37,
+        "ci_high": 0.57,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_selected": {
+        "n": 100,
+        "mean": 0.5,
+        "ci_low": 0.4,
+        "ci_high": 0.6,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_truncated": {
+        "n": 100,
+        "mean": 0.03,
+        "ci_low": 0.0,
+        "ci_high": 0.07,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      }
+    },
+    "bm25_4x|p15": {
+      "answer_string_retention": {
+        "n": 100,
+        "mean": 0.55,
+        "ci_low": 0.45,
+        "ci_high": 0.65,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "chunked_long_answer_retention": {
+        "n": 100,
+        "mean": 0.47,
+        "ci_low": 0.37,
+        "ci_high": 0.57,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_selected": {
+        "n": 100,
+        "mean": 0.5,
+        "ci_low": 0.4,
+        "ci_high": 0.6,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_truncated": {
+        "n": 100,
+        "mean": 0.03,
+        "ci_low": 0.0,
+        "ci_high": 0.07,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      }
+    },
+    "bm25_4x|p20": {
+      "answer_string_retention": {
+        "n": 100,
+        "mean": 0.55,
+        "ci_low": 0.45,
+        "ci_high": 0.65,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "chunked_long_answer_retention": {
+        "n": 100,
+        "mean": 0.47,
+        "ci_low": 0.37,
+        "ci_high": 0.57,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_selected": {
+        "n": 100,
+        "mean": 0.5,
+        "ci_low": 0.4,
+        "ci_high": 0.6,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      },
+      "gold_document_truncated": {
+        "n": 100,
+        "mean": 0.03,
+        "ci_low": 0.0,
+        "ci_high": 0.07,
+        "bootstrap_samples": 10000,
+        "seed": 42,
+        "unit": "question",
+        "confidence": 0.95
+      }
+    }
+  },
+  "paired_differences_question_mean": {
+    "bm25_2x_minus_original_answer_string_retention": {
+      "n": 100,
+      "mean": -0.25,
+      "ci_low": -0.34,
+      "ci_high": -0.17,
+      "bootstrap_samples": 10000,
+      "seed": 42,
+      "unit": "question",
+      "confidence": 0.95
+    },
+    "bm25_2x_minus_original_chunked_long_answer_retention": {
+      "n": 100,
+      "mean": -0.28,
+      "ci_low": -0.37,
+      "ci_high": -0.19,
+      "bootstrap_samples": 10000,
+      "seed": 42,
+      "unit": "question",
+      "confidence": 0.95
+    },
+    "bm25_2x_minus_original_gold_document_selected": {
+      "n": 100,
+      "mean": -0.27,
+      "ci_low": -0.36,
+      "ci_high": -0.18,
+      "bootstrap_samples": 10000,
+      "seed": 42,
+      "unit": "question",
+      "confidence": 0.95
+    },
+    "bm25_2x_minus_original_gold_document_truncated": {
+      "n": 100,
+      "mean": 0.01,
+      "ci_low": 0.0,
+      "ci_high": 0.03,
+      "bootstrap_samples": 10000,
+      "seed": 42,
+      "unit": "question",
+      "confidence": 0.95
+    },
+    "bm25_4x_minus_original_answer_string_retention": {
+      "n": 100,
+      "mean": -0.45,
+      "ci_low": -0.55,
+      "ci_high": -0.35,
+      "bootstrap_samples": 10000,
+      "seed": 42,
+      "unit": "question",
+      "confidence": 0.95
+    },
+    "bm25_4x_minus_original_chunked_long_answer_retention": {
+      "n": 100,
+      "mean": -0.53,
+      "ci_low": -0.63,
+      "ci_high": -0.43,
+      "bootstrap_samples": 10000,
+      "seed": 42,
+      "unit": "question",
+      "confidence": 0.95
+    },
+    "bm25_4x_minus_original_gold_document_selected": {
+      "n": 100,
+      "mean": -0.5,
+      "ci_low": -0.6,
+      "ci_high": -0.4,
+      "bootstrap_samples": 10000,
+      "seed": 42,
+      "unit": "question",
+      "confidence": 0.95
+    },
+    "bm25_4x_minus_original_gold_document_truncated": {
+      "n": 100,
+      "mean": 0.03,
+      "ci_low": 0.0,
+      "ci_high": 0.07,
+      "bootstrap_samples": 10000,
+      "seed": 42,
+      "unit": "question",
+      "confidence": 0.95
+    },
+    "bm25_4x_minus_bm25_2x_answer_string_retention": {
+      "n": 100,
+      "mean": -0.2,
+      "ci_low": -0.28,
+      "ci_high": -0.12,
+      "bootstrap_samples": 10000,
+      "seed": 42,
+      "unit": "question",
+      "confidence": 0.95
+    },
+    "bm25_4x_minus_bm25_2x_chunked_long_answer_retention": {
+      "n": 100,
+      "mean": -0.25,
+      "ci_low": -0.34,
+      "ci_high": -0.17,
+      "bootstrap_samples": 10000,
+      "seed": 42,
+      "unit": "question",
+      "confidence": 0.95
+    },
+    "bm25_4x_minus_bm25_2x_gold_document_selected": {
+      "n": 100,
+      "mean": -0.23,
+      "ci_low": -0.32,
+      "ci_high": -0.15,
+      "bootstrap_samples": 10000,
+      "seed": 42,
+      "unit": "question",
+      "confidence": 0.95
+    },
+    "bm25_4x_minus_bm25_2x_gold_document_truncated": {
+      "n": 100,
+      "mean": 0.02,
+      "ci_low": -0.02,
+      "ci_high": 0.06,
+      "bootstrap_samples": 10000,
+      "seed": 42,
+      "unit": "question",
+      "confidence": 0.95
+    }
+  },
+  "data_ceiling_and_bounds": {
+    "alias_present_in_full_gold_document": {
+      "n": 100,
+      "mean": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "bootstrap_samples": 10000,
+      "seed": 42,
+      "unit": "question",
+      "confidence": 0.95
+    },
+    "any_alias_already_in_a_nongold_document": {
+      "n": 100,
+      "mean": 0.24,
+      "ci_low": 0.16,
+      "ci_high": 0.33,
+      "bootstrap_samples": 10000,
+      "seed": 42,
+      "unit": "question",
+      "confidence": 0.95
+    },
+    "question_has_short_alias_lt_4_norm_chars": {
+      "n": 100,
+      "mean": 0.06,
+      "ci_low": 0.02,
+      "ci_high": 0.11,
+      "bootstrap_samples": 10000,
+      "seed": 42,
+      "unit": "question",
+      "confidence": 0.95
+    },
+    "n_questions_alias_missing_from_gold_doc": 0,
+    "n_questions_with_unrelated_nongold_hit": 24,
+    "n_questions_with_short_alias": 6
+  },
+  "span_field_coverage": {
+    "long_answer_verbatim_in_gold_doc": {
+      "n": 100,
+      "mean": 0.23,
+      "ci_low": 0.15,
+      "ci_high": 0.32,
+      "bootstrap_samples": 10000,
+      "seed": 42,
+      "unit": "question",
+      "confidence": 0.95
+    },
+    "chunked_long_answer_verbatim_in_gold_doc": {
+      "n": 100,
+      "mean": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "bootstrap_samples": 10000,
+      "seed": 42,
+      "unit": "question",
+      "confidence": 0.95
+    },
+    "decision": "Do not report a complete long-answer span-retention metric. Verbatim long_answer coverage on this 100-question pilot is 0.230. The provided 20-doc texts are not guaranteed to contain the NQ long-answer string."
+  }
+}
